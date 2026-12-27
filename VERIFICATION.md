@@ -10,7 +10,7 @@ The general results are proved in the manuscript. Lean checks selected theorems.
 | --- | --- | --- |
 | Three-observation memory test | [Example 10.4](paper/cubeprocess.tex) | `python verify.py --only history_check` |
 | Lower bound on the number of memory states | [Theorem 9.1](paper/memory.tex), [sensitivity proof](paper/law.tex), [matrix argument](paper/rank.tex) | [Hankel.lean](lean/Hankel.lean) and `python verify.py --only majority_memory` |
-| Optimality with commuting measurements | [Theorem 15.2](paper/simultaneous.tex) | [Measurements.lean](lean/Measurements.lean) and `python verify.py --only simultaneous` |
+| Optimality with commuting measurements | [Theorem 15.2](paper/simultaneous.tex) | [FiniteGame.lean](lean/FiniteGame.lean), [Textbook.lean](lean/Textbook.lean) and `python verify.py --only simultaneous` |
 | Emergence of the most predictive answer | [Theorems 10.1 and 10.2](paper/predict.tex), [Gaussian argument](paper/gaussian.tex) | `python verify.py --only prediction interpolation critical_rank` |
 | One versus two or three snapshots | [Proposition 8.3](paper/local.tex) | [Turnover.lean](lean/Turnover.lean) and `python verify.py --only turnover turnover_run` |
 | Explicit matching statistics on opposite sides of a transition | [Section 17.1](paper/diagnosis.tex) | `python verify.py --only bounds_pair` |
@@ -63,7 +63,9 @@ The cache step retrieves compiled mathlib dependencies. The release check used l
 | [Records](lean/Records.lean) | Finite symmetric erasure comparison and the million-use numerical inequality | Passage to general laws and the full network asymptotics |
 | [Turnover](lean/Turnover.lean) | Finite inequalities used for the snapshot separation | Derivation of the recursions and the decoding construction |
 | [Hankel](lean/Hankel.lean) | A positive error floor against smaller matrix factorizations for a moment sum with separated, positively weighted nodes | Network estimates producing the spectral hypotheses and the translation from memory to matrix rank |
-| [Four](lean/Four.lean), [CertTwo](lean/CertTwo.lean), [TwoBit](lean/TwoBit.lean), [BSC](lean/BSC.lean), [Measurements](lean/Measurements.lean) | Exact optimal probability and a deterministic classical optimizer for two copies of the binary symmetric channel, given commuting families of self-adjoint measurement roots and a unit state vector | Standard purification, square roots of positive operators and passage to the real inner product |
+| [Four](lean/Four.lean), [CertTwo](lean/CertTwo.lean), [TwoBit](lean/TwoBit.lean), [BSC](lean/BSC.lean), [Measurements](lean/Measurements.lean) | Exact optimal probability and a deterministic classical optimizer for two copies of the binary symmetric channel, given commuting families of self-adjoint measurement roots and a unit state vector | Passage from each game to this intermediate result is checked below |
+| [Probability](lean/Probability.lean) and [FiniteGame](lean/FiniteGame.lean) | Uniform two-bit secret, independent bit errors, complex density matrices and local effects in arbitrary finite dimensions, exact value and attainment | Models beyond the finite tensor product |
+| [Textbook](lean/Textbook.lean) | With commuting positive effects and a unit vector on a complex Hilbert space, a single deterministic map for both players dominates every such strategy at that error probability | This formulation uses the same measurement theorem. It gives a dominance statement without restating the closed formula. |
 
 In `Measurements.lean`, an answer index $i$ on question $u$ is relative. The actual output is $u\oplus i$. The function `success` sums over the uniform hidden string and the two independently corrupted questions. The theorem `Emergence.TwoBit.optimal_measurement` uses the odds $t=p/(1-p)$ in the interval $[0,1]$. The channel is symmetric under complementing the input questions when $p>1/2$.
 

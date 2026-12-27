@@ -10,6 +10,8 @@ Write $P_k$ for orthogonal projection onto the $k$th Hermite degree in standard 
 \]
 For even functions $\mathcal S_\rho$ is just the covariance at correlation $\rho$.
 
+For $F=2\one_A-1$ with $A=-A$, Liu \cite[Thm.~1.1]{liu} already gives the sharp bound and a deficit of order $\rho^2/n$. Take both sets equal and multiply the indicator covariance by four. Liu also treats two different sets, gives a weighted deficit in the proof and calculates the optimal first correction in Corollary~5.2. Here the functional deletes degree one for arbitrary bounded functions but keeps odd degrees at least three. On indicators of sets with zero barycenter this deletion does not change covariance.
+
 \begin{theorem}[A dimension-free bound after removing linear response]\label{th:gauss}
 There are absolute constants $c,\rho_0>0$ such that, for every measurable $F:\mathbb R^n\to[-1,1]$ and $0<\rho\le\rho_0$,
 \[
@@ -65,7 +67,9 @@ Taking $F=2\one_E-1$, $\E[X\one_E]=0$ suffices for
 \[
             \Prob(X\in E,Y\in E)=p^2+\mathcal S_\rho(F)/4 ,
 \]
-where $X,Y$ are standard Gaussian vectors with cross covariance $\rho I$ and $p=\Prob(X\in E)$. At $p=1/2$ and all sufficiently large finite dimensions this proves the ball assertion of \cite[Conj.~3]{heilman} for small correlations. At complementary measures $p,1-p$ the corresponding minimum with the first set centrally symmetric follows by applying Cauchy--Schwarz to the degrees $k\ge2$ for the first set and the complement of the second. The degree-one product vanishes. Coincident maximizing cylinders for the two measure-$p$ sets give equality. This addresses a regime of \cite[Conj.~2]{heilman}. The general ball conjectures have counterexamples \cite{heilman}. Here one sees precisely how the full-dimensional ball loses to cylinders even arbitrarily close to half measure as the dimension varies. The perimeter problem studied in \cite{chen} has a different objective. Formally letting $\rho\uparrow1$ in the coefficient in \eqref{eq:ranklimit} gives $1/(9\pi)$, the perimeter coefficient in that work. Our optimality proof is for small correlations.
+where $X,Y$ are standard Gaussian vectors with cross covariance $\rho I$ and $p=\Prob(X\in E)$. Liu \cite[Thm.~5.1 and Eq.~(5.2)]{liu} obtains the limiting fraction of dimensions used by near optimizers among even sets for biases of order $n^{-1/2}$. The transition coefficient there equals \eqref{eq:ranklimit}, since $3v_\rho^2+2=(5-\rho^2)/(1+\rho^2)$. Liu's Proposition~6.1 already orders neighboring ranks among round competitors. The additional step in \cref{th:cyl} is exact reduction of the full bounded-function problem for $\mathcal S_\rho$ to those competitors in the stated regime.
+
+At $p=1/2$ and all sufficiently large finite dimensions this proves the ball assertion of \cite[Conj.~3]{heilman} for small correlations. At complementary measures $p,1-p$ the corresponding minimum with the first set centrally symmetric follows by applying Cauchy--Schwarz to the degrees $k\ge2$ for the first set and the complement of the second. The degree-one product vanishes. Coincident maximizing cylinders for the two measure-$p$ sets give equality. This addresses a regime of \cite[Conj.~2]{heilman}. See also the related quadratic and dimension questions in \cite[Questions~1--3]{heilman}. The general ball conjectures have counterexamples \cite{heilman}. Here one sees precisely how the full-dimensional ball loses to cylinders even arbitrarily close to half measure as the dimension varies. The perimeter problem studied in \cite{chen} has a different objective. Formally letting $\rho\uparrow1$ in the coefficient in \eqref{eq:ranklimit} gives $1/(9\pi)$, the perimeter coefficient in that work. Our optimality proof is for small correlations.
 
 \paragraph{Proof strategy.}
 A first moment bound of Galatan \cite{galatan} restricts dangerous competitors to quadratic forms with small individual coefficients and functions close to their signs. A bound on the higher degrees by $\rho^3$ would lose even the order $1/n$ deficit. For the rank assertion, errors of order $1/n$ would themselves be too large. We bound the errors by a weighted squared distance from a \emph{chosen} comparison cylinder. The estimate also permits zero coefficients. We first compare with a convenient rank, then round the actual spectrum and compare again at the rank that rounding produces.
@@ -80,7 +84,7 @@ For all the quadratic forms in \eqref{eq:quad},
 \]
 \end{lemma}
 \begin{proof}
-We give a direct degree-two derivation of the identity in \cite[Eq.~(3.6)]{galatan}, using Galatan's complex interpolation with a single regularized test function. Let $w_0=2$, $w_i=1$ for $1\le i\le n$. For $0\le r\le1$ set
+We give a direct degree-two derivation of the identity in \cite[Eq.~(3.6)]{galatan}, using Galatan's complex interpolation and the regularized test $1/(s+\eta)$ from his Remark~1.4. Let $w_0=2$, $w_i=1$ for $1\le i\le n$. For $0\le r\le1$ set
 \[
  Z_i=\sqrt{(1+r^{w_i})/2}\,X_i+
              \mathrm i\sqrt{(1-r^{w_i})/2}\,X'_i
@@ -150,6 +154,8 @@ For any \emph{fixed} $M$ used below, on decreasing the upper bound on $\kappa$,
 Indeed use the chord of $\log(1+4u t^2)$ on $[0,\kappa_0]$ for $\lambda_i^2\le\kappa_0$, and sum using $\sum_i\lambda_i^2=1/2$. The same argument works for subcollections with sum of squares bounded below. Thus the corresponding variables have uniformly bounded densities. This also holds for $Q(sx+\sqrt{1-s^2}\,G)$, uniformly in $x$ and $|s|\le1/2$, since a shift of a normal in a squared term adds a characteristic-function factor of modulus at most one.
 
 We will use $\|P\|_4\le 3^{k/2}\|P\|_2$ for a Gaussian polynomial of degree at most $k$. One can obtain this directly from \eqref{eq:bonami} by replacing each normal by a normalized sum of independent signs and taking limits of moments. The limit follows by expansion, as only pairings survive at top order. In particular $\|T_{1/2}H\|_4\le C\|H\|_2$ by summing $(\sqrt3/2)^k\|P_k H\|_2$. Iteration on squares also bounds any fixed higher moment of a fixed-degree polynomial by its second moment with constants depending on the degrees and exponents.
+
+The following estimate is the bounded-function form of Liu's weighted disagreement bounds \cite[Eq.~(3.7)]{liu}. There the difference is between an even indicator and its matched quadratic threshold. We record the argument for arbitrary bounded perturbations in the small-$\kappa$ regime above.
 
 \begin{lemma}[A weighted boundary estimate]\label{lem:margin}
 For any real $m$ let $|g|\le2$ and $w=\E[|g|\min(|Q-m|,1)]$. Then

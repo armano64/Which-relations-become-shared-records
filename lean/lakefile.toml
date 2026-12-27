@@ -39,3 +39,12 @@ name = "Hankel"
 
 [[lean_lib]]
 name = "Measurements"
+
+[[lean_lib]]
+name = "Probability"
+
+[[lean_lib]]
+name = "FiniteGame"
+
+[[lean_lib]]
+name = "Textbook"

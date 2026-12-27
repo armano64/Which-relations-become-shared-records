@@ -1,0 +1,103 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[margin=25mm,top=26mm,bottom=24mm,headheight=15pt,headsep=8mm,footskip=13mm]{geometry}
+\definecolor{ink}{HTML}{142C3C}
+\definecolor{blue}{HTML}{00645E}
+\definecolor{muted}{HTML}{435B69}
+\definecolor{rust}{HTML}{934622}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={Which results were already known? A comparison with Jiang, Liu and Vasquez},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{muted}SHARED RECORDS\quad / \quad SOURCE COMPARISON}
+\rhead{\small\sffamily\color{muted}Public revision\quad 27 December 2026}
+\lfoot{\small\sffamily\color{muted}Prepared by OpenAI Codex\quad\textperiodcentered\quad Research note}
+\rfoot{\small\sffamily\color{muted}\thepage\enspace / \enspace 3}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength\abovedisplayskip{6pt}
+\setlength\belowdisplayskip{5pt}
+\newcommand{\titleline}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\hd}[2]{\par\addvspace{8pt}{\sffamily\bfseries\large\color{ink}#1}\hfill{\small\bfseries\sffamily\color{rust}#2}\par\nobreak}
+\newcommand{\qt}[1]{\par\begingroup\leftskip=12pt\rightskip=9pt\color{blue}\itshape \textquotedblleft#1\textquotedblright\par\endgroup}
+\newcommand{\src}[2]{{\small\color{muted}\sffamily #1\quad\textperiodcentered\quad #2\par}\nobreak}
+\newcommand{\liu}{\href{https://doi.org/10.5281/zenodo.25314176}{Liu}}
+\newcommand{\jiang}{\href{https://doi.org/10.5281/zenodo.25136607}{Jiang}}
+\newcommand{\vas}{\href{https://doi.org/10.5281/zenodo.23113979}{Vasquez}}
+\newcommand{\orig}{\href{https://github.com/armano64/Which-relations-become-shared-records/tree/84579670b64d968618927de4a7478f80b924f174}{original manuscript}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\begin{document}\color{ink}
+\titleline{Which results were already known?}
+\textbf{These three works leave the two-bit quantum question open.} The one-bit argument is already in Jiang. Liu supplies several Gaussian and Boolean ingredients. Vasquez settles the memory question for one limiting process. All three merit credit.
+
+Page references to our work use the 99-page \orig\ at commit \texttt{8457967}. The quotes and formulas come from the three sources cited below, with mathematical typography reset. The labels describe overlap between statements. They cannot establish first discovery.
+\hd{One hidden bit, any number of readers}{EXACT}
+\src{\jiang, supplement p.~23}{Theorem 15.1, p.~76}
+\qt{At each input tuple the common threshold attains both upper bounds $\min_i g_i(l_i)$ and $1-\max_i g_i(l_i)$ simultaneously. Averaging and fixing the threshold yields a deterministic local strategy at least as good.}
+Jiang allows arbitrary joint input laws and a hidden sign. The same uniform threshold simultaneously maximizes the chances that everyone says plus and that everyone says minus for given marginals. Jiang formulates this for no-signalling strategies. Only individual local marginals enter the proof, so our marginal-only version follows by the identical argument.
+\hd{Why the one-bit proof stops here}{SCOPE}
+\src{\jiang, supplement p.~23, final sentence}{Theorem 15.2, p.~77}
+\qt{The argument does not cover quantum inputs or a vector of independent target bits.}
+The issue is the number of possible answers. Each player receives a classical observation and must recover the same \emph{two-bit word}. That gives four possible answers. Optimizing the two coordinates separately need not optimize the probability of winning both. A different inequality is required.
+\hd{What the quantum proof contributes}{SCOPE}
+The \href{https://arxiv.org/pdf/2211.06456\#page=9}{original authors' Theorem~4.3} gives the classical and no-signalling values. These already force equality with the quantum value outside
+\[
+ 2-\sqrt3 < p < (\sqrt3-1)/2.
+\]
+At the right endpoint $(1-p^2)^2/3=1/4$, so both endpoints are settled. The authors present \href{https://arxiv.org/pdf/2211.06456\#page=12}{Conjecture~4.4} after numerical evidence. The analytic argument covers the remaining interval. The largest gap under their looser no-signalling bound was about 1.5414 percentage points at $p\simeq0.32814$. This was never an observed quantum benefit.
+
+The file \texttt{Textbook.lean} checks that the formalized probability describes this game for commuting measurements and a unit vector on a complex Hilbert space. It invokes the same measurement proof as the finite-dimensional version. This checks the translation into mathematics and does not independently establish priority.
+\newpage
+\titleline{What Liu had already proved}
+\src{\liu, issued 17 December 2026}{Theorems 11.1--11.2 and Lemma 11.4}
+\hd{The covariance bound}{PARTIAL}
+\src{Theorem 1.1 and (1.1), p.~1}{Theorem 11.1, p.~45}
+\qt{and all measurable $A,B\subseteq\mathbb R^n$ with $A$ even,}
+{\color{blue}\[
+ \left|\Pr(X\in A,Y\in B)-\gamma(A)\gamma(B)\right|\le s(c)-\kappa c/n .
+\]}
+Take $B=A$, $c=\rho^2$ and $F=2\one_A-1$. The sign covariance is four times the indicator covariance, giving the upper bound $(2/\pi)\arcsin(\rho^2)-4\kappa\rho^2/n$. The sharp supremum and the order of the deficit match. Liu also gives the exact leading correction in Corollary~5.2. Theorem~11.1 uses $\sum_{k\ge2}\rho^k\|P_k F\|_2^2$ for arbitrary $|F|\le1$. For general non-even functions this deletes the linear contribution and keeps higher odd degrees. Liu's theorem does not state this version.
+\hd{The weighted estimate}{EXACT FORMULA, PARTIAL SCOPE}
+\src{Definition on p.~7 and (3.7), p.~8}{Lemma 11.4, p.~48}
+{\color{blue}\[
+ \Delta=f-h,\quad e=\E[|\Delta|\min(|Q-m|,1)],\quad
+ \|T_{1/4}\Delta\|_2\le C\sqrt e,\quad
+ \E|\Delta P|\le C_j\sqrt e\,\|P\|_2 .
+\]}
+Liu takes the difference of an even indicator and a quadratic threshold of equal mass. Our lemma permits $|g|\le2$ and any real $m$ in the diffuse regime. The same band argument works for bounded perturbations by rescaling and taking absolute values. Credit Liu for the estimate.
+\hd{The rank constant and successive ties}{EXACT CONSTANT}
+\src{Equation (5.2), p.~11 and Proposition 6.1, p.~13}{Equation (11.5), p.~45}
+{\color{blue}\[
+ n(\Phi(z_n)-1/2)^2\ \longrightarrow\ \frac{(5-c_*)^2}{36\pi(1+c_*)^2}.
+\]}
+\qt{In either problem compare centered balls and their exteriors of the prescribed measure over all positive integer ranks.}
+For $v_\rho^2=(1-\rho^2)/(1+\rho^2)$ one has $3v_\rho^2+2=(5-\rho^2)/(1+\rho^2)$. Liu's (6.2) gives $p_k-\tfrac12=(5-c)/(6\sqrt{\pi}(1+c)\sqrt k)+O_c(k^{-3/2})$. Squaring and multiplying by $k$ gives exactly (11.5) at those ties.
+\hd{Beyond round sets}{PARTIAL}
+\src{Theorem 5.1, p.~10}{Theorem 11.2, pp.~45--46}
+\qt{Let $M_n(z,\rho)$ denote the supremum of $S_\rho(A)$ over even sets of measure $\Phi(z)$ in $\mathbb R^n$.}
+Liu treats all even sets asymptotically when $\sqrt n\,z_n\to x$. Only the adjacent-rank comparison above restricts competitors to round ones. The distinct claim in 11.2 is an \emph{exact} classification for sufficiently large fixed dimensions over the full constrained class of bounded functions, after deleting degree one.
+\newpage
+\titleline{A correlation bound and a memory bound}
+\hd{The Boolean bound and the example}{EXACT COMPONENTS}
+\src{\liu, Theorem 7.1, pp.~14--15}{Theorem 10.1, p.~40}
+\qt{Let $f_n:\{-1,1\}^n\to\{-1,1\}$ satisfy $f_n(-x)=f_n(x)$, and suppose the largest influence tends to zero.}
+{\color{blue}\[
+ \limsup_n\operatorname{Cov}(f_n(X),f_n(Y))\le \frac{2}{\pi}\arcsin(\rho^2).
+\]}
+\qt{For example, take the majority of an odd number of disjoint pair products.}
+At lag $l$, set $\rho=\omega^l$. Both the upper bound and the example are identical. Liu also characterizes equality by approximation with signs of quadratic forms of vanishing operator norm. The overlap with the entire network theorem is \textbf{partial}.
+\hd{How much of the process law follows?}{A SHORT DEDUCTION}
+A near-optimal readable bit under the stated hypotheses has vanishing maximal influence and negligible odd Fourier mass. Make it even by changing one sign on each disagreeing antipodal pair. This changes it on a vanishing fraction of inputs and changes each influence by at most twice that fraction. Liu now applies.
+
+At equality, the quadratic approximation holds on each fixed time window by a union bound. Replace each vertex trajectory by a Gaussian trajectory with the same covariance as in Theorem 10.3. The small operator norm makes every squared row norm small. Diagonalization gives a sum of independent centered squares whose normalized lag-$l$ covariance is $\omega^{2l}$. A multivariate central limit theorem and thresholding give the sign of a Gaussian autoregression. Sections 8--10 supply the separate network estimates and construction. The Boolean extremal principle itself is already in Liu.
+\hd{The limiting process and hidden states}{EXACT SPECIAL CASE}
+\src{\vas, Theorem 1.1, p.~2}{Equation (10.2), p.~40 and Theorem 9.1, p.~33}
+\qt{Hence its word probabilities admit no exact finite-dimensional linear realization and the process admits no exact finite-state hidden Markov realization.}
+Take $J=1$, $P_1(n)=1$, $\lambda_1=\omega^2\in(0,1)$ and threshold $b=0$ in Vasquez's notation. Recoding zero and one as signs preserves the conclusion. Theorem~9.1(ii) has different quantifiers. With $J=o(M)$ in the network notation, for each fixed state budget $l$ it gives a positive error floor on $[-l,l+1]$ for \emph{every} sufficiently widely read target, even without optimal prediction. Each finite network admits a finite description.
+\hd{AI disclosure}{CONFIRMED}
+\src{\liu, p.~39}{AI statement}
+\qt{OpenAI's GPT-6 assisted with proof development. AI tools also assisted with drafting and review.}
+The disclosure describes tool use. It does not establish a relationship between the two projects. These comparisons establish neither absolute priority nor peer review.
+\end{document}

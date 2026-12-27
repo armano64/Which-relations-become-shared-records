@@ -28,7 +28,7 @@ These notes collect failed shortcuts and questions that could change the interpr
 
 The model draws on spin synchronization, information percolation, redundancy in quantum measurement, lumpability, finite-rank tests for hidden states and Gaussian noise stability. A function of a Markov chain can have memory. Independent microscopic flips, an invisible absolute sign and reliable estimates of comparisons are each familiar phenomena.
 
-The proposed advance is the combination of a sharp optimization over possible questions with a necessity theorem for the histories of **all** questions reaching the optimal order in a specified regime. Two further results can be assessed on their own terms. Section 11 identifies Gaussian maximizers in a restricted regime near half measure. Section 15 gives an exact certificate for [Conjecture 4.4 of Escolà-Farràs et al.](https://quantum-journal.org/papers/q-2025-04-15-1706/pdf/#page=12). The literature comparison is evidence about scope. A new proof does not by itself establish who was first.
+The main question for assessment is the combination of a sharp optimization over possible questions with a necessity theorem for the histories of **all** questions reaching the optimal order in a specified regime. Two further results can be assessed on their own terms. Section 11 studies exact Gaussian maximizers near half measure, building on the covariance and rank comparisons of [Liu](https://doi.org/10.5281/zenodo.25314176). Section 15 gives an exact certificate for [Conjecture 4.4 of Escolà-Farràs et al.](https://quantum-journal.org/papers/q-2025-04-15-1706/pdf/#page=12). The literature comparison is evidence about scope. A new proof does not by itself establish who was first.
 
 ## Remaining questions
 

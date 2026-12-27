@@ -1,0 +1,279 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[margin=28mm,top=26mm,bottom=27mm,headheight=15pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage{xcolor,booktabs,fancyhdr}
+\definecolor{ink}{HTML}{152D3B}
+\definecolor{accent}{HTML}{00625D}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,
+pdfdisplaydoctitle=true,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={No quantum advantage for two copies of the binary symmetric channel game},
+pdfauthor={Arman Ouveysi},pdfsubject={An exact bound for local simultaneous state discrimination}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\itshape Two copies of the binary symmetric channel game}
+\fancyhead[R]{\small\color{ink}A. Ouveysi}
+\fancyfoot[C]{\small\thepage}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\XX}{\{0,1\}^2}
+\newcommand{\W}{\mathcal W}
+\newcommand{\K}{\mathcal K}
+\newcommand{\LL}{\mathcal L}
+\newtheoremstyle{result}{8pt}{8pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\urlstyle{same}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}No quantum advantage for two copies\\[4pt]
+of the binary symmetric channel game\par}
+\vspace{10pt}
+{\large Arman Ouveysi\par}
+\vspace{4pt}
+{\small Preprint\enspace\textperiodcentered\enspace 27 December 2026\par}
+\end{center}
+\begin{abstract}
+Two separated players each receive a noisy copy of a uniformly random two-bit word. They win only if both recover the entire word. We prove that shared entanglement gives no advantage for all crossover probabilities in $[0,1/2]$, resolving Conjecture~4.4 of Escol\`a-Farr\`as et al.\ (\emph{Quantum} \textbf{9}, 1706, 2025). A four-point Fourier transform reduces the upper bound to explicit sums of squares. The certificate also applies to a class of correlated errors. Lean~4 proofs treat finite-dimensional states and commuting measurements on a complex Hilbert space.
+\end{abstract}
+
+\section{The game and the result}
+
+In local simultaneous state discrimination~\cite{most}, separated players try to identify the same hidden label. Here the referee chooses $X$ uniformly from $G=\XX$ and sends Alice and Bob the words $a=X\oplus N_A$ and $b=X\oplus N_B$. The four noise bits are independent of each other and of $X$, with probability $p$ of a flip. The players know $p$ and may coordinate beforehand. After receiving their words they cannot communicate. Each may use both bits jointly. Winning requires both answers to equal $X$.
+
+Write $\omega_c(p)$ for the best classical probability and $\omega_q(p)$ for the supremum allowing a shared quantum state of arbitrary finite local dimension. The state is independent of the referee's choices. Classical shared randomness amounts to a mixture of pairs of deterministic maps.
+
+\begin{theorem}\label{thm:main}
+For $0\le p\le 1/2$,
+\begin{equation}\label{eq:main}
+ \omega_q(p)=\omega_c(p)=
+ \max\left\{(1-p)^4,\ \frac{(1-p^2)^2+(1-p)^4}{4},\ \frac14\right\}.
+\end{equation}
+\end{theorem}
+
+Escol\`a-Farr\`as et al.~\cite[Theorem~4.3]{ef} determined the classical value and the value under the weaker no-signalling constraints. Those values coincide except on
+\[
+         2-\sqrt3 < p < (\sqrt3-1)/2.
+\]
+On this interval the latter value is $(1-p^2)^2/3$. Numerical semidefinite bounds based on the hierarchy of Navascu\'es, Pironio and Ac\'in~\cite{npa} suggested equality of the quantum and classical values throughout~\cite[Conjecture~4.4]{ef}. The thesis account~\cite[p.~120]{thesis} likewise reports numerical evidence. The contribution here is an exact inequality for the quantum value, independent of dimension. It concerns two copies. The bound does not address arbitrary repetition.
+
+\smallskip
+{\footnotesize\noindent This note develops Theorem~15.2 of the public research manuscript~\cite{records}. The contribution statement on the last page describes the use of generative AI.\par}
+\newpage
+
+\section{Classical strategies and the quantum score}
+
+Identify $00,01,10,11$ with $0,1,2,3$ in that order. Write $|i|$ for Hamming weight and $\oplus$ for bitwise addition modulo two. The following three classical rules attain the three entries in~\eqref{eq:main}. Both players use the same map.
+\begin{center}
+\begin{tabular}{@{}llc@{}}
+\toprule
+Rule & Outputs on $0,1,2,3$ & Joint success probability\\
+\midrule
+Return the observation & $0,1,2,3$ & $(1-p)^4$\\
+Return $3$ only on $3$ & $0,0,0,3$ & $\big((1-p^2)^2+(1-p)^4\big)/4$\\
+Always return $0$ & $0,0,0,0$ & $1/4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the middle rule the conditional success probabilities of one player on secrets $0,1,2,3$ are $1-p^2,0,0,(1-p)^2$. The players' successes are conditionally independent for this rule. Averaging the squares gives the second entry.
+
+For instance, at $p=2/7$ the first rule wins with probability $625/2401$ and the second with $1325/4802$. The latter is about $27.59\%$. A player trying to win alone should report the received word. A pair trying to win together can do better by giving up on two secrets and concentrating their successes on the other two.
+
+\subsection{A representation by real vectors}
+
+For each question $a$ let $E_{ai}$ be Alice's effect for answer $a\oplus i$, extended by the identity on Bob's space. Let $F_{bj}$ be Bob's analogous effect. Each row consists of positive operators summing to the identity. Operators belonging to different players commute. For a density matrix $\rho$ the joint probability of these answers is $\Tr(\rho E_{ai} F_{bj})$.
+
+Work on the real inner product space of complex matrices with
+$\langle X,Y\rangle=\operatorname{Re}\Tr(YX^*)$. Put $\psi=\sqrt{\rho}$, a unit vector. The operators $E_{ai}$ and $F_{bj}$ act by left multiplication. In a direct sum of this space and two groups of four further copies put
+\[
+ \begin{aligned}
+ U_{ai}&=\left(E_{ai}\psi,\
+    \big(\sqrt{E_{ak}}(\one_{\{i=k\}}\psi-E_{ai}\psi)\big)_{k\in G},\ 0\right),\\
+ V_{bj}&=\left(F_{bj}\psi,\ 0,\
+    \big(\sqrt{F_{bk}}(\one_{\{j=k\}}\psi-F_{bj}\psi)\big)_{k\in G}\right).
+ \end{aligned}
+\]
+Each row sums to $(\psi,0,0)$ because $\sum_i E_{ai}=\sum_j F_{bj}=I$. For fixed $a$, the contribution of the additional coordinates to $\langle U_{ai},U_{ai'}\rangle$ is
+\begin{align*}
+ &\sum_k\langle \one_{\{i=k\}}\psi-E_{ai}\psi,\
+           E_{ak}(\one_{\{i'=k\}}\psi-E_{ai'}\psi)\rangle\\
+ &\hspace{32mm}=\one_{\{i=i'\}}\langle\psi,E_{ai}\psi\rangle-\langle E_{ai}\psi,E_{ai'}\psi\rangle .
+\end{align*}
+Hence the row is orthogonal, as is each row of $V$. The two extra groups are disjoint, so
+\[
+ \langle U_{ai},V_{bj}\rangle=\langle E_{ai}\psi,F_{bj}\psi\rangle
+       =\Tr(\rho E_{ai}F_{bj})\ge0 ,
+\]
+where the last trace is real since the commuting product is positive. This argument allows general positive operator-valued measurements. In particular it never requires the effects for different questions of one player to commute.
+
+\newpage
+\section{An upper bound for a family of scores}
+
+For a pair of vector families as above and nonnegative weights $w=(A,B,C,D,E)$ indexed from zero, define
+\begin{equation}\label{eq:scaled}
+ S(w)=\sum_{a,b,i,j\in G}
+   \one_{\{i\oplus j=a\oplus b\}}\,w_{|i|+|j|}\langle U_{ai},V_{bj}\rangle .
+\end{equation}
+The indicator says that the two guesses agree. When it is one, there is exactly one secret on which they win, namely $a\oplus i=b\oplus j$. The two error words are then $i$ and $j$. For $t=p/(1-p)$ the probability of winning equals
+\begin{equation}\label{eq:scaledp}
+                 \frac{S(1,t,t^2,t^3,t^4)}{4(1+t)^4}.
+\end{equation}
+In particular the three rules in Section~2 have scaled scores $4$, $1+(1+2t)^2$ and $(1+t)^4$, respectively.
+
+\begin{lemma}\label{lem:cone}
+Suppose the rows of $U,V$ are orthogonal decompositions of one common unit vector and all cross inner products are nonnegative. If
+\begin{equation}\label{eq:cone}
+   0\le h:=B+C-A/2\le C,\qquad E\le E_*:=A-2C-4D ,
+\end{equation}
+then $S(w)\le 4\ell$ with $\ell=A+h$. The rule $(0,0,0,3)$ attains equality.
+\end{lemma}
+
+\begin{proof}
+When the hidden word is $0$, the middle rule succeeds on both questions exactly when both error words belong to $\{0,1,2\}$. This contributes $A+4B+4C$. When the word is $3$, both questions must be $3$, contributing another $A$. The other secrets contribute zero. Thus the score is $2A+4B+4C=4\ell$. To prove the bound we may increase $E$ to $E_*$ in~\eqref{eq:scaled}. Write $w_*=(A,B,C,D,E_*)$. For each $s\in G$, form the $4\times4$ matrix $W_s$ with entries
+\[
+     (W_s)_{ij}=\one_{\{i\oplus j=s\}}\,(w_*)_{|i|+|j|}.
+\]
+We enlarge these coefficients once more. Set $K_s=W_s+P_s$, with $P_0=0$,
+\[
+ P_1=\begin{pmatrix}
+ h/2&0&0&D+h/2\\
+ 0&2B&A/2-C&B+D\\
+ 0&A/2-C&0&0\\
+ D+h/2&B+D&0&2D+h/2
+ \end{pmatrix},\qquad
+ P_3=\begin{pmatrix}
+ 0&0&0&0\\
+ 0&0&0&C\\
+ 0&0&0&C\\
+ 0&C&C&2C
+ \end{pmatrix},
+\]
+and obtain $P_2$ by exchanging rows $1,2$ and columns $1,2$ of $P_1$, indexing from zero. All entries added are nonnegative since $A/2-C\ge 2D$. Thus
+\[
+   S(w)\le S_K:=\sum_{a,b,i,j\in G} (K_{a\oplus b})_{ij}\langle U_{ai},V_{bj}\rangle.
+\]
+The purpose of the extra coefficients is to make the following quadratic forms nonnegative on the subspaces determined by the row sums.
+
+\newpage
+Set $x=C+2D+h$, $y=A-2C+h$, $z=A/2+2D+h$ and define
+\[
+ L=\begin{pmatrix}
+  \ell&B&B&x\\ B&\ell&y&z\\ B&y&\ell&z\\ x&z&z&\ell
+ \end{pmatrix},\qquad
+ \LL=\operatorname{diag}(L,L,L,L),\qquad
+ \K=(K_{a\oplus b})_{a,b\in G}.
+\]
+For a symmetric matrix $M$ write $M[q]=\sum_{ij}M_{ij}\langle q_i,q_j\rangle$.
+Row orthogonality gives $\LL[U]=\LL[V]=4\ell$. Polarizing,
+\[
+ 4\ell-S_K=\tfrac14\big((\LL-\K)[U+V]+(\LL+\K)[U-V]\big).
+\]
+For $r\in G$ put $\widehat U_{ri}=\sum_a(-1)^{r\cdot a}U_{ai}$, and define $\widehat V_{ri}$ and $\widehat K_r=\sum_s(-1)^{r\cdot s}K_s$ in the same way. Here $r\cdot a$ is the binary dot product. Orthogonality of the four characters gives
+\begin{equation}\label{eq:fourier}
+ 4\ell-S_K=\tfrac1{16}\sum_{r\in G}
+ \left((L-\widehat K_r)[\widehat U_r+\widehat V_r]
+       +(L+\widehat K_r)[\widehat U_r-\widehat V_r]\right).
+\end{equation}
+Since all row sums agree, the tuple $\widehat U_r-\widehat V_r$ sums to zero for every $r$, as does $\widehat U_r+\widehat V_r$ for $r\ne0$.
+
+The following table gives the expansions needed for~\eqref{eq:fourier}. In the top row the $r=0$ identity is unrestricted. In every other identity use $q_0=-q_1-q_2-q_3$.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & $r=0$ & $r=1,2$ & $r=3$ \\ \midrule
+$(L-\widehat K_r)[q]$ & $(C-h)\|q_1-q_2\|^2$ & $C\|q_1+q_2\|^2$ & $(C+h)\|q_1-q_2\|^2$\\
+$m_r$ & $2C$ & $C$ & $2C$\\
+$n_r$ & $C+h$ & $2C$ & $C-h$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{align*}
+ (L+\widehat K_r)[q]
+    &= 2A\|q_1+q_2+q_3\|^2+2E_*\|q_3\|^2\\
+    &\quad +m_r\|q_1+q_2\|^2+n_r\|q_1-q_2\|^2 .
+\end{align*}
+For example, to check any restricted form with matrix $M$, take $T$ with columns $e_j-e_0$ for $j=1,2,3$. The $(i,j)$ entry of $T^\top M T$ is $M_{ij}-M_{i0}-M_{0j}+M_{00}$. For $M=L-\widehat K_1$ this gives $C(1,1,0)^\top(1,1,0)$. Substitution gives the remaining entries as displayed. Every coefficient is nonnegative by~\eqref{eq:cone}. This proves $S(w)\le S_K\le 4\ell$.
+\end{proof}
+
+\paragraph{Scope of the certificate.}
+The proof uses only a common unit row sum, orthogonality within each row, and nonnegative cross inner products. Theorem~\ref{thm:main} holds even if the players optimize over all vector families with these properties. No-signalling alone fixes local marginals but need not supply such vectors.
+
+\newpage
+\section{Completing the proof and testing the boundary}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Apply Lemma~\ref{lem:cone} to $(A,B,C,D,E)=(1,t,t^2,t^3,t^4)$.
+Put $t_1=(\sqrt3-1)/2$ and let $t_2$ be the positive root of
+\[
+                         2t^2+4t^3+t^4=1 .
+\]
+The left side is strictly increasing for $t>0$. It is below one at $2/5>t_1$ and above one at $1/2$. For $t_1\le t\le t_2$ we have $0\le t+t^2-1/2\le t^2$, and the second condition of~\eqref{eq:cone} holds. The scaled upper bound $4\ell=1+(1+2t)^2$ is attained by the middle rule. At $t_1$ this equals $4$ and at $t_2$ it equals $(1+t_2)^4$.
+
+For $0\le t\le t_1$, the scaled score of each fixed strategy is nondecreasing in $t$ since the coefficients in~\eqref{eq:scaled} are nonnegative. Its value is at most $4$ at $t_1$. The rule returning each player's input attains $4$ on the entire lower interval.
+
+For $t\ge t_2$, let $p_2=t_2/(1+t_2)$. A player who receives the channel at error rate $p_2$ can simulate rate $p$ by further flipping each received bit with probability $(p-p_2)/(1-2p_2)$. For fixed flip masks $r,s$ use $U_{a\oplus r,i\oplus r},V_{b\oplus s,j\oplus s}$ in place of $U_{ai},V_{bj}$. This preserves the vector hypotheses and the intended absolute outputs. Average the scores over independent masks. The \emph{unscaled} optimum is thus at most $1/4$. The constant rule attains this value. Dividing the three scores by $4(1+t)^4$ proves~\eqref{eq:main}.
+\end{proof}
+
+\subsection{A comparison with no-signalling correlations}
+
+The following form of the strategy in~\cite[Eq.~(20)]{ef} makes the gap transparent. For a question $a$ take the three-element set $C_a=G\setminus\{a\oplus3\}$. On input pair $(a,b)$, couple the uniform laws on $C_a,C_b$ by pairing each common element with itself. If $a\ne b$, pair their two remaining elements. Give each of the three pairs mass $1/3$. The marginals are local, so this is no-signalling.
+
+The secret is in both sets precisely when neither of the players has both bits flipped. The rule therefore wins with probability $(1-p^2)^2/3$. At $p=2/7$ this gives $675/2401$, exceeding the exact quantum value by $25/4802$. Thus marginal consistency alone cannot prove Theorem~\ref{thm:main}.
+
+\subsection{An unannounced change in noise}
+
+Suppose the referee privately tosses a fair coin to choose the crossover rate $P$ for the entire trial, either $1/4$ or $1/3$. The flips are independent conditional on $P$. These rates lie on opposite sides of the interval where the middle rule is optimal. Even so, the middle rule is optimal for the mixture, as we verify next.
+
+The probability of each specified error pattern of weight $k$ is
+$w_k=\mathbb E[P^k(1-P)^{4-k}]$. In the notation of Lemma~\ref{lem:cone},
+\[
+   (A,B,C,D,E)=\frac{1}{41472}(10657,4235,1753,755,337).
+\]
+Then $h=1319/82944$, $C-h=27/1024$ and $E_*-E=1897/20736$. Since the probability of winning is now $S(w)/4$, the optimal joint success probability is
+\[
+                       A+h=\frac{22633}{82944}.
+\]
+Revealing the rate would let the players use the identity rule at $1/4$ and the constant rule at $1/3$. Averaging these two optima gives $145/512$, a strict overestimate of what can be achieved without the side information.
+
+\newpage
+\section{Formal verification}
+
+The \href{https://github.com/armano64/Which-relations-become-shared-records/tree/3977734e58e8f8013447c23666580b459bea69b2/Two-copies}{Lean~4.24.0 proof archive} contains two formalizations of the independent two-copy game.
+\begin{itemize}\raggedright
+\setlength{\itemsep}{2pt}
+\item In \texttt{FiniteGame.lean}, the theorem \texttt{conjecture\_4\_4} in the namespace \texttt{Emergence.TwoBit} proves~\eqref{eq:main}. It uses the channel of \texttt{Probability.lean}, an arbitrary finite-dimensional complex density matrix and local positive effects summing to the identity. A single deterministic rule dominates all classical and quantum strategies and attains the value, also in local dimension one.
+\item \texttt{Textbook.no\_quantum\_advantage} starts from pairs of Boolean inputs. At each $p$ one deterministic rule dominates every strategy using commuting families of positive operator-valued measurements with a unit vector state on any complex Hilbert space.
+\end{itemize}
+Both reduce to \texttt{optimal\_measurement} in \texttt{Measurements.lean}. In particular they share the vector certificate \texttt{bsc\_two}. The connection between the four integer generators and Lemma~\ref{lem:cone} follows from the identity
+\begin{align*}
+(A,B,C,D,E_*)={}&\tfrac h2(4,2,2,0,0)+\tfrac{C-h}2(4,0,2,0,0)\\
+              &+\tfrac D2(8,4,0,2,0)+\tfrac{E_*}2(2,1,0,0,2).
+\end{align*}
+All coefficients are nonnegative. The matrices in the certificate depend linearly on these weights. For the low-noise branch Lean increases $B=t$ to $1/2-t^2$ to obtain the same upper bound $4$ directly. For the high-noise branch it averages independently shifted strategies, which implements the extra flips in the proof.
+
+The formal statement concerns the independent two-copy channel. The examples with no-signalling correlations and with a hidden crossover rate are separate calculations.
+
+\paragraph{Author contribution and use of AI.}
+Arman Ouveysi initiated and directed the broader research project and requested mathematical proofs, adversarial checks and formal verification. OpenAI Codex identified the conjecture, developed the argument, searched the literature, drafted and revised the text and wrote the code and original Lean proofs. Anthropic Claude reviewed the longer manuscript and supplied \texttt{Textbook.lean}. These tools cannot assume authorship responsibility.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{most} C. Majenz, M. Ozols, C. Schaffner and M. Tahmasbi.
+Local simultaneous state discrimination. \emph{Phys. Rev. A} \textbf{109}, 052217 (2024).
+\doi{10.1103/PhysRevA.109.052217}.
+\bibitem{ef} L. Escol\`a-Farr\`as, J. Has, M. Ozols, C. Schaffner and M. Tahmasbi.
+Parallel repetition of local simultaneous state discrimination. \emph{Quantum} \textbf{9}, 1706 (2025).
+\doi{10.22331/q-2025-04-15-1706}.
+\bibitem{npa} M. Navascu\'es, S. Pironio and A. Ac\'in. A convergent hierarchy of semidefinite programs characterizing the set of quantum correlations. \emph{New J. Phys.} \textbf{10}, 073013 (2008). \doi{10.1088/1367-2630/10/7/073013}.
+\bibitem{thesis} L. Escol\`a Farr\`as. \emph{On quantum position verification: Security and experimental constraints}. PhD thesis, University of Amsterdam (2025), \href{https://ir.cwi.nl/pub/35467/ThesisFarras.pdf\#page=141}{Section 6.4.1}.
+\bibitem{records} OpenAI Codex (AI system) and A. Ouveysi, project credits.
+\href{https://github.com/armano64/Which-relations-become-shared-records/tree/84579670b64d968618927de4a7478f80b924f174}{\emph{Which relations become shared records?}} Research manuscript, revision 8457967 (2026), Section 15.2.
+\end{thebibliography}
+\endgroup
+\end{document}

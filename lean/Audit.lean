@@ -1,3 +1,5 @@
+import Textbook
+import FiniteGame
 import Measurements
 import Records
 import Turnover
@@ -28,3 +30,5 @@ import Hankel
 #print axioms Emergence.Turnover.series_majorant
 #print axioms Emergence.Turnover.two_snapshots
 #print axioms Emergence.Turnover.three_snapshots
+#print axioms Emergence.TwoBit.conjecture_4_4
+#print axioms Textbook.no_quantum_advantage

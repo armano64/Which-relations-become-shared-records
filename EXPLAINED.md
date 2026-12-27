@@ -24,7 +24,7 @@ Now let each wire report perfectly with probability 90% and openly fail otherwis
 
 The parts between the endpoints can be replaced at each use. To keep the same bit through time someone must supply a rule, for example feeding one reader's answer into the next system. The calculation gives the reliability of that rule. How such a rule might arise on its own is a different question.
 
-## Why the winning answer can acquire memory
+## When the most widely read answers need more memory
 
 Now each switch can flip on its own. If you know its position today, knowing its position yesterday adds nothing to predicting tomorrow. Statisticians call this the Markov property.
 
@@ -34,6 +34,8 @@ Make every wire into several parallel routes and put several links in each route
 
 - If $a\le b^3$, the very widely shared answers can be approximated using a bounded set of early switches.
 - If $a>b^3$, there are observation periods for which a majority vote over many comparisons reaches more readers than every parity by a factor that grows without bound. In this regime **every** answer reaching a fixed positive fraction of the optimum needs a growing number of possible hidden states as we demand greater accuracy.
+
+In the second case the required observation times and error budgets satisfy $J=o(M)$ in Theorem 9.1(ii). The geometry alone is insufficient. The maximum possible growth exponent of the gain in $\log W$ is $(\alpha-3)/(\alpha+1)$ for $\alpha=\log_b a>3$. This gives no numerical guarantee for a particular finite device. Any finite network has a finite description if we keep track of all its switches.
 
 Why might a majority remember? A win by one vote can turn into a loss more easily than a landslide. A single yes or no hides the margin. Earlier outcomes still carry clues about it.
 
@@ -56,11 +58,15 @@ Choose the example where that fraction is one half. One-step agreement is two th
 
 The numbers follow from the specified mathematical model. The [three-observation check](tests/history_check.py) computes the last column by integrating all eight possible patterns. The table rules out the fitted two-state description in which the current answer is the entire state. The argument about arbitrary hidden memory needs the full rank proof in Section 9.
 
+[Liu](https://doi.org/10.5281/zenodo.25314176) already obtained the correlation bound for even functions with individually negligible inputs and gave the same majority example. [Vasquez](https://doi.org/10.5281/zenodo.23113979) excludes a finite hidden Markov description of this particular limiting process. Theorem 9.1 asks a broader question about *every* sufficiently widely read answer in the specified regime, even when it predicts poorly at the chosen delay.
+
 ## How quantum physics enters
 
 One part of the paper asks how much of a quantum superposition can be recovered when an environment records information about a label. A second question asks whether readers who share entanglement can use it to give the right classical answer together more often.
 
-For two readers receiving independently corrupted copies of the same two-bit string, the best strategy is classical. This proves a specific [published conjecture](https://quantum-journal.org/papers/q-2025-04-15-1706/pdf/#page=12). For a bit error probability of $2/7$, both readers repeating what they see succeeds about 26.03% of the time. Both saying **11** only on seeing **11**, and **00** otherwise, succeeds about 27.59% of the time. Entanglement cannot improve that figure. Section 16 gives a different experiment in which entanglement does help and a third reader makes the single-reader success rate unattainable.
+With a single hidden bit, [Jiang](https://doi.org/10.5281/zenodo.25136607) shows how one shared random threshold suffices for any number of readers. A pair of hidden bits has four possible answers and needs a different proof.
+
+For two readers receiving independently corrupted copies of the same two-bit string, the best strategy is classical. This proves a specific [published conjecture](https://quantum-journal.org/papers/q-2025-04-15-1706/pdf/#page=12). The original authors obtained the classical value throughout and analytic bounds settling the quantum question outside a narrow interval from roughly 26.8% to 36.6% noise. Inside, they had numerical evidence. Theorem 15.2 supplies an exact proof. For a bit error probability of $2/7$, both readers repeating what they see succeeds about 26.03% of the time. Both saying **11** only on seeing **11**, and **00** otherwise, succeeds about 27.59% of the time. Entanglement cannot improve that figure. Section 16 gives a different experiment in which entanglement does help and a third reader makes the single-reader success rate unattainable.
 
 ## What might carry over
 
@@ -70,4 +76,4 @@ For a scientific claim about a collective variable, the useful questions are con
 
 For example, a repeated perceptual report could depend on an unreported margin. Comparing repeat probabilities after different histories can test a proposed model of that report. Several mechanisms can produce the same pattern. A report with memory does not, by itself, explain why anything is experienced.
 
-The contribution is a way to separate these questions mathematically and a proof that, in one family of systems, optimizing access can force a cost in memory. Establishing the same mechanism in nature would require a specific observation model and independent evidence.
+The contribution is a way to separate these questions mathematically and a proof that, in one family of systems, every answer meeting a specified readership target can have an unavoidable memory cost. This is a constraint on which answers qualify. It does not say that adding readers changes the switches or creates memory. Establishing the same mechanism in nature would require a specific observation model and independent evidence.
