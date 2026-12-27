@@ -1,0 +1,76 @@
+def Emergence.TwoBit.add : Q → Q → Q :=
+![![0, 1, 2, 3], ![1, 0, 3, 2], ![2, 3, 0, 1], ![3, 2, 1, 0]]
+def Emergence.TwoBit.wt : Q → ℕ :=
+![0, 1, 1, 2]
+def Emergence.TwoBit.bsc : ℝ → Q → Q → ℝ :=
+fun p x u => p ^ wt (add u x) * (1 - p) ^ (2 - wt (add u x))
+def Emergence.TwoBit.win : ℝ → (Q → Q → Q → ℝ) → ℝ :=
+fun p D => (∑ u, ∑ v, ∑ x, bsc p x u * bsc p x v * D u v x) / 4
+def Emergence.TwoBit.agreed : (Q → Q) → (Q → Q) → Q → Q → Q → ℝ :=
+fun f g u v x => if f u = x ∧ g v = x then 1 else 0
+def Emergence.TwoBit.optimum : ℝ → ℝ :=
+fun p => max ((1 - p) ^ 4) (max (((1 - p ^ 2) ^ 2 + (1 - p) ^ 4) / 4) (1 / 4))
+structure Emergence.TwoBit.State (n : Type) [Fintype n] : Type
+number of parameters: 2
+fields:
+  Emergence.TwoBit.State.rho : Mat n
+  Emergence.TwoBit.State.positive : Matrix.PosSemidef self.rho
+  Emergence.TwoBit.State.mass : Matrix.trace self.rho = 1
+constructor:
+  Emergence.TwoBit.State.mk {n : Type} [Fintype n] (rho : Mat n) (positive : Matrix.PosSemidef rho)
+    (mass : Matrix.trace rho = 1) : State n
+structure Emergence.TwoBit.POVM (n : Type) [Fintype n] [DecidableEq n] : Type
+number of parameters: 3
+fields:
+  Emergence.TwoBit.POVM.E : Q → Q → Mat n
+  Emergence.TwoBit.POVM.positive : ∀ (u x : Q), Matrix.PosSemidef (self.E u x)
+  Emergence.TwoBit.POVM.total : ∀ (u : Q), ∑ x, self.E u x = 1
+constructor:
+  Emergence.TwoBit.POVM.mk {n : Type} [Fintype n] [DecidableEq n] (E : Q → Q → Mat n)
+    (positive : ∀ (u x : Q), Matrix.PosSemidef (E u x)) (total : ∀ (u : Q), ∑ x, E u x = 1) : POVM n
+def Emergence.TwoBit.diagonalBorn : {m n : Type} →
+  [inst : Fintype m] →
+    [inst_1 : DecidableEq m] →
+      [inst_2 : Fintype n] → [inst_3 : DecidableEq n] → State (m × n) → POVM m → POVM n → Q → Q → Q → ℝ :=
+fun {m n} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n] r A B u v x =>
+  (r.rho * Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (A.E u x) (B.E v x)).trace.re
+conjecture_4_4 : ∀ (p : ℝ),
+  0 ≤ p →
+    p ≤ 1 / 2 →
+      ∃ f,
+        win p (agreed f f) = optimum p ∧
+          (∀ (g h : Q → Q), win p (agreed g h) ≤ win p (agreed f f)) ∧
+            (∀ {i j : Type} [inst : Fintype i] [inst_1 : DecidableEq i] [inst_2 : Fintype j] [inst_3 : DecidableEq j]
+                (r : State (i × j)) (A : POVM i) (B : POVM j), win p (diagonalBorn r A B) ≤ win p (agreed f f)) ∧
+              ∃ r A B, win p (diagonalBorn r A B) = optimum p
+'Emergence.TwoBit.conjecture_4_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Emergence.TwoBit.Strategy {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℝ H] (ψ : H) (a b : V H) : Prop
+number of parameters: 6
+fields:
+  Emergence.TwoBit.Strategy.left : ArrayLaw a ψ
+  Emergence.TwoBit.Strategy.right : ArrayLaw b ψ
+  Emergence.TwoBit.Strategy.joint : ∀ (u v i j : Q), 0 ≤ inner ℝ (a u i) (b v j)
+constructor:
+  Emergence.TwoBit.Strategy.mk {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℝ H] {ψ : H} {a b : V H}
+    (left : ArrayLaw a ψ) (right : ArrayLaw b ψ) (joint : ∀ (u v i j : Q), 0 ≤ inner ℝ (a u i) (b v j)) : Strategy ψ a b
+@bsc_two : ∀ {H : Type} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] (t : ℝ),
+  0 ≤ t →
+    t ≤ 1 → ∀ (ψ : H) (a b : V H), Strategy ψ a b → bil (scaled t) a b ≤ max 4 (max (1 + (1 + 2 * t) ^ 2) ((1 + t) ^ 4))
+'Emergence.TwoBit.bsc_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Textbook.win : ℝ → (Textbook.Bits → Textbook.Bits → Textbook.Bits → Textbook.Bits → ℝ) → ℝ :=
+fun p P =>
+  ∑ x,
+    1 / 4 *
+      ∑ a,
+        ∑ b,
+          Textbook.bsc p x.1 a.1 * Textbook.bsc p x.2 a.2 * (Textbook.bsc p x.1 b.1 * Textbook.bsc p x.2 b.2) *
+            P a b x x
+Textbook.no_quantum_advantage : ∀ (p : ℝ),
+  0 ≤ p →
+    p ≤ 1 / 2 →
+      ∃ f,
+        ∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℂ E] [inst_2 : CompleteSpace E]
+          (A B : Textbook.POVM E),
+          (∀ (a x b y : Textbook.Bits), Commute (A.eff a x) (B.eff b y)) →
+            ∀ (ψ : E), ‖ψ‖ = 1 → Textbook.win p (Textbook.quantumLaw A B ψ) ≤ Textbook.win p (Textbook.classicalLaw f f)
+'Textbook.no_quantum_advantage' depends on axioms: [propext, Classical.choice, Quot.sound]

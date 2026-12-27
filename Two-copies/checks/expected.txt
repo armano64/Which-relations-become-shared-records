@@ -1,0 +1,8 @@
+{
+  "two_bit_certificate": "every transformed matrix and bonus coefficient agrees symbolically",
+  "finite_sweep": "exhaustive deterministic checks on a rational grid agree",
+  "exact_example": "1325/4802"
+}
+No-signalling success at 2/7 = 675/2401
+Classical optimum with rate hidden = 22633/82944
+Classical optimum with rate revealed = 145/512

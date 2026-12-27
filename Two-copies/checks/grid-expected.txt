@@ -1,0 +1,3 @@
+All pairs of 256 deterministic maps agree with the maximum formula at p=j/4000 for j=0,...,2000.
+Open interval fraction of [0,1/2] = 19.615242271%
+Largest no-signalling minus classical gap = 1.5414026650 percentage points at p = 0.3281402490
