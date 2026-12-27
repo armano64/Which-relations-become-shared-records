@@ -1,0 +1,80 @@
+\section{What a coherent measurement leaves behind}\label{sec:quantum}
+\subsection{Encoding a coarse relation}
+The preceding experiments admit a coherent realization in which the logical observable is encoded nonlocally. We distinguish the loss of quantum information forced by the observed statistics from any additional disturbance an instrument might cause.
+
+Put one qubit on each physical link, with computational labels $\pm1$. For a depth-$q$ target $G$, write $\mathcal C_i$ for the physical edge words $v=U(\sigma)$ realizing label $i$. For $i$ in the range of $G$ encode the logical basis by
+\begin{equation}\label{eq:code}
+            \ket{\bar i}=|\mathcal C_i|^{-1/2}
+                              \sum_{v\in\mathcal C_i}\ket v .
+\end{equation}
+Every edge word in this construction has exactly two sign preimages, related by global reversal. Distinct labels have disjoint supports.
+
+For $G=P$ the two-dimensional space is the simultaneous $+1$ space of the products of Pauli $Z$ around cycles and of Pauli $X$ on the stars at internal vertices. Indeed, the cycle constraints give precisely the words of vertex products, by propagation from any vertex. Internal flips act transitively at each fixed $P$. The product of $Z$ along a terminal path measures logical $Z$ and the product of $X$ on a terminal cut acts as logical $X$.
+
+\begin{proposition}[Local indistinguishability]\label{prop:code}
+Before monitoring, the marginal on any set of fewer than $\min(a^{h-q},b^{h-q})$ physical qubits is independent of the entire encoded state. For $P$ the threshold at $q=0$ is sharp.
+\end{proposition}
+\begin{proof}
+First refine the labels to the individual skeleton words $w$. In a partial trace to a set $S$ a matrix entry can survive only for physical words agreeing off $S$. Distinct skeleton words differ on some cell product. Their physical representatives then disagree on a cut of that cell, which contains at least $b^{h-q}$ links. Hence off-diagonal reduced operators between distinct skeleton words vanish.
+
+For equality of the diagonal marginals take two fixed skeleton assignments. Prescribe the vertex multipliers sending the first to the second on all skeleton vertices. In each cell the observed links in $S$ cannot contain a terminal path, by their number. Extend the multipliers constantly on components of those links, satisfying both prescribed endpoints. The resulting transformation flips only links outside $S$. Its product of Pauli $X$ operators maps the uniform superposition for the first skeleton word to that for the second. This proves equality of the reduced states. The code \eqref{eq:code} is a subspace of this refined code. For $P$, a shortest path and a smallest cut realize the two stated logical operators at weights $D$ and $W$.
+\end{proof}
+
+\subsection{An exact recovery formula}
+At each edge draw $A$ as a classical flag accessible on both sides. Conditional on the flags apply the isometry
+\[
+       \ket{v_e}\longmapsto
+           \sum_{y_e=\pm1}\sqrt{\Prob(y_e\mid v_e,A_e)}
+                         \ket{v_e,y_e}_{S}\ket{y_e}_{E}.
+\]
+The readers obtain disjoint parts of $E$. Recovery has access only to $S$, including its copy of flags and outcomes. The reduced state of the outcome registers in $E$ is diagonal. For input $\ket{\bar i}$ it has exactly the statistical law of the reports conditional on $G=i$, of density $p_i$. For a superposition of logical basis vectors the output law is the corresponding mixture. For continuous flags one integrates the classically indexed instruments.
+
+\begin{theorem}[Optimal retention of entanglement]\label{th:coherence}
+Let $d$ be the number of logical labels and $Z_{ij}=\int\sqrt{p_i p_j}$. The optimal entanglement fidelity for a maximally entangled logical input and reference is
+\begin{equation}\label{eq:recovery}
+                   F_{\rm opt}=d^{-2}\sum_{i,j} Z_{ij}.
+\end{equation}
+A recovery attains this by sending every matrix unit $\ket i\bra j$ to $Z_{ij}\ket i\bra j$. Formula \eqref{eq:recovery} is an upper bound for any instrument producing these full outcome probabilities on the logical basis, even with the outcome made available to recovery. For $P$ this gives $F_{\rm opt}=(1+z_h)/2$.
+\end{theorem}
+\begin{proof}
+In the branch with full outcome $y$ including flags, the residual images of the logical basis vectors have disjoint supports and norms $\sqrt{p_i(y)}$. Isometrically send the normalized nonzero vectors to their respective basis vectors, completing the channel arbitrarily on the unused subspace. Integration gives the stated action.
+
+Conversely compose the recovery with the branch operation. If its Kraus matrices on the logical space are $K_{y,l}$, the fidelity density is bounded by
+\[
+     d^{-2}\sum_l|\tr K_{y,l}|^2
+         \le d^{-2}\left(\sum_i\sqrt{p_i(y)}\right)^2 .
+\]
+The equality defining the left side follows by taking the overlap with $d^{-1/2}\sum_i\ket i\ket i$ after the channel acts on one factor. For the inequality, the Euclidean norm over $l$ of the $i$th diagonal entries is no larger than the norm of the respective full columns, $\sqrt{p_i(y)}$. Apply the triangle inequality. For general outcomes, take a dominating scalar measure and the positive density of the finite-dimensional Choi matrix of the composed instrument. The columns of its square root give measurable Kraus vectors. Integration proves the upper bound.
+\end{proof}
+
+An apparatus can introduce further decoherence unrelated to the records. The equality therefore uses a specified coupling. For $P$, the residual coherence $2F_{\rm opt}-1$ determines $L_h$ exactly. Theorems~\ref{th:main} and \ref{th:array} turn that quantity into a reader count in this family. The correspondence for a different target requires more information.
+
+\subsection{A sharp asymptotic for the remaining coherence}
+At fixed depth $q$ let $\mathcal W_i$ be the set of skeleton words with label $i$, $n_i=|\mathcal W_i|$, and for $i\ne j$ let $d_{ij}$ be their minimum Hamming distance. Let $N_{ij}$ count the ordered pairs in $\mathcal W_i\times\mathcal W_j$ at distance $d_{ij}$. Write $m=h-q$.
+
+\begin{theorem}[Closest pairs]\label{th:closest}
+For a fixed instrument with $\tau>0$, there is a constant $c>0$ such that
+\begin{equation}\label{eq:closest}
+       Z_{ij}=
+          \frac{N_{ij}}{\sqrt{n_i n_j}}\,
+             z_m^{d_{ij}}\bigl(1+O(e^{-c b^m})\bigr),\qquad i\ne j.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Given a word $w$, the report density $p_w$ is a product of cell laws. The label density $p_i$ is the uniform mixture over $\mathcal W_i$. The pointwise inequality $\sqrt{\sum_l t_l}\le\sum_l\sqrt{t_l}$ for $t_l\ge0$ gives
+\[
+       \sqrt{n_i n_j}\,Z_{ij}\le
+             \sum_{w\in\mathcal W_i,w'\in\mathcal W_j}
+                               z_m^{\ddist(w,w')}.
+\]
+Only the closest pairs matter to leading order since $z_m\le e^{-\tau b^m}$.
+
+For a closest pair with difference set $K$, the normalized density proportional to $\sqrt{p_w p_{w'}}$ is the product of tilted laws in $K$ and ordinary laws with the common sign elsewhere. From these observations one can determine $K$ and the common exterior signs with exponentially small error. To see this, on an ordinary cell of true sign $d$, the probability of $d V_m\le L_m/2$ is at most $e^{L_m/2}z_m$ by integrating $e^{-d V_m}$ against the true law. For a tilted cell, the stochastic domination in \cref{lem:tilt} applies also to $\cosh(sV)$ for $s>0$. By symmetry and parallel independence,
+\[
+          \E_{Q_m}e^{sV_m}\le
+                     \bigl(\E_{Q_0} e^{sV_0}\bigr)^{b^m}.
+\]
+The right-hand base has logarithm $O(s^2)$ near zero, since the tilt has an exponential moment for $|s|<1$. Thus for sufficiently small fixed $s>0$, $\Prob_{Q_m}(|V_m|> L_m/2)\le 2e^{-c b^m}$ by the exponential Markov bound.
+
+Two different closest pairs cannot agree on both $K$ and the exterior signs. If they did, take the first word of one and the second word of the other. On $K$ each pair has opposite signs, and wherever the two first words differ the crossed pair agrees. This would give a strictly smaller distance. Therefore the events specifying $K$ by $|V_m|\le L_m/2$ and the common signs elsewhere are disjoint across closest pairs. Each has probability $1-O(e^{-c b^m})$ under its normalized overlap density. On each event retain just that pair in the lower bound for $\sqrt{n_i n_j p_i p_j}$. Summing the integrals proves \eqref{eq:closest}.
+\end{proof}

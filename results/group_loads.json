@@ -1,0 +1,7 @@
+{
+  "max_absolute_discrepancy": 4.440892098500626e-16,
+  "edge_sign_budgets": [
+    0.5
+  ],
+  "three_parity_bottleneck": 0.75
+}

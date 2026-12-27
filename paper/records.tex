@@ -1,0 +1,134 @@
+\documentclass[11pt,a4paper]{article}
+% Allow byte-identical pdfTeX builds in different working directories.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage[margin=29mm,top=28mm,bottom=28mm,headheight=15pt,headsep=7mm,footskip=13mm]{geometry}
+\usepackage{booktabs,graphicx,xcolor,enumitem,fancyhdr,tikz,xurl}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\definecolor{ink}{HTML}{152D3B}
+\definecolor{teal}{HTML}{00635F}
+\definecolor{light}{HTML}{EEF6F5}
+\definecolor{rust}{HTML}{9D3D24}
+\definecolor{grayink}{HTML}{4A5B65}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
+  pdfdisplaydoctitle=true,bookmarksnumbered=true]{hyperref}
+\providecommand{\RecordByline}{Dr.~Arman Ouveysi, MD}
+\providecommand{\RecordMetadata}{Dr. Arman Ouveysi, MD}
+\providecommand{\RecordEdition}{Preprint}
+\hypersetup{pdfauthor={\RecordMetadata},pdftitle={Which relations become shared records?},
+ pdfsubject={Selection and memory of shared observables, Gaussian noise stability, and simultaneous quantum decisions},
+ pdfkeywords={emergence, statistical inference, quantum measurement, spin synchronization, redundancy}}
+\urlstyle{same}
+\usepackage{aliascnt}
+\usepackage[capitalise,noabbrev]{cleveref}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\atanh}{\operatorname{atanh}}
+\newcommand{\ep}{\mathbb E_+}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\ind}{\mathrm{ind}}
+\newcommand{\all}{\mathrm{all}}
+\newcommand{\best}{\mathrm{opt}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\opt}{\mathsf{R}_*}
+\newcommand{\ddist}{\operatorname{dist}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\,:#1}}
+\newcommand{\doinum}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\book}[1]{\textit{#1}}
+\newtheoremstyle{result}{7pt}{6pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\crefname{lemma}{Lemma}{Lemmas}
+\Crefname{lemma}{Lemma}{Lemmas}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\crefname{proposition}{Proposition}{Propositions}
+\Crefname{proposition}{Proposition}{Propositions}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\crefname{corollary}{Corollary}{Corollaries}
+\Crefname{corollary}{Corollary}{Corollaries}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\crefname{definition}{Definition}{Definitions}
+\Crefname{definition}{Definition}{Definitions}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+\crefname{remark}{Remark}{Remarks}
+\Crefname{remark}{Remark}{Remarks}
+\newaliascnt{example}{theorem}
+\newtheorem{example}[example]{Example}
+\aliascntresetthe{example}
+\crefname{example}{Example}{Examples}
+\Crefname{example}{Example}{Examples}
+\numberwithin{equation}{section}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.9pt plus .4pt minus .4pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlist{leftmargin=1.62em,itemsep=2pt,topsep=3pt}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=8500
+\clubpenalty=8500
+\raggedbottom
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\pagestyle{fancy}
+\renewcommand{\subsectionmark}[1]{}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{grayink}Which relations become shared records?}
+\fancyhead[R]{\small\color{grayink}\rightmark}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\setcounter{tocdepth}{1}
+\begin{document}
+\input{intro}
+\input{model}
+\input{inference}
+\input{packing}
+\input{selection}
+\input{competition}
+\input{dynamics}
+\input{local}
+\input{gain}
+\input{memory}
+\input{count}
+\input{predict}
+\input{gaussian}
+\input{temporal}
+\input{coherence}
+\input{comparison}
+\input{simultaneous}
+\input{contexts}
+\input{diagnosis}
+\input{discussion}
+\appendix
+\input{boundary}
+\input{checks}
+\input{references}
+\end{document}

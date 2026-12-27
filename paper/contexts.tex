@@ -1,0 +1,134 @@
+\section{A third reader can obstruct perfect sharing}\label{sec:context}
+A single reader can sometimes be matched by two entangled readers, even though two classical readers cannot match it. Can the result still be used at a third location? We give a class of conditionally independent observations in which this is impossible, with a quantitative gap. The same examples force unbounded entanglement for two readers to be optimal, as asked in \cite[p.~11]{lssd}.
+
+\subsection{Classical questions with a uniform posterior}
+Let $\mathcal X$ be a finite label set covered by a family $\cC$ of $d$-element subsets, called contexts. Assign positive weights $w_C$ and write
+\[
+              d_x=\sum_{C\ni x}w_C,\qquad Z=\sum_x d_x=d\sum_C w_C.
+\]
+Choose a label $x$ with probability $d_x/Z$. Conditional on $x$, each reader independently receives a context $C$ containing $x$ with probability $w_C/d_x$. All readers must return $x$. A single reader has uniform posterior on its context and optimum $1/d$. A response outside the received context can always be reassigned to a label inside it without decreasing success. We make this reassignment throughout.
+
+A \emph{valuation} assigns a bit $v_x$ to each label with $\sum_{x\in C}v_x=1$ for every context. A \emph{projection representation} assigns orthogonal projections $P_x$ on one nonzero Hilbert space with $\sum_{x\in C}P_x=I$ in each context. Zero projections are allowed. The projections within a context are automatically pairwise orthogonal, as is seen by compressing the sum to the range of any one of them.
+
+\begin{theorem}[Two-reader equality]\label{th:twoctx}
+Two classical readers attain $1/d$ exactly when a valuation exists. Two quantum readers attain it exactly when a finite-dimensional projection representation exists. Two no-signalling readers always attain it.
+\end{theorem}
+\begin{proof}
+For the no-signalling statement use uniform marginals on the two contexts. Couple each common label to itself with mass $1/d$ and match the residual sets by any bijection. This specifies a joint distribution with the required fixed marginals for every pair of inputs.
+
+For a quantum strategy take projective measurements $A_{Cx}$ and $B_{Dx}$ on the two sides, suppressing identity tensor factors and using a purified state $\psi$. To see that projective measurements suffice here, for any measurement with effects $E_i$ dilate the isometry $v\mapsto\sum_i\sqrt{E_i}v\otimes\ket i$ from a fixed input ancilla to a unitary, adding unused space if necessary. Pull back the coordinate projections, assigning any unused outcomes to one allowed label. A common initialized ancilla works for each choice of question on that side. This preserves all joint probabilities because the enlargements are local. For the pair success $s_{AB}$, expansion of the norms gives the exact deficit
+\begin{equation}\label{eq:contextdef}
+   \frac1d-s_{AB}=
+      \frac1{2Z}\sum_x\sum_{C,D\ni x}
+                      \frac{w_Cw_D}{d_x}\|(A_{Cx}-B_{Dx})\psi\|^2 .
+\end{equation}
+Indeed the two squared terms sum to $2Z/d$ before normalization, and the cross term counts simultaneous success. At equality every difference vanishes. Each $A_{Cx}$ commutes with the reduced density matrix on the first side. To see this, transfer $A_{Cx}$ applied to $\psi$ to $B_{Dx}$, then move the latter through the partial trace and transfer back on the bra. Also, all choices of $C$ containing $x$ have the same action on the support of the reduced density, since their differences annihilate $\psi$. Thus on any positive eigenspace of this trace-class density one gets a nonzero finite-dimensional representation. Conversely a representation in dimension $l$ gives equality using the maximally entangled vector $l^{-1/2}\sum_{i=1}^l\ket i\ket i$, with the projections on one side and their transposes on the other. For classical strategies it suffices to consider deterministic maps. Identity \eqref{eq:contextdef} for scalar projections makes their choices consistent exactly when they define a valuation.
+\end{proof}
+
+Even for triples, deciding classical equality is NP-complete. A valuation is a polynomial-size certificate. From an instance of graph three-colorability \cite{gjs}, introduce a triple $\{v_1,v_2,v_3\}$ per vertex. For each edge $uv$ and color $i$ use a triple $\{u_i,v_i,a_{uvi}\}$ with a private extra label. A valuation picks one color at each vertex and prohibits an edge with equal colors. Every proper coloring extends uniquely by filling the extra labels. We use unit weights, so the induced probability table has a polynomial-size rational description.
+
+\subsection{A dimension-independent obstruction for three readers}
+The case of more readers requires a consistency argument across measurements on the same side. The following bound can be applied to a small part of a much larger instance.
+
+\begin{lemma}[Rounding with a third reader]\label{lem:round}
+Take a list $C_1,\ldots,C_m$ of contexts. Suppose that for each $j$ and $x\in C_j$ there are projections $B_x$ on the second side, one fixed choice for each label, and a projective measurement $(D_{jx})_{x\in C_j}$ on the third side satisfying
+\[
+     \|(A_{C_jx}-B_x)\psi\|\le\eta,\qquad
+     \|(A_{C_jx}-D_{jx})\psi\|\le\eta .
+\]
+If the list admits no valuation then
+\begin{equation}\label{eq:round}
+       \eta^2\, M_d(m)\ge1,\qquad
+       M_d(m)=d\sum_{j=1}^m(1+(j-1)\sqrt d)^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Sequentially measure the first reader on the list, writing $A_{jx}=A_{C_jx}$. For a history $u=(u_1,\dots,u_k)$ define
+\[
+      A(u)=A_{ku_k}\cdots A_{1u_1},\qquad
+      D(u)=D_{1u_1}\cdots D_{ku_k}.
+\]
+The reversed order on the third side matters. We have
+\begin{equation}\label{eq:history}
+       \left(\sum_u\|(A(u)-D(u))\psi\|^2\right)^{1/2}
+                   \le k\sqrt d\,\eta .
+\end{equation}
+Replace the earliest first-side projection acting on the state by the matching third-side projection, commute it to the left, and continue in increasing time order. In the difference at step $i$ the factor acting first on $\psi$ is $A_{iu_i}-D_{iu_i}$. All other factors are ordered products of complete projective measurements. Summing squared norms over their outcomes preserves the squared norm, by successive completeness. Summing over $u_i$ costs at most $d\eta^2$. The triangle inequality in the direct sum over histories proves \eqref{eq:history}.
+
+For any fixed label $x$, the second-side yes/no measurement $B_x$ can be performed jointly with the whole first-side sequence. For $x\in C_j$, the probability of disagreement between its bit and the indicator of the first reader choosing $x$ at step $j$ is
+\[
+           \sum_{u:\,|u|=j-1}\|(A_{jx}-B_x) A(u)\psi\|^2 .
+\]
+The formula uses commutation between sides and completeness of the later measurements. Replace $A(u)$ by $D(u)$ using \eqref{eq:history} and $\|A_{jx}-B_x\|\le1$. The new third-side product commutes with $A_{jx}-B_x$. Summing over histories again preserves squared norm. The probability is therefore at most $(1+(j-1)\sqrt d)^2\eta^2$.
+
+These comparisons have one common marginal law for the first-side sequence. Sample that sequence and, conditionally on it, draw one bit for each label from its corresponding conditional second-side law. This is a classical coupling of the separate comparisons and assumes no joint quantum measurement of incompatible $B_x$. If none of the comparisons fails, these bits form a valuation. A union bound gives \eqref{eq:round}.
+\end{proof}
+
+\begin{corollary}[Three or more readers]\label{cor:three}
+The supremum of quantum simultaneous success with at least three readers equals $1/d$ if and only if a valuation exists. For an unvaluatable list of $m$ contexts, the deficit is at least
+\begin{equation}\label{eq:three}
+       \frac1{2Z M_d(m)}\min_{\substack{C,D\ {\rm in\ list}\\x\in C\cap D}}
+                                          \frac{w_Cw_D}{d_x}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Each of the two pair deficits using the first reader is at most the full deficit. Use \eqref{eq:contextdef} to bound each squared difference in \cref{lem:round}, choosing for each $x$ one second-side context in the list containing it and using the matching context on the third side. This gives \eqref{eq:three}. A valuation works deterministically for any number of readers.
+\end{proof}
+
+\subsection{Arbitrarily many entangled pairs, with a uniform loss at three}
+We next encode commuting product constraints by triples. This lets us use the familiar magic-square relations \cite{peres,mermin,magic} while keeping the questions conditionally independent and the answer equal to the hidden label.
+
+\begin{theorem}[Exact entanglement requirement]\label{th:magic}
+For every $n\ge1$ there is an experiment on triples with rational weights and $O(n^2)$ contexts such that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Two quantum readers attain the single-reader ceiling $1/3$. Up to local isometries every attaining shared state contains $2n$ maximally entangled qubit pairs as a tensor factor. Exactly $2n$ such pairs suffice.
+\item Three or more quantum readers, in any dimension, have success at most
+\[
+               \frac13-\frac1{4\cdot312\cdot7\,M_3(72)} .
+\]
+Two classical readers also fall short of $1/3$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Use $n$ squares of nine binary observables, each a self-adjoint unitary. Each row and column must consist of commuting observables. The three row products and the first two column products are $+I$, and the final column product is $-I$. The four entries in the upper left $2$ by $2$ block of each square are called its generators. Require every generator of one square to commute with every generator of any other square.
+
+\paragraph{Triples.}
+For each observable $V$ use fresh labels $z,y,a,b,c,V_+,V_-$ and four contexts
+\[
+       \{z,a,b\},\qquad \{y,a,b\},\qquad \{z,y,c\},\qquad
+       \{z,V_+,V_-\}.
+\]
+The projections for $z$ and $y$ are equal by the first two sums, hence zero by the third. The last context gives complementary projections for the two signs of $V$. Conversely any complementary pair extends, for instance with $P_a=P_c=I$ and $P_b=P_y=P_z=0$.
+
+For a row or column introduce four fresh labels for the sign assignments to its three observables consistent with the prescribed product. For each of the three observables $V$ and each sign $\sigma$ use a triple consisting of $V_{-\sigma}$ and the two assignments having $V=\sigma$. For a required commuting pair across squares use the same rule with all four assignments of the pair. In either case the four assignment projections sum to $I$, by adding the constraints for the two signs of one observable. They are pairwise orthogonal and their marginals give exactly the required spectral projections. Thus they force commutation and any prescribed product. Conversely the joint spectral projections fill these labels. The construction works also for scalar projections.
+
+\paragraph{Algebra of the squares.}
+In one square write the observables as
+\[
+                \begin{pmatrix}
+                     A & B & AB\\
+                     D & E & DE\\
+                     AD & BE & (AD)(BE)
+                \end{pmatrix}.
+\]
+We have $[A,B]=[D,E]=[A,D]=[B,E]=0$. The last row and column imply
+\[
+                 AD\,BE=BE\,AD=-AB\,DE .
+\]
+Canceling $A$ on the left and $E$ on the right in the first equality with the negative product gives $DB=-BD$. Using $AB=BA$ and $DE=ED$ in the other gives $EA=-AE$. Thus there are two anticommuting pairs $(A,E),(B,D)$ per square, commuting across pairs. Scalars cannot satisfy them. Conversely take $A=Z_1$, $B=Z_2$, $D=X_2$, $E=X_1$ on two qubits, where $X_i,Z_i$ are Pauli operators. Direct multiplication gives all the row and column conditions. Tensoring over squares gives the required representation on $2n$ qubits, hence attainment by \cref{th:twoctx}.
+
+For necessity, apply the equality argument of \cref{th:twoctx} on both reduced supports of an attaining strategy, keeping any purifying reference separate. All $2n$ pairs of generators act there. Denote them $Z_i',X_i'$ in the order just established. The commuting $Z_i'$ have joint sign eigenspaces. Each $X_i'$ flips exactly its own sign and the $X_i'$ commute with one another. Let $\mathcal H_+$ be the all-plus space. The unitary identification sending
+\[
+                 \ket v\otimes w\longmapsto
+                         \prod_{i=1}^{2n}(X_i')^{v_i} w,
+      \quad v\in\F_2^{2n},\quad w\in\mathcal H_+ ,
+\]
+identifies the generators with the standard Pauli pairs tensored with identity. The transfer equalities in \eqref{eq:contextdef} apply also to the generators, as differences of sign projections. Consequently the purified state in these coordinates is fixed by each $Z_i\otimes Z_i$ and $X_i\otimes X_i$ across the two readers. The simultaneous positive eigenspace on one such pair is the line spanned by $(\ket{00}+\ket{11})/\sqrt2$. This extracts all $2n$ pairs as an exact tensor factor, including after discarding the reference.
+
+\paragraph{Keeping the third-reader gap uniform.}
+The $9\cdot4+6\cdot6=72$ local contexts in each square have weight one. There are $16\cdot4=64$ contexts per unordered pair of squares, each of weight $1/n$. Thus $Z\le312n$. A local label has $d_x\le7$. In particular a generator sign occurs once in its complement constraint, once in its row and once in its column, and has total further weight at most $4(n-1)/n$. The remaining labels satisfy the same bound directly.
+
+For square $i$, let $\Delta_i$ be the sum of contributions to \eqref{eq:contextdef} from pairs of contexts both local to that square, adding the deficits of the first reader with the second and with the third. If the full deficit is $\Delta$, then $\sum_i\Delta_i\le2\Delta$. Every squared difference in \cref{lem:round} for the local list is at most $2Z\cdot7\,\Delta_i$. As the local list has no valuation, $\Delta_i\ge1/(2Z\cdot7\,M_3(72))$. Summing and using $Z\le312n$ proves the bound.
+\end{proof}
+
+The ceiling is a low accuracy, $1/3$. The question here is whether a second or third reader can join without any further loss. Theorem~\ref{th:magic} is an exact statement about that ceiling. It does not imply that a strategy within a fixed nonzero tolerance of the two-reader ceiling needs linearly many entangled pairs.

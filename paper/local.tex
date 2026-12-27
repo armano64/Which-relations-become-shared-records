@@ -1,0 +1,266 @@
+\section{Local turnover can change the winning variable}\label{sec:local}
+
+The complete refreshment in \eqref{eq:refresh} is a substantive assumption. We now replace it by independent renewal of each vertex. In this model a majority of many relations can support asymptotically more simultaneous readers than \emph{any} parity. There is a sharp geometric threshold for such a separation.
+
+Start the signs uniformly. At each step independently flip each vertex with fixed probability $\gamma\in(0,1/2)$. Equivalently, redraw each sign fairly with probability $2\gamma$, independently across vertices and times. Every individual sign has correlation $(1-2\gamma)^j$ at time lag $j$. The entire process has a spectral gap $2\gamma$ independent of the system size, as one sees on the characters $\chi_S$. We use the average criterion and allow offline readers. Keep a fixed instrument with $0<L_0<\infty$.
+
+\subsection{The new scales}
+We impose the following condition for the lower bounds. In \cref{sec:temporal} we show that this condition is necessary for a growing number of reliable readers. There are fixed integers $m_0\ge0$ and $K\ge1$ with this property. In a height-$m_0$ cell observe $K$ successive snapshots, retaining the links incident to either terminal only at the first time. As an experiment on the first terminal product, these reports have exponent greater than $H_a$ from \eqref{eq:tel}. We call this the \emph{block condition}. It holds with $K=1$ for every ordered instrument. Below we prove it also holds for any nontrivial instrument at sufficiently slow positive turnover, even if single snapshots are disordered. When $a\le b$ the stronger \cref{th:weak} applies at every fixed $0<\gamma<1/2$.
+
+Set
+\begin{equation}\label{eq:localscales}
+ \begin{aligned}
+       m&=\log W,\quad g=\log(T/\epsilon),\quad
+       H=\max\{g,m/T\},\quad M=\max\{g,m\},\\
+       d&=\max\{0,(\alpha-1)/2\},\qquad
+       J=\left(\frac{M T H^d}{\epsilon}\right)^{1/(d+1)} .
+ \end{aligned}
+\end{equation}
+For a fixed $0<\zeta\le1/2$, let $R_\delta^{\max}$ be the maximum over targets with largest atom at most $1-\zeta$, and $R_\delta^{\rm par}$ the maximum over all nonconstant parities. All $\asymp$ constants may depend on the fixed model and $\zeta$.
+
+\begin{theorem}[Local turnover]\label{th:local}
+Suppose $T\ge K$, $\epsilon\to0$ and $g=o(W)$. Under the block condition,
+\begin{align}
+     R_0^{\max}\asymp R_0(P)&\asymp W/H, \label{eq:locind}\\
+     R_1^{\rm par}\asymp R_1(P)&\asymp W/M, \label{eq:locpar}\\
+     R_1^{\max}&\asymp W/\min\{M,J\}. \label{eq:locmax}
+\end{align}
+All upper bounds hold without the block condition. The following conclusions describe the optimizing variables.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $a\le b^3$, then $J\ge M$. Any target with at least $c W/M$ simultaneous readers for fixed $c>0$ agrees with a function of the relative signs of a bounded skeleton with probability $1-o(1)$.
+\item If $a>b^3$, there are choices with $J=o(M)$, for example $T=\lceil m/\log m\rceil$ and $\epsilon=1/\log m$. A balanced majority of disjoint coarse edge products achieves the order in \eqref{eq:locmax}. Whenever $R_1(f_h)/(W/M)\to\infty$, the joint law of $f_h$ and the signs of \emph{any fixed skeleton} approaches the product of its marginals in total variation.
+\end{enumerate}
+\end{theorem}
+
+For fixed $T$ the second alternative cannot arise. Both the temporal window and the type of average error matter. A uniform guarantee over all trajectories has the same definition as before and still obeys \cref{th:main}. We prove \cref{th:local} in several steps.
+
+\subsection{Establishing the relation once and tracking its changes}
+
+\begin{lemma}[Availability of a block]\label{lem:slow}
+For every $0<L_0<\infty$ there are $m_0,K$ and $\gamma_0>0$ such that the block condition holds for all $0<\gamma<\gamma_0$.
+\end{lemma}
+\begin{proof}
+First freeze the signs. Choose a large fixed height $m_0$. In one of the $b$ top branches, deleting the two terminals leaves a connected interior. Indeed each cell remains connected after deleting one terminal, by induction, and the cells in a branch are joined in series. At either end the branch has $b^{m_0-1}$ links incident to the terminal. With all interior products known, the signs at the inner ends of these links are known up to a common reversal. Multiplying the reports by those relative signs gives $b^{m_0-1}$ independent observations of each terminal relative to the same reference. Their means in the correct orientation are $\E A>0$. Majority decoding at both ends makes the product error arbitrarily small by increasing $m_0$.
+
+For this fixed cell, repeat each interior measurement $K$ times. As $K$ increases a union bound and the law of large numbers recover all its finitely many interior products with arbitrarily small error. Only one measurement is used on each terminal link. By \eqref{eq:basic}, a sufficiently small error forces $z<e^{-H_a}$. Fix such $m_0,K$ with slack. In a coupling to positive turnover the probability of any flip in the finite block tends to zero with $\gamma$. The same decision thus retains the required small error for all sufficiently small $\gamma>0$.
+\end{proof}
+
+\begin{proposition}[Two snapshots are necessary and sufficient]\label{prop:three}
+In the square case let every link be perfect with probability $3/5$ and erased otherwise. Let $\gamma=1/1000$. A single snapshot has $u_h\to0$, whereas two consecutive snapshots satisfy the block condition with $m_0=2$. Thus $K_*=2$. At $\epsilon=1/h$ one snapshot cannot reliably supply even one reader of $P$, and two snapshots support order $W/\log W$ simultaneous readers of the entire pair of products. We also quantify the effect of a third snapshot.
+\end{proposition}
+\begin{proof}
+In one snapshot a reveal probability $p$ becomes $1-(1-p^2)^2$ after a square replacement. The initial $3/5$ is below the interior fixed point $(\sqrt5-1)/2$ and hence iterates to zero.
+
+In a height-two square, each of the two branches has a central vertex. Each terminal is joined to that vertex by two paths of length two. For $T=2,3$ start at the time whose product is required and add the remaining times successively so each time set is consecutive. At stage $k=1,\ldots,T$ call a path available if its terminal link is perfect at the specified time and its interior link is perfect at least once among the $k$ times. The eight availability events are independent. The probability of having a branch with available paths at both ends is
+\[
+            u^{(k)}=1-\bigl[1-(1-(1-v_k)^2)^2\bigr]^2,
+                       \qquad v_k=\tfrac35(1-(2/5)^k).
+\]
+Use the first successful stage, selecting one path at each end of a common branch by a rule depending only on flags. Report an erasure if no stage succeeds. Multiply the four reports, using an available time on each interior link. With signed lags $i,j$ from the chosen time, the product has signed mean $(1-2\gamma)^{|i|+|j|+|i-j|}$ in the correct orientation. The two inner endpoints contribute the first two lag lengths and the central vertex the difference. Their sum is twice the span of $\{0,i,j\}$, at most $2(k-1)$. The first stage is perfect. At the second and third stages the conditional affinities are at most $.090$ and $.127$, respectively, by squaring and using $1-2\gamma=499/500$. Therefore the processed experiments, retaining the flags, have affinities bounded by
+\begin{equation}\label{eq:threebound}
+  \begin{aligned}
+       z_{(2)} &\le 1-u^{(2)}+.090(u^{(2)}-u^{(1)})<.208,\\
+       z_{(3)} &\le 1-u^{(3)}+.090(u^{(2)}-u^{(1)})+.127(u^{(3)}-u^{(2)})<.151 .
+  \end{aligned}
+\end{equation}
+Both are below $1/4=e^{-H_a}$. The asymptotic assertion follows from \cref{th:local}.
+
+Here are finite bounds at height $13$. In a single snapshot, eight iterations of the scalar reveal recursion give $p_8<.15$. Since $p_{i+1}\le2p_i^2$,
+\[
+                 u_{13}=p_{13}\le (2p_8)^{32}/2<10^{-17}.
+\]
+Thus the advantage over random guessing, even with all reports of one snapshot, is less than $5\cdot10^{-18}$. For $T=2,3$, use the height-two experiment above in each cell at each requested time. For any one of those times the block outputs factor conditional on the skeleton at that time. The cell interiors are independent, and only terminal links from that time are used. Use the sharper square bound $z\mapsto \Psi(z)=(2z-z^2)^2$. Indeed for $0\le x,y\le1$,
+\[
+             \sqrt{1-(1-x^2)(1-y^2)}\le x+y-xy ,
+\]
+as the difference of squares is $2xy(1-x)(1-y)$. Apply this to the independent $\sqrt{1-M^2}$ variables of a series pair, then square for the parallel product.
+
+Six more replacements give modules of height eight. The remaining five levels give $32$ disjoint routes of $32$ modules each. Give one route to each reader. A union bound over all requested times and module decisions gives
+\begin{equation}\label{eq:finiteflip}
+  \Prob(\text{any joint error})
+        \le \frac{T\,32^2}{2}\Psi^{\circ6}(z_{(T)})
+      < \begin{cases}
+           10^{-7}, & T=2,\\
+           6\cdot10^{-15}, & T=3 .
+        \end{cases}
+\end{equation}
+The rational comparisons use the upper bounds $.208,.151$ from \eqref{eq:threebound}. They give sixth iterates below $9.27\cdot10^{-11}$ and $3.70\cdot10^{-18}$, respectively. A reader can reuse reports across times because the union bound requires no independence.
+\end{proof}
+
+\begin{lemma}[Reading one product through time]\label{lem:tracking}
+Under the block condition, for every fixed $A_0>0$ and all large $h$ one can assign at least $c_{A_0} W/H$ disjoint readers of the terminal trajectory, each with error at most $\exp(-A_0 H)$ on the whole trajectory. The bound holds conditional on any fixed trajectories of the two terminals. The interiors have their prescribed law.
+\end{lemma}
+\begin{proof}
+Reserve one top branch for obtaining an estimate of the terminal product at one time for each reader. Use the other branches to estimate changes at the two ends. In a reserved window of length $K$, replace height-$m_0$ cells by their block experiments. Conditional on the first skeleton assignment these are independent because the interiors are disjoint and the terminal links are used only at the first time. They are symmetric binary experiments. Flipping all times of any vertex preserves the interior path law and implements the required change of signs in the reports. The posterior magnitude and sign therefore form a single instrument of type \eqref{eq:noise} with a positive order parameter by the block condition.
+
+In each of the $a$ cells in series on the reserved branch one can thus serve at least $c W/(m+H)$ disjoint readers with first-time product error at most $\exp(-(A_0+3)H)$ in that window. To see the bound directly, use the row construction of \cref{lem:allocate} with strip width a sufficiently large constant times $m+H$. Take module width the first power of $b$ above $(m+H)^2$ or the entire available width if smaller. The ratio of module width to strip width diverges, since $H=o(W)$. By \cref{lem:strip} each exponent loses only $O(\log(m+H))$, and the chain length is at most $W^\alpha$. All constants from the fixed block and the top branch are absorbed in $c$. Multiply the $a$ estimates along the branch. Across $\lfloor T/K\rfloor$ disjoint windows, different readers can take their initial estimate at different times. This supplies order $TW/(m+H)\gtrsim W/H$ first estimates. No independence between the windows is needed.
+
+For tracking, divide the remaining incident links at each end into groups of $k=\lceil C H\rceil$ per reader. There are order $W/H$ such groups, and the other endpoints on each side are distinct. Use the same links at every time. For any given transition the products of two consecutive reported signs on these links are independent observations of the terminal increment with signed mean
+\[
+                        (1-2\gamma)(\E A)^2>0
+\]
+in its correct orientation. This follows by canceling the neighbor's previous sign and using the independent neighbor flip and the two fresh noises. Majority error is at most $\exp(-c' k)$ by the elementary exponential bound for sums of independent signs. A union bound over both ends and $T-1$ transitions suffices when $C$ is large because $\log T\le H$. Combine the first estimate with the inferred increments forward and backward. This gives the asserted bound after reducing the reader constant.
+\end{proof}
+
+The lemma proves the lower bound in \eqref{eq:locind}. Using tracking groups and first estimates sized with $M$ in place of $H$, the same proof gives $c W/M$ readers, each with error at most $e^{-3M}$. A union bound proves the lower bound in \eqref{eq:locpar}.
+
+\subsection{A converse using local refreshes}
+Use the independent redraw construction for the dynamics. For each time $t$, let $I_t$ be the vertices redrawn on both adjacent transitions, again counting outer boundaries as redraws. Every vertex belongs with probability at least $(2\gamma)^2$. Conditional on the redraw indicators, the signs on the isolated vertex-time pairs are independent and fair, even given all other signs. Conditional on those indicators alone the entire sign vector at each one time is uniform. Write $\omega=1-2\gamma$.
+
+\begin{lemma}[Accumulating small conditional losses]\label{lem:sumloss}
+Let $0\le B_t\le1$ be a function of the time-$t$ configuration and the redraw flags on its adjacent transitions. If
+\[
+             \E\left[1-\prod_t(1-B_t)\right]\le\eta<1 ,
+\]
+then $\sum_t\E B_t\le C_\gamma\eta/(1-\eta)$.
+\end{lemma}
+\begin{proof}
+For $u\ge t+2$,
+\[
+      |\Cov(B_t,B_u)|\le
+         \omega^{u-t-2}\sqrt{\E B_t\,\E B_u}.
+\]
+Indeed condition at the times $t+1$ and $u-1$ and apply the Markov property. Between the two boundary configurations the transition on centered functions has $L^2$ norm $\omega^{u-t-2}$, since a one-step eigenvalue on $\chi_S$ is $\omega^{|S|}$. Conditional expectation is a contraction and $B_t^2\le B_t$. For adjacent times use Cauchy--Schwarz alone. Thus $Y=\sum_t B_t$ has $\Var Y\le C_\gamma'\E Y$ by summing the geometric series. Use
+\[
+       1-\prod_t(1-B_t)\ge 1-e^{-Y}\ge Y/(1+Y),\qquad
+       (\E Y)^2\le\E[Y/(1+Y)]\,\E[Y(1+Y)] .
+\]
+Substitution yields the result.
+\end{proof}
+
+Write $s=W/r$ for the inverse reader density. For any nonempty set $S$ of vertices let $k(S)$ be its largest generation. Retain the weights $w_S$ of \cref{sec:selection}.
+
+\begin{lemma}[Two restrictions on resolution]\label{lem:localres}
+Any feasible nonconcentrating target satisfies $s\ge c H$. In addition, if $s=O(M)$ then for a fixed sufficiently large $C$ and
+\[
+             q=\left\lceil\log_b(Cs/H)\right\rceil
+\]
+the total mass of characters outside $V_q$ tends to zero. The mass of odd characters is $O(\epsilon)$.
+\end{lemma}
+\begin{proof}
+Reveal the redraw flags and all signs other than those at the isolated vertex-time pairs. A reader's best success conditional on this information is a product of one-time Bayes successes. Let $e_{ot}$ be its conditional one-time error. This depends only on the signs outside $I_t$ at time $t$ and on $I_t$. By \cref{lem:sumloss}, $\sum_t\E e_{ot}\le C_\gamma''\epsilon$.
+
+Condition at a single time. Apply \eqref{eq:projection} on the uniform signs of $I_t$, with all other signs fixed. The same reversal argument gives orthogonality for this restricted cube. For a nonempty conditional character containing $v\in I_t$, reveal all other signs. From reader $o$'s $l_{ot}(v)$ incident links one gets exponent $L_0 l_{ot}(v)$, so the residual factor $1-Q$ of that character is at least $\tfrac12\exp(-2L_0 l_{ot}(v))$ by \eqref{eq:basic}. The mean of $l_{ot}(v)$ over readers is at most $\deg_h(v)/r\le2s/b^{k(v)}$.
+
+For clarity, for $A\subseteq I_t$ the conditional Fourier coefficient is
+\[
+      \sum_{S:S\cap I_t=A}\widehat\Phi(S)\chi_{S\setminus I_t} .
+\]
+Its expected squared norm over the uniform outside signs is precisely the sum of the corresponding $w_S$. For each nonempty $S$ retain this bound when a specified youngest vertex of $S$ is isolated. Equivalently, for a nonempty $A$ use its youngest vertex in the preceding residual estimate. Jensen's inequality over readers, followed by averaging over indicators and times, gives
+\begin{equation}\label{eq:localspectral}
+       \sum_{S\ne\varnothing} w_S
+                \exp\{-4L_0 s/b^{k(S)}\}\le C_1\epsilon/T .
+\end{equation}
+Since the nonconstant mass is at least $\zeta$, this gives $s\ge c g$ and bounds the tail $b^{k(S)}>8L_0 s/g$ by $O(e^{-g/2})$.
+
+A different reveal gives the $\log W/T$ term. Give the readers all actual increments of every vertex. The first configuration remains independent uniform, and after sign corrections all reports are $T$ independent repetitions at that configuration with the given allocation. Only the first answer is now required. The odd characters vanish under this enlarged experiment, hence their mass is at most $2\epsilon$. The analogue of \eqref{eq:young} is
+\[
+        \#\{o:Q_o(S)\ge1/2\}
+           \le C_2 T b^{h-k(S)}/(h-k(S)+1).
+\]
+To check this, use \cref{lem:long} at resolution zero with each repetition a separate physical experiment. There are now $T b^{h-k}$ links across each cut, still with exponent $L_0$ per experiment. The reveal of all signs of $H_k$ except the youngest vertex reduces the problem to at most two cells as before. Thus the fixed-advantage count is multiplied by at most $T$.
+
+For large $h$ this bound at $k=0$ and \eqref{eq:projection} force $s\ge c m/T$. When $H=m/T$ and $s=O(M)$ we have $sT/m=O(T)$ and $T\le m/g$, so $q=O(\log m)$. For $k>q$ the displayed count is at most $r/2$ by taking $C$ large. Therefore the mass outside $V_q$ is $O(\epsilon)$. When $H=g$ the same conclusion with error $o(1)$ follows from \eqref{eq:localspectral}. This proves all assertions.
+\end{proof}
+
+\subsection{A separation condition for simultaneous reading}
+The preceding spectral argument already proves the upper bound in \eqref{eq:locind}. To treat simultaneous readers we use pairs of configurations \emph{after} the other signs are fixed. Give a vertex weight $w(v)=\deg_h(v)$ and put
+\[
+        d_w(x,y)=\sum_{v:x_v\ne y_v}w(v),\qquad
+                 D_*=\frac{r\log r}{4L_0}.
+\]
+
+\begin{lemma}[Matching indistinguishable pairs]\label{lem:localmatch}
+Let $B$ be any deterministic subset of vertices. At each time $t$ hold all signs fixed except those in $B\cap I_t$. On the resulting uniform cube choose a maximal matching of pairs with different labels and $d_w(x,y)\le D_*$, using a deterministic ordering. Write $b_t$ for the fraction of cube points matched. If the joint criterion holds and $r\to\infty$, then
+\begin{equation}\label{eq:match}
+                       \sum_t \E b_t\le C_\gamma''' \epsilon .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Reveal all indicators and all signs outside the specified isolated coordinates. The matching is determined at each time. Conditional on the reveal the events of landing on matched points are independent with probabilities $b_t$. If any occurs, take the first such time. Reveal its unordered pair and all other signs in the trajectory. The two alternatives are still equiprobable.
+
+For a pair let $l_o$ count the different true products observed by reader $o$. We have $\sum_o l_o\le d_w(x,y)$. In this conditional binary experiment the readers' raw reports are independent given the alternative, since the two trajectories are fixed. Their variations $u_o$ satisfy $1-u_o\ge\tfrac12 e^{-2L_0 l_o}$. Hence
+\[
+             \sum_o(1-u_o)\ge (r/2)e^{-2L_0 D_*/r}=\sqrt r/2 .
+\]
+Use the common-part thinning \eqref{eq:thinning} for the two complete input laws of each reader. The marks are independent conditional on the alternative with identical probabilities for both alternatives. If any reader is marked, the first marked reader has no information about the alternative. The conditional joint failure probability is thus at least $(1-\prod_o u_o)/2\ge (1-e^{-\sqrt r/2})/2$. Use \cref{lem:sumloss} with $B_t=b_t$ to conclude.
+\end{proof}
+
+For a parity use $B$ consisting of any one vertex in its support. If $W\le D_*$, both points are matched whenever this vertex is isolated, since every vertex degree is at most $W$. This contradicts \eqref{eq:match} for large $h$. Together with \cref{lem:localres} this proves $s\gtrsim M$ for parities. Here and below, when $s=O(m)$, $\log r\sim m$ by $s\gtrsim g\to\infty$.
+
+\begin{lemma}[From a matching to Fourier mass]\label{lem:boundarymatch}
+If $\max_{v\in B} w(v)\le D_*/4$, joint success implies
+\begin{equation}\label{eq:matchfourier}
+          \sum_{S:S\cap B\ne\varnothing} w_S
+            \le C_3\frac{\epsilon}{T}
+              \left(1+\frac{\sqrt{\sum_{v\in B}w(v)^2}}{D_*}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We first give the needed dimension-free Poincar\'e estimate on the uniform sign cube. For related gradient inequalities see \cite{blp}. For $0\le F\le1$ define $\partial_i F(x)=(F(x)-F(x^{(i)}))/2$, using a single-coordinate flip. Then
+\begin{equation}\label{eq:grad}
+             \Var(F)\le\frac\pi2\,\E
+                       \sqrt{\sum_i|\partial_i F|^2}.
+\end{equation}
+Indeed let $T_u F(x)=\E F(x\xi)$ for independent signs of mean $u$. On characters this operator multiplies by $u^{|S|}$, so
+\[
+         \Var F=\int_0^1 \sum_i\E[\partial_i F\,\partial_i T_u F]\,\frac{\dd u}{u}.
+\]
+For $0<u<1$,
+$\partial_i T_u F(x)=u\,\E[(\xi_i-u)F(x\xi)]/(1-u^2)$ by conditioning on the other signs. Bessel's inequality for the normalized centered $\xi_i$ gives $\sum_i|\partial_i T_u F(x)|^2\le u^2/(1-u^2)$. Pointwise Cauchy--Schwarz and integration prove \eqref{eq:grad}.
+
+On a conditional cube from \cref{lem:localmatch}, color the labels arbitrarily by bits. Unmatched points of different colors are at distance greater than $D_*$ by maximality. Take the distance to the unmatched zero set and apply the piecewise linear function equal to zero through $D_*/4$, one beyond $3D_*/4$, and linear in between. Use $F=1$ if the zero set is empty. This gives a function agreeing with the label bit on all unmatched points, with all gradients zero there by the maximum weight assumption. Everywhere $|\partial_i F|\le w(i)/D_*$. If $f'$ is the bit, then
+\[
+        \Var(f')\le2\Var F+2\E(f'-F)^2
+              \le 2b_t+\pi b_t\sqrt{\textstyle\sum_{v\in B} w(v)^2}/D_* .
+\]
+Assigning independent fair colors to the labels gives expected bit variance $(1-\sum_i p_i^2)/4$ for conditional label probabilities $p_i$. This is a quarter of the conditional vector variance. After averaging the fixed signs, the latter variance is the Fourier mass on sets meeting $B\cap I_t$. Each $S$ meeting $B$ meets the isolated part with probability at least $(2\gamma)^2$. Average over times and use \eqref{eq:match}.
+\end{proof}
+
+\subsection{The geometric threshold}
+\begin{proof}[Upper bounds and structure in \cref{th:local}]
+If $g\ge m$, \cref{lem:localres} gives the upper bounds and the bounded-depth conclusion directly for $s=O(M)$. Now suppose $g<m$. It suffices for the rate bound to treat $s\le c_0 m$ for a sufficiently small fixed $c_0$. Take $q$ as in \cref{lem:localres} and $B=V_q$. The weight condition in \cref{lem:boundarymatch} holds since $W\le D_*/4$ for such $c_0$. By counting generations,
+\begin{equation}\label{eq:sqdegrees}
+      \sum_{v\in V_q}w(v)^2
+             \le C_4 W^2\left(1+\sum_{k=1}^q(a/b)^k\right).
+\end{equation}
+The left side of \eqref{eq:matchfourier} is at least $\zeta-o(1)$. If $a\le b$, the right side tends to zero since $q=O(1+\log T)$, a contradiction. If $a>b$, the square root in \eqref{eq:sqdegrees} is $O(W(s/H)^d)$. It follows that
+\[
+            1\lesssim(\epsilon/T)(s/m)(s/H)^d ,
+                          \qquad s\gtrsim J.
+\]
+This proves the upper bound in \eqref{eq:locmax}. When $d\le1$, $H\ge M/T$ gives $J\ge M$.
+
+For the bounded-depth conclusion take $s\le C_5m$ for an arbitrary fixed $C_5$. Apply \cref{lem:boundarymatch} only to $B=V_q\setminus V_l$, choosing a fixed $l$ large enough for the maximum weight condition. If $q\le l$ there is nothing further to bound. For $a\le b^3$ the square root in \eqref{eq:sqdegrees} is $O(W T)$, since $b^q=O(s/H)=O(T)$ and $d\le1$. The Fourier mass meeting $B$ is $O(\epsilon)$. Combine with the two tail statements of \cref{lem:localres} and round the vector posterior as in \cref{prop:reduce}.
+
+Finally, if $s=o(M)$ then $g=o(M)$ by \cref{lem:localres}, so $D_*/W\to\infty$. For any fixed $l$ take $B=V_l$ in \eqref{eq:matchfourier}. The nonconstant Fourier mass meeting $V_l$ is $o(1)$. More directly, resampling the signs in $V_l$ independently while keeping all others fixed changes the label with probability equal to this mass. The new label is independent of the old skeleton and has the original marginal law. The coupling gives the asserted total variation conclusion, even for growing alphabets.
+\end{proof}
+
+\begin{proof}[Attainment in \eqref{eq:locmax}]
+Only $J<M$ needs a new construction. This entails $a>b^3$ and $M=m$. Let $q=\lfloor\log_b(J/H)\rfloor$ and $B=b^q$. We have
+\[
+        B\asymp J/H=(mT/(\epsilon H))^{1/(d+1)}\longrightarrow\infty,
+                \qquad B\le m/H\le T .
+\]
+At depth $q$, take one edge between two new internal vertices in every new chain. They have disjoint endpoints. Drop one edge if necessary to leave an odd number $n\asymp(ab)^q=B^{1+\alpha}$. The target is the majority of their products. At each time these are independent fair signs, so the target is balanced.
+
+Each corresponding cell has width $W/B$, with log width asymptotic to $m$ since $B\le m/H\le m$. The scale $H$ for a cell is within a fixed factor of its value for the full graph. Apply \cref{lem:tracking} in each such cell with a large fixed constant $A_0$, decreasing the common reader count if necessary. We can give
+\[
+                   r\asymp W/(BH)\asymp W/J
+\]
+readers an estimate of every product trajectory. Conditional on all the chosen endpoint trajectories, each reader's errors on different cells are independent, with each whole-cell error probability at most $e^{-A_0 H}$. The constant $A_0$ can be arbitrarily large at the cost of a fixed factor in $r$.
+
+The maximum atom of a sum of $n$ fair signs is $O(n^{-1/2})$, by the central binomial coefficient bound. Put
+\[
+                 k=\left\lfloor c\,\epsilon\sqrt n/T\right\rfloor .
+\]
+Here $\epsilon\sqrt n/T\asymp m/H\to\infty$. For the limit, observe that $J<m$ implies $(m/H)^d>T/\epsilon$. With $c>0$ sufficiently small the probability that the absolute true sum is at most $2k$ at any time is at most $\epsilon/2$. No independence across times is needed. Outside this event an incorrect majority requires at least $k$ cells with an error for that reader. The probability of so many errors for any reader is bounded by
+\[
+                   r\binom nk e^{-A_0 H k}.
+\]
+We have $\log n=O(\log T)=O(H)$, $H k\gtrsim m$, $\log r\le m$ for all sufficiently large $h$, and $\log(1/\epsilon)\le m$. Thus a sufficiently large fixed $A_0$ makes the last expression at most $\epsilon/2$. This completes attainment.
+
+For $d>1$ and the explicit choices in \textup{(ii)}, $H\asymp\log m$ and $J\asymp m^{2/(d+1)}(\log m)^{d/(d+1)}=o(m)$.
+\end{proof}
+
+The gain comes from the distinction between two ways to make a joint mistake. A majority near a tie presents a difficulty shared by everyone. Its probability is paid once. Away from a tie, a reader must err on many independent cells to change the answer. This is why the result needs an average criterion. It also explains the aspect ratio in the theorem. The number of candidate votes grows as $(ab)^q$, the degree available to track each one falls as $b^{-q}$, and the time needed to establish all the initial relations limits how deep those votes can lie.

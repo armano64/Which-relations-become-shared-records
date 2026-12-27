@@ -1,0 +1,143 @@
+\section{When sharing forces unbounded memory}\label{sec:memory}
+
+Each microscopic sign in the preceding model is a two-state Markov chain. In the regime where majority beats parity, the most widely readable answers have a different property. No fixed finite number of latent states suffices to describe their temporal correlations to arbitrary accuracy. Compare the question of higher-order lumpability in \cite{geiger}. This is a necessity for all targets attaining the optimal order. The proof also rules out exact description by any fixed number of previous answers, even as an approximation on an appropriate fixed window.
+
+Extend the stationary process to integer times and write $Y_t=f_h(\sigma(t))$ in this section. These are the true answers before reader errors. Say a law on a time window has a \emph{separator of size $l$} at the cut between times zero and one if it admits a coupling with a variable taking at most $l$ values, conditional on which the answers at nonpositive and positive times are independent. A hidden Markov model with $l$ states supplies such a variable. We allow any coupling with this property, without time homogeneity or a restriction on how either half is generated.
+
+\begin{theorem}[Memory required at the optimal order]\label{th:memory}
+Use the local model and hypotheses of \cref{th:local}. Let the targets be nonconcentrating and let the number of simultaneous readers be at least a fixed positive fraction of $W/\min(M,J)$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $a\le b^3$, there is an integer $l$ independent of $h$ such that the stationary answer process is approximable on every fixed window, in total variation tending to zero, by a hidden Markov model with at most $l$ states.
+\item Suppose $J=o(M)$. For each fixed $l\ge1$ there is $\delta_l>0$ such that for all sufficiently large $h$ the answer law on $[-l,l+1]$ is at total variation distance at least $\delta_l$ from every law with a separator of size $l$.
+\item In the same regime there exists $c_*>0$ such that, for all sufficiently large $h$ and every $k\ge1$, the answer law on $[0,k+1]$ is at distance at least $c_*^k$ from every law for which the two end answers are conditionally independent given the $k$ intervening answers. In particular this applies to every order-$k$ Markov law.
+\end{enumerate}
+In \textup{(ii)} and \textup{(iii)} the one-step dependence also stays positive. In fact $\Prob(Y_0=Y_1)-\sum_i\Prob(Y_0=i)^2$ is bounded away from zero. No uniformity in $l$ or in the fixed physical parameters is claimed.
+\end{theorem}
+
+Part \textup{(i)} follows at once from \cref{th:local}. Use the entire state of the bounded skeleton as the hidden state and a union bound over the window. For the rest of the section suppose $J=o(M)$, so $M=m$ eventually, $s=O(J)=o(m)$, and $T\to\infty$. We show why the two lower bounds hold. They describe different forms of memory. A process can have a finite hidden state and still retain dependence on an arbitrarily remote visible past.
+
+\subsection{Control of high degrees and rare labels}
+Write $\pi_i=\Prob(Y_0=i)$, $f_i=\one_{\{f_h=i\}}$ and
+\[
+       w_j(i)=\sum_{|S|=j}\widehat f_i(S)^2,\qquad
+       w_j=\sum_i w_j(i).
+\]
+Here the subscript $j$ is the degree, in contrast to a subset $S$ in $w_S$ from \cref{sec:selection}. The influence of a vertex means the probability under uniform signs that flipping it changes the label.
+
+\begin{lemma}[Small individual influences and a tight degree distribution]\label{lem:tightdegree}
+In this regime
+\begin{equation}\label{eq:tightdegree}
+        \max_v\Prob(f_h(\sigma)\ne f_h(\sigma^{(v)}))=O(\epsilon/T),\qquad
+        \limsup_{h\to\infty}\sum_{j>k}w_j\le C k^{-1/2}\quad(k\ge1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For the first estimate take $B=\{v\}$ in \cref{lem:localmatch}. Since $W=o(D_*)$, whenever the vertex is isolated, any two points giving different labels are a matched pair. This happens on the fraction of outside configurations equal to the influence. Isolation has probability bounded below.
+
+For the second estimate use $B=V_q$ at the cutoff of \cref{lem:localres}. The proof of \cref{lem:boundarymatch} approximates any binary coloring $g'$ of the target on the isolated subcube by a function $0\le F\le1$. Average over times chosen uniformly, flags and fixed signs. The resulting estimates are
+\begin{equation}\label{eq:clip}
+   \E |g'-F|^2=O(\epsilon/T),\qquad
+   \E\|\nabla F\|_2\le C \frac{\epsilon}{T}\frac{s}{m}(s/H)^d=O(1).
+\end{equation}
+Here $\nabla F$ consists of the half-differences on the subcube. Indeed gradients vanish off the matched points and the bound uses \eqref{eq:sqdegrees}. The last equality uses $s=O(J)$ and the definition of $J$.
+
+For signs $\xi$ independent of the cube point $x$, with independent coordinates of mean $u\in[0,1)$, the calculation of \eqref{eq:grad} integrated from $u$ to $1$ gives
+\begin{equation}\label{eq:noisegrad}
+ \tfrac12 \E|F(x)-F(x\xi)|^2
+        =\langle F,(I-T_u)F\rangle
+        \le \arccos(u)\,\E\|\nabla F\|_2 .
+\end{equation}
+The expectations in \eqref{eq:noisegrad} are conditional on the subcube. Apply it there, use \eqref{eq:clip} on both endpoints and average over independent fair bit colors on the labels. Two different labels disagree in color with probability $1/2$. Thus the probability of a label change in this noise experiment is $O(\sqrt{1-u}+\epsilon/T)$.
+
+At a fixed time the isolated membership indicators are independent across vertices, with common probability $p_t\ge(2\gamma)^2$. Averaging the noise experiment over these indicators is the same as independently multiplying the signs in $B$ by signs with mean $1-p_t(1-u)$, since the one-time signs are uniform even conditional on the flags. Thus the change probability, averaged over times, is exactly
+\[
+       \frac1T\sum_t\sum_S w_S
+                 \left[1-(1-p_t(1-u))^{|S\cap B|}\right].
+\]
+Take $u=1-1/k$. For $S\subseteq B$ with $|S|>k$ the bracket is at least $1-\exp(-(2\gamma)^2)$. The mass of other sets outside $B$ tends to zero by \cref{lem:localres}. This proves the estimate.
+\end{proof}
+
+We recall a short form of the degree inequality for functions on the sign cube \cite{bonami}. If $P$ has degree at most $k$ then
+\begin{equation}\label{eq:bonami}
+                       \|P\|_4\le 3^{k/2}\|P\|_2 .
+\end{equation}
+Indeed write $P=A+x_n B$, where the degrees are at most $k,k-1$. Averaging the fourth power over $x_n$ gives $A^4+6A^2B^2+B^4$. Cauchy--Schwarz and induction on the number of variables bound the full expectation by $3^{2k}(\|A\|_2^2+\|B\|_2^2)^2$. Constants give the base case.
+
+\begin{lemma}[Tight label laws]\label{lem:tightlabel}
+For every $\eta>0$ there exists $p_*>0$ independent of height such that, for all sufficiently large $h$, the labels having $\pi_i<p_*$ together have mass at most $\eta$.
+\end{lemma}
+\begin{proof}
+Let $P_i$ be the orthogonal projection of $f_i$ onto degrees at most $k$. Then
+\[
+       \|P_i\|_2^2=\langle P_i,f_i\rangle
+                 \le\|P_i\|_4\pi_i^{3/4}
+                 \le 3^{k/2}\|P_i\|_2\pi_i^{3/4}.
+\]
+So the mass of labels below $p_*$ is at most $3^k\sqrt{p_*}+\sum_{j>k}w_j$. Choose $k$ large and then $p_*$ small using \cref{lem:tightdegree}.
+\end{proof}
+
+It follows already that the one-step dependence in \cref{th:memory} stays positive. Indeed it equals $\sum_{j\ge1}w_j\omega^j$ with $\omega=1-2\gamma>0$, and $\sum_{j\ge1}w_j\ge\zeta$. A fixed finite interval of positive degrees retains at least $\zeta/2$ mass.
+
+\input{law}
+
+\begin{proof}[Proof of \cref{th:memory}\textup{(ii)}]
+Use a finite-rank obstruction for past and future, related to the Hankel matrix criterion in realization theory \cite{vidya}. For $0\le p,q\le l$ form the square matrix
+\begin{equation}\label{eq:hankel}
+          K_{pq}=\Prob(Y_{-p}=i,Y_{q+1}=i)
+                  =\sum_{j\ge0}w_j(i)(\omega^j)^{p+q+1}.
+\end{equation}
+The second equality is the Walsh expansion of the Markov transition. \input{rank}
+
+\subsection{Information beyond the present answer}
+Write $A=T_\omega$ for the one-step transition acting on functions on the full sign cube. It is self-adjoint and positive, with eigenvalues $\omega^j$. Continue with the most probable label $i$ and put $G=A f_i$, the probability of seeing $i$ at the next time given the current microscopic state.
+
+\begin{lemma}[Prediction varies inside a label]\label{lem:predict}
+There is a constant $c>0$ such that for all sufficiently large heights
+\[
+          \E\bigl(G-\E[G\mid Y_0]\bigr)^2\ge c.
+\]
+\end{lemma}
+\begin{proof}
+The variance of $G$ is bounded below since $\Var f_i$ stays positive and the degree distribution is tight. Both the pointwise bound on $\|\nabla G\|_2$ and the convergence of the largest jump to zero in probability follow from \eqref{eq:maxjump} at $u=\omega$.
+
+Suppose the asserted residual tends to zero along a subsequence. For a given $\eta>0$ keep at most $N_\eta$ labels of total mass at least $1-\eta$, uniformly in $h$ by \cref{lem:tightlabel}. Let $\mathcal Z$ be their conditional means of $G$. For $t\in[0,1]$ define
+\[
+         B(t)=\int_0^t\one_{\{\ddist(u,\mathcal Z)>\delta\}}\,\dd u .
+\]
+This map is $1$-Lipschitz and $|B(t)-t|\le2N_\eta\delta$. Choose $\delta>0$ sufficiently small that $\Var(B(G))$ retains at least half the uniform lower bound on $\Var G$. On the retained labels, except on a set of probability $o(1)$, $G$ is within $\delta/2$ of its conditional mean and every adjacent jump of $G$ is less than $\delta/2$. Then the gradient of $B(G)$ is zero. Everywhere it is bounded by the preceding pointwise bound for $G$. Equation \eqref{eq:grad} therefore gives
+\[
+         \Var(B(G))\le
+              \frac{\pi\omega}{2\sqrt{1-\omega^2}}(\eta+o(1)).
+\]
+Taking $\eta$ sufficiently small before choosing $\delta$ is a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:memory}\textup{(iii)}]
+The preceding residual is the expected conditional covariance of $\one_{\{Y_{-1}=i\}}$ and $\one_{\{Y_1=i\}}$ given $Y_0$, by reversibility and conditional independence of past and future at the full state. We extend this observation to longer intermediate blocks.
+
+By \cref{lem:tightlabel,lem:predict} there is a label $j=j(h)$ and $c_0>0$ independent of $h$ such that
+\[
+             \min_{a\in[0,1]}\|f_j(G-a)\|_2^2\ge c_0 .
+\]
+Indeed discard labels of total mass less than half the residual bound and choose one remaining term contributing at least a fixed share. Write $P$ for multiplication by $f_j$, $D=PAP$, and $v_a=f_j(G-a)$. There is $c_1>0$ such that $\langle v_a,Dv_a\rangle\ge c_1$ uniformly in $a,h$ for all large heights. To see this, the degree tails of $v_a$ are uniformly tight. For a pair of uniform sign vectors coupled by independent noise of mean $u$,
+\[
+          |v_a(x)-v_a(x')|\le |f_j(x)-f_j(x')|+|G(x)-G(x')|.
+\]
+The mean squared differences on the right become uniformly small as $u\uparrow1$ in the limit superior over heights by \cref{lem:tightdegree}. This implies the tail claim by taking $u=1-1/k$ and using the Walsh multiplier formula. Hence a fixed number of degrees contributes at least $c_0/2$ of squared norm. Since $Pv_a=v_a$, the quadratic form is $\langle v_a,A v_a\rangle$ and the desired positive bound follows.
+
+Now take $E=\{Y_1=\cdots=Y_k=j\}$. For $a\in[0,1]$,
+\[
+  \E\left[\one_E(\one_{\{Y_0=i\}}-a)(\one_{\{Y_{k+1}=i\}}-a)\right]
+                          =\langle v_a,D^{k-1}v_a\rangle .
+\]
+This is the Markov property on the microscopic states, using reversibility at the left endpoint and the projection $P$ at each intermediate time. The bound for $k=1$ is $c_0$. For $k\ge2$ Jensen's inequality for the spectral measure of the positive contraction $D$ gives a lower bound $c_1^{k-1}$, since $\|v_a\|_2\le1$.
+
+The minimum over $a$ on the left equals
+\begin{equation}\label{eq:memorywitness}
+  \Prob(E,Y_0=i,Y_{k+1}=i)
+        -\frac{\Prob(E,Y_0=i)\Prob(E,Y_{k+1}=i)}{\Prob(E)} .
+\end{equation}
+Indeed the two marginal probabilities with $E$ agree by reversibility. For any competing law with the stated conditional independence, \eqref{eq:memorywitness} is zero, taking the fraction to be zero if $\Prob(E)=0$. The fraction $xy/z$ on $0\le x,y\le z$ changes by at most the sum of the three absolute coordinate changes. This follows by integrating its bounded partial derivatives on a segment and using continuity at zero. Thus \eqref{eq:memorywitness} changes by at most four times total variation. Decreasing a positive constant $c_*$ if needed proves the asserted $c_*^k$ bound. This completes the proof of \cref{th:memory}.
+\end{proof}
+
+Both obstructions apply to the answer law of any successful reader on each fixed window contained in the task, up to a further total variation loss at most $\epsilon$. They concern the statistical description of an answer history. Each microscopic component still has only two states. The bounds concern simulation of the output process. They put no lower bound on the physical storage used by a reader.

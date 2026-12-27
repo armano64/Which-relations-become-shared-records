@@ -1,0 +1,71 @@
+\subsection{Which histories can be shared?}
+We give an equivalence valid at every lag and every limiting frequency strictly between zero and one. A law of a binary process is approximated on finite windows if the total variation distance tends to zero on each fixed window. Use the local model, block condition and $J=o(M)$ throughout.
+
+\begin{theorem}[Equivalence of process laws after taking closure]\label{th:lawclosure}
+Fix $-1<\mu<1$. Consider the following two classes of stationary sign processes.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Subsequential finite-window limits of true answers with $\E Y_0\to\mu$ and at least $c W/J$ simultaneous readers for some fixed $c>0$ along the sequence.
+\item Processes $F(X_t^{(j)})$ for any finite $j$ and measurable $F:\mathbb R^j\to\{-1,1\}$ with $F(-x)=F(x)$ and Gaussian mean $\mu$.
+\end{enumerate}
+Their closures for finite-window approximation coincide. In \textup{(i)} the reader fraction $c$ can depend on the sequence. Every process in \textup{(ii)} given by a round test or a symmetric finite union of boxes belongs to \textup{(i)} without taking closure. In particular the supremum of any continuous functional of a fixed answer window is the same in the two classes.
+\end{theorem}
+
+\begin{proof}
+\emph{From the network to Gaussian inputs.} The transfer uses low-influence replacement as in \cite{moo}. If necessary choose a smaller nonconcentration constant $\zeta>0$ for \cref{th:memory}, which is possible since $|\mu|<1$. Let $P$ be the multilinear Walsh projection of $f_h$ onto the even degrees up to $K$, including the constant. The total odd mass tends to zero by \cref{lem:localres}. The high-degree mass is tight by \cref{lem:tightdegree}. Hence
+\[
+             \lim_{K\to\infty}\limsup_h\E|P-f_h|^2=0.
+\]
+At any fixed $K$, the coefficient sums
+\[
+             d_i=\sum_{S\ni i}\widehat P(S)^2
+\]
+satisfy $\max_i d_i\to0$ by \cref{lem:tightdegree}, and $\sum_i d_i\le K$.
+
+On a fixed time window replace the vector of signs at each vertex by a Gaussian vector of the same covariance $\omega^{|t-u|}$, independently across vertices. For a smooth test of all the values of $P$ on this window, with bounded third derivatives, the change in expectation tends to zero. Indeed with the other vertices fixed the vector of values has entries $A_t+x_{it}D_t$. The constant, linear and quadratic Taylor terms agree by moment matching. For the remainder, the mixed sign and Gaussian version of \eqref{eq:bonami} holds for multilinear polynomials by the same induction, using zero third moments and fourth moments at most three. Thus $\E|D_t|^3\le C_K d_i^{3/2}$ at every stage of replacement. The total error is bounded by a constant depending on $K$, the test and the window times $\sum_i d_i^{3/2}=o(1)$.
+
+Choose $K(h)\to\infty$ sufficiently slowly by a diagonal argument. In detail, for each fixed window use a smooth function of each coordinate agreeing with sign outside $[-1/2,1/2]$ and bounded by one, and products of the resulting smooth approximations to pattern indicators. Include also a smooth majorant of $\one_{[-1/2,1/2]}$ supported on $[-3/4,3/4]$. The latter has expectation tending to zero on signs by the projection estimate and hence also on the Gaussian side. There are countably many tests over all windows, so the replacement errors tend to zero for each. Thresholding the Gaussian polynomial therefore gives an even sign whose process law differs by $o(1)$ on every fixed window. Its mean tends to $\mu$. Correct the mean exactly by changing a symmetric set of probability $o(1)$, which is possible by nonatomicity on a half-space and reflection. A union bound controls this change on each window. This proves the first inclusion.
+
+\emph{A common reference time for each reader.} We next construct a protocol realizing the second inclusion. Use $q,B$ as in the attainment proof of \cref{th:local}, and let $N$ be the number of generation-$q$ vertices. Then
+\begin{equation}\label{eq:common}
+   N\asymp B^{1+\alpha},\qquad
+   \epsilon\sqrt N/T\asymp m/H\to\infty,\qquad
+   \log N=O(H),\qquad H=o(m).
+\end{equation}
+We claim that for any small fixed $\eta>0$ one can give $r\asymp W/(BH)$ readers estimates of the trajectories of these $N$ signs, up to a common reversal for each reader, with at most $k=\lfloor\eta\epsilon\sqrt N/T\rfloor$ erroneous trajectories per reader, simultaneously with probability at least $1-\epsilon/2$.
+
+In every depth-$q$ edge cell use one top branch to read its terminal product at a reference time. As in \cref{lem:tracking}, in a fixed window of $K$ times allocate strip width a sufficiently large constant times $m$, using the block experiment. This gives at least $c_A W/(B m)$ readers an estimate with error at most $e^{-A m}$, for any fixed $A$, since $\log(W/B)\sim m$. Use the \emph{same} window for a given reader in every cell, staggering groups of readers over the $\lfloor T/K\rfloor$ disjoint windows. The available count is at least a constant times $W/(BH)$ because $TH\ge m$. There are $(ab)^q=O(N)$ cells. A union bound over all cells and readers makes the probability of any erroneous reference product at most $\epsilon/4$ for $A$ large. Here $\log(1/\epsilon)\le H=o(m)$. The skeleton is connected, so its relative signs at that time are then known exactly to that reader.
+
+Track each generation-$q$ vertex by the incident-link method of \cref{lem:tracking} in an unused branch of one adjacent cell. Groups of $C H$ physical links per reader suffice to keep the probability of any increment error for a vertex below $e^{-A' H}$ for any fixed $A'$, reducing the reader fraction if necessary. For all large heights the groups at distinct vertices use distinct interior neighbors, including when both ends of a cell are used. Thus for each reader, conditional on the skeleton trajectories, these tracking failures are independent across the vertices. We do not condition on correctness of the reference estimates. A union bound for at least $k$ failures in any reader gives
+\[
+                       r\binom Nk e^{-A' H k}\le \epsilon/4
+\]
+for $A'$ sufficiently large by \eqref{eq:common}. Starting from the common reference and integrating the increments separately, forward and backward, gives the claim. In particular an increment error affects only one vertex.
+
+\emph{Realizing a finite-dimensional rule.} Divide the $N$ vertices into $j$ nearly equal blocks. At each time use the vector of block sums divided by the square roots of the block sizes. The signs are independent across vertices. The multivariate central limit theorem on any fixed window gives $X_t^{(j)}$ in the limit. Outcome sets which are finite unions of axis-parallel boxes or round cylinders have Gaussian-null boundaries, so the prescribed process is obtained in the limit. Choose membership on boundaries to be symmetric as well.
+
+Outside the tracking failure event the vector each reader computes is within $C_j k/\sqrt N$ in Euclidean norm of the true vector or its negative at each time. For the boxes the probability at any one time of being this close to a boundary is $O((k+1)/\sqrt N)$, by the maximum atom bound for a sum of independent fair signs. For a sphere of fixed positive radius the same estimate holds. In a thin shell at least one coordinate is bounded away from zero by a fixed constant. Conditioning on all the other block sums, that coordinate is restricted to two intervals of length $O(k/\sqrt N)$ on this event. Sum over the possible coordinates. By \eqref{eq:common}, a sufficiently small $\eta$ makes the total probability over $T$ times at most $\epsilon/2$. Evenness handles the unknown orientation. This proves the direct attainment assertion.
+
+Finally finite unions of boxes approximate any measurable set in Gaussian measure. Symmetrize by adjoining the reflected boxes and, if needed, correct the measure by cutting the set or its complement with $|x_1|\le t$ and choosing $t$ by continuity. These operations preserve the finite box description up to boundary choices. The approximation error on each fixed window tends to zero by a union bound. This proves the reverse inclusion.
+\end{proof}
+
+\subsection{Consequences of equality}
+\begin{proof}[Proof of \cref{th:predict,th:biased}]
+Apply the first half of \cref{th:lawclosure} or its proof with a varying mean. For a Gaussian sign $F$ which is even, the covariance at lag $l$ is $\mathcal S_{\omega^l}(F)$ in the notation of \cref{sec:stability}. The bounds therefore follow from \cref{th:gauss,th:cyl}. For prescribed nonzero mean use the exact correction in the proof of \cref{th:lawclosure}. Round tests attain the bounds by its second half, and \eqref{eq:ranklimit} gives \eqref{eq:predictk}. Near equality at this fixed mean implies $L^1$ convergence to the family of optimizing cylinders by \cref{th:cyl}\textup{(iv)}. By rotational invariance each such cylinder has the stated law at its rank. Since there are at most two ranks, a further subsequence makes the rank constant, and a union bound gives the asserted conclusion for every finite-window limit.
+
+For \cref{th:predict} there is no restriction on limiting bias. By \eqref{eq:gdeficit} any approximating sequence of even Gaussian signs attaining the bound has $\kappa\to0$ and vanishing weighted error from $\operatorname{sgn}Q$. The case $P_2F=0$ cannot occur arbitrarily far along this sequence since $\mathcal S_\rho(F)\le\rho^3$. For the normalized quadratic forms, rotate the Gaussian inputs at all times by the same orthogonal matrix diagonalizing the form. Each eigenvalue then weights an independent copy of the process $X_t^2-1$, with $X_t$ a standard Gaussian autoregression of coefficient $\omega$. Its lag-$l$ covariance is $2\omega^{2l}$. Since $\sum_i\lambda_i^2=1/2$ and $\max_i|\lambda_i|\le\sqrt\kappa\to0$, the multivariate central limit theorem gives the process inside the signs in \eqref{eq:signOU} on every fixed window. The one-time limit has no atom at zero. Thus the weighted error implies vanishing probability of a sign disagreement, by splitting at $|Q|=\eta$ and then letting $\eta\downarrow0$. This proves the assertion about all lags and forces balance in the limit. The majority of independent pair products attains the bound by the same multivariate central limit theorem, since one vote at lag $l$ has covariance $\omega^{2l}$.
+\end{proof}
+
+Different microscopic votes can lead to the same selected law. In the construction in \cref{sec:local} one can take two consecutive edges between new vertices of each chain and add a single edge from a separate chain for an odd count. At one time the products are independent fair signs since the selected edges form a forest. The error bound still applies because it conditions on the endpoint trajectories and the link cells have disjoint interiors. At different times the two votes sharing a vertex have dependent increments, but their cross covariance is zero at every lag by the signs at the two unshared ends. A central limit theorem over independent chains gives \eqref{eq:signOU} again.
+
+\begin{example}[A test with three observations]\label{ex:repeat}
+For a concrete choice take $b=2$, $a=32$ and a link that is perfect with probability $1-10^{-4}$ and erased otherwise. Then $L_0=\log(10^4)>H_a$ and $K=1$ suffices. Use the durations and tolerances in \cref{th:local}\textup{(ii)} and choose $\gamma=(1-1/\sqrt2)/2$, so $\omega^2=1/2$. Select the sign maximizing the limiting covariance at any lag covered by \cref{th:predict}. The theorem determines the short lags, even though the optimizing lag may be much longer. Write $c_j=\E[Y_0Y_j]$ in the limiting process. By the Gaussian angle formula,
+\[
+                 c_1=\tfrac13,\qquad c_2=\tfrac2\pi\arcsin(1/4).
+\]
+Any stationary two-state Markov chain with these one-time frequencies and lag-one agreement has $\E[Y_1\mid Y_0]=c_1Y_0$. It predicts lag-two agreement $(1+c_1^2)/2=5/9$. The true value $(1+c_2)/2$ is approximately $.580431$. More directly, sign reversal symmetry eliminates the odd moments, so
+\[
+ \Prob(Y_2=Y_1\mid Y_0Y_1=\pm1)
+         =\frac12+\frac{c_1\pm c_2}{2(1\pm c_1)}.
+\]
+The chance of another repeat is about $.6853$ after a repeat and $.6294$ after a change. This is a consequence of the limiting law. The stronger assertion about every fixed number of hidden states uses the rank argument in \cref{sec:memory}.
+\end{example}

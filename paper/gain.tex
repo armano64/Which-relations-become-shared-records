@@ -1,0 +1,41 @@
+\subsection{The largest possible advantage over a single parity}
+One can optimize the observation length as well. The result gives an exponent depending only on the network geometry. It describes the gain from being allowed to choose an arbitrary answer instead of the best parity.
+
+\begin{corollary}[Optimizing the observation length]\label{cor:gain}
+Assume a fixed useful block as in \cref{th:local}. Let $m=\log W$, take any $\epsilon\to0$ with $\log(1/\epsilon)=o(W)$, and define $h_0$ by $h_0 e^{h_0}=m/\epsilon$, $h_0>0$. Write $G_h=R_1^{\max}/R_1^{\rm par}$. For $d>1$, every duration permitted in \cref{th:local} satisfies
+\begin{equation}\label{eq:gainmax}
+        G_h\ \lesssim\ 1+\left[\epsilon\left(\frac{m}{h_0}\right)^{d-1}\right]^{1/(d+1)} .
+\end{equation}
+At $T=\max\{K,\lceil m/h_0\rceil\}$ this is achieved up to constant factors. For $d\le1$ the gain is bounded. Over all admissible sequences of durations and errors, the largest possible value of
+\begin{equation}\label{eq:gainpower}
+           \limsup_{h\to\infty}\frac{\log G_h}{\log\log W}
+                  \quad\text{is}\quad
+                \frac{(\alpha-3)_+}{\alpha+1}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+If $g\ge m$, then $H=M=g$ and $J\ge M$. Otherwise $M=m$ and the ratio of the rates in \cref{th:local} is of order $1+m/J$. Always $H\ge h_0$, since the increasing function $\log(T/\epsilon)$ equals the decreasing function $m/T$ at $T=m/h_0$. Also $TH\ge m$. Hence $J^{d+1}\ge m^2 h_0^{d-1}/\epsilon$ for $d>1$, proving \eqref{eq:gainmax}. The proposed integer $T$ is admissible. If $m/h_0\le2K$ the right side is bounded and $G_h\ge1$. Otherwise $T\asymp m/h_0$, $H\asymp h_0$ and $g\le h_0+\log 2<m$ for large heights, giving the reverse order. For $d\le1$ use $J\ge M$. Finally $h_0\to\infty$ and $\epsilon\le1$, so the exponent is at most $(d-1)_+/(d+1)$. The choices in \cref{th:local}\textup{(ii)} attain it when positive. Substitution of $d$ gives \eqref{eq:gainpower}.
+\end{proof}
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1.24cm,y=4.1cm,font=\small]
+\foreach \j/\labelv in {0/0,.25/0.25,.5/0.50,.75/0.75}{
+ \draw[grayink!22] (0,\j)--(9,\j);
+ \node[anchor=east,text=grayink] at (-.04,\j) {\labelv};}
+\draw[grayink,-{Stealth[length=1.9mm]}] (0,0)--(0,.82);
+\draw[grayink,-{Stealth[length=1.9mm]}] (0,0)--(9.33,0);
+\foreach \j in {1,2,3,4,5,6,7,8,9}{
+ \draw[grayink] (\j,0)--(\j,-.018) node[below=2pt]{\j};}
+\draw[rust,dashed] (3,0)--(3,.74);
+\draw[teal,line width=1.5pt] (0,0)--(3,0) plot[domain=3:9,samples=71] (\x,{(\x-3)/(\x+1)});
+\foreach \j in {3,5,7,9}{\fill[teal] (\j,{(\j-3)/(\j+1)}) circle (1.6pt);}
+\node[text=ink,anchor=west] at (.08,.85){Gain exponent};
+\node[align=center,text=teal] at (1.5,.30){Bounded\\gain};
+\node[anchor=west,text=rust] at (3.07,.70){$a=b^3$};
+\node[text=teal,anchor=west] at (5.8,.24){$(\alpha-3)/(\alpha+1)$};
+\node at (4.5,-.20){Geometry $\alpha=\log a/\log b$};
+\end{tikzpicture}
+\caption{The exponent in \eqref{eq:gainpower} once a useful block exists. At $\alpha=5$ a majority can increase the number of simultaneous readers over every parity by $(\log W)^{1/3+o(1)}$. The separate question of whether weak sensors ever supply a useful block has its threshold at $\alpha=1$ (\cref{th:weak}).}
+\label{fig:exponent}
+\end{figure}

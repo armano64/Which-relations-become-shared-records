@@ -1,0 +1,179 @@
+[
+  {
+    "seed": 1013,
+    "times": 2,
+    "height": 13,
+    "links_per_snapshot": 67108864,
+    "physical_vertex_count": 44739244,
+    "full_snapshot_has_path": [
+      false,
+      false
+    ],
+    "true_terminal_product": [
+      1,
+      1
+    ],
+    "interventions": [
+      {
+        "target": [
+          -1,
+          -1
+        ],
+        "all_correct": true
+      },
+      {
+        "target": [
+          -1,
+          1
+        ],
+        "all_correct": true
+      },
+      {
+        "target": [
+          1,
+          -1
+        ],
+        "all_correct": true
+      },
+      {
+        "target": [
+          1,
+          1
+        ],
+        "all_correct": true
+      }
+    ],
+    "correct_readers_by_time": [
+      32,
+      32
+    ],
+    "timewise_stages_then_erasures": [
+      [
+        2414718,
+        999426,
+        780160
+      ],
+      [
+        2413338,
+        999819,
+        781147
+      ]
+    ],
+    "all_correct": true,
+    "interior_certainty_errors": 0,
+    "module_ties": 0,
+    "module_errors": 0
+  },
+  {
+    "seed": 1013,
+    "times": 3,
+    "height": 13,
+    "links_per_snapshot": 67108864,
+    "physical_vertex_count": 44739244,
+    "full_snapshot_has_path": [
+      false,
+      false,
+      false
+    ],
+    "true_terminal_product": [
+      1,
+      1,
+      1
+    ],
+    "interventions": [
+      {
+        "target": [
+          -1,
+          -1,
+          -1
+        ],
+        "all_correct": true
+      },
+      {
+        "target": [
+          -1,
+          -1,
+          1
+        ],
+        "all_correct": true
+      },
+      {
+        "target": [
+          -1,
+          1,
+          -1
+        ],
+        "all_correct": true
+      },
+      {
+        "target": [
+          -1,
+          1,
+          1
+        ],
+        "all_correct": true
+      },
+      {
+        "target": [
+          1,
+          -1,
+          -1
+        ],
+        "all_correct": true
+      },
+      {
+        "target": [
+          1,
+          -1,
+          1
+        ],
+        "all_correct": true
+      },
+      {
+        "target": [
+          1,
+          1,
+          -1
+        ],
+        "all_correct": true
+      },
+      {
+        "target": [
+          1,
+          1,
+          1
+        ],
+        "all_correct": true
+      }
+    ],
+    "correct_readers_by_time": [
+      32,
+      32,
+      32
+    ],
+    "timewise_stages_then_erasures": [
+      [
+        2415004,
+        998666,
+        274596,
+        506038
+      ],
+      [
+        2413674,
+        999417,
+        275346,
+        505867
+      ],
+      [
+        2415515,
+        998842,
+        273864,
+        506083
+      ]
+    ],
+    "all_correct": true,
+    "interior_certainty_errors": 0,
+    "module_ties": 0,
+    "module_errors": 0
+  }
+]

@@ -1,0 +1,112 @@
+\section{The cost of a shared function}\label{sec:packing}
+\subsection{A finite optimization}
+Fix $q$ and denote the vertices and edges of $H_q$ by $V$ and $E$. An assignment $x$ on $V$ determines the edge word $U(x)$. Such words identify assignments up to global reversal, since $H_q$ is connected. Write $G$ for a nonconstant function on assignments invariant under global reversal. It can equally be viewed as a function of the edge word. The \emph{distinguishing cuts} are
+\begin{equation}\label{eq:dist}
+  \cK(G)=\bigl\{K(x,x')=\{e:U_e(x)\ne U_e(x')\}:G(x)\ne G(x')\bigr\}.
+\end{equation}
+Each is the edge boundary of the vertices where the assignments disagree. None is empty.
+
+A feasible choice consists of a support $F\subseteq E$ and weights $y\in[0,1]^E$ with
+\begin{equation}\label{eq:profile}
+   y_e=0\quad(e\notin F),\qquad \sum_{e\in K}y_e\ge1\quad(K\in\cK(G)).
+\end{equation}
+Its cost vector is $x_e(F,y)=\alpha\one_{\{e\in F\}}+\lambda y_e$. Define
+\begin{equation}\label{eq:price}
+  C_G(\alpha,\lambda)=
+    \min_{\text{mixtures of feasible choices}}\space
+          \max_{e\in E}\E x_e(F,y).
+\end{equation}
+The symbol $x_e(F,y)$ will always refer to a cost, as distinct from a sign assignment $x$. This is a finite linear program. For each $F$ it suffices to include the vertices of the polytope in \eqref{eq:profile}, by linearity of cost on that polytope. The mixture weights and an upper bound on all expected coordinates are the variables. There is always a feasible point with $F=E$ and all $y_e=1$. Moreover $C_G>0$ because each choice spends at least $\alpha+\lambda$ across any distinguishing cut.
+
+\begin{theorem}[Sharp rate for a fixed coarse function]\label{th:coarse}
+Under \eqref{eq:scale} with $\tau>0$,
+\begin{equation}\label{eq:coarse}
+          R_\delta(G)\sim\frac{\tau W}{b^q C_G(\alpha,\lambda)\log W}
+\end{equation}
+for both criteria, with $\epsilon\to0$ in the average case. The upper bound still holds in the average case if a protocol is asked instead to read a target $f_h$ with $\Prob_{U_h}(f_h\ne G)=o(1)$. The lower bound for $G$ is uniform over all trajectories and uses separate classical decisions at each time.
+\end{theorem}
+
+The first cost in \eqref{eq:price} buys a useful experiment on a long cell. The second makes the combined evidence strong enough to distinguish every pair of different answers. Mixtures are needed because different readers can be assigned different parts of the graph.
+
+\subsection{Isolating a time and a pair of assignments}
+Generate the prior \eqref{eq:refresh} by independent Bernoulli refresh indicators at each transition. Count both outer boundaries of the trajectory as refreshes. A time is \emph{isolated} if there is a refresh on both sides. Conditional on all indicators, the isolated configurations have independent uniform laws, independent of the rest. Within either the odd or the even times the isolation indicators are independent, each with probability $p_t\ge p^2$. A larger $p_t$ near the endpoints causes no difficulty.
+
+Let $u_{ote}$ be the total variation of the fragment of reader $o$ at time $t$ within the cell for $e\in E$, for the test of its two endpoint products with fair interior signs. For a fixed distinguishing cut put
+\[
+                   \rho_{ot}(K)=\prod_{e\in K}(1-u_{ote}).
+\]
+
+\begin{lemma}[Local erasures on the joint experiment]\label{lem:mask}
+Suppose $r$ readers are feasible as in \cref{th:coarse}, with the approximation allowed in its converse. For each distinguishing cut,
+\begin{equation}\label{eq:rho}
+       \sum_{o,t}\rho_{ot}(K)\ \le\ C\,\epsilon\,r^{1-\delta},
+             \qquad \sup_{o,t}\rho_{ot}(K)\le1-c
+\end{equation}
+for all sufficiently large $h$, with $C<\infty$, $c>0$ independent of $h,r,T$.
+\end{lemma}
+\begin{proof}
+Choose a witnessing pair $x,x'$ and set $\pi=2/2^{|V|}$. At an isolated time call the pair active if the skeleton assignment is in $\{x,x'\}$, an event of probability $\pi$. In the uniform case test against independent draws from this pair with independent fair interiors. Then all times are isolated and $\pi=1$.
+
+We enlarge the probability space by proof variables that the protocol never sees. For a reader, time and cell, let $p_\pm$ be the two fragment densities. Given its true product $d$ and the actual report $z'$, mark the fragment erased with probability
+\begin{equation}\label{eq:thinning}
+       \frac{\min(p_+(z'),p_-(z'))}{p_d(z')}
+                  =\frac{1-|M(z')|}{1+dM(z')}.
+\end{equation}
+Use independent extra coins and define null cases arbitrarily. The probability of the mark is $1-u_{ote}$. For a cell with fixed endpoints and uniform interior, the marked report has unnormalized density $\min(p_+,p_-)$, independent of $d$.
+
+By \cref{lem:disjoint}, $dM$ depends only on the noises within this fragment. Consequently all the marks are independent of each other and of the entire trajectory. In particular the marks outside one reader are independent of that reader's joint data, marks and the trajectory together. This does \emph{not} require the raw fragments of different readers to be conditionally independent given the skeleton. They typically share unknown interior signs.
+
+Fix one of the two time classes $I$ and a set $J$ of readers. For $\delta=1$ take all readers, and for $\delta=0$ take a singleton. Look for an isolated active time $t\in I$ and a reader $o\in J$ with all cells in $K$ marked. Select the first such pair in a fixed order, using only the indicators, activity flags and marks. At this selected time the two assignments remain equiprobable given that reader's data and all the selection variables. Indeed, its marked reports on $K$ have the common law above. Outside $K$ the endpoint products agree. Conditional on the skeleton these cells have independent interiors, and isolation separates the other times. The remaining readers' marks impart no further information. The marginal condition on answers therefore bounds the selected reader's success on $G$ at this time by $1/2$.
+
+If the true target is $f_h$ with mismatch probability $\Delta_h$, its mismatch at the selected time, conditional on the selection variables alone, is at most $\Delta_h/\pi$. This follows from independence of the marks from the configuration and the uniform law within the pair. In particular one does not multiply $\Delta_h$ by $T$ in this argument. Set $d_h=1/2-\Delta_h/\pi$, taking $\Delta_h=0$ for the uniform test. We have
+\begin{equation}\label{eq:maskprod}
+ \epsilon\ \ge\
+ d_h\left[1-\prod_{t\in I}
+ \left(1-p_t\pi\left[1-\prod_{o\in J}(1-\rho_{ot}(K))\right]\right)\right].
+\end{equation}
+This follows by independence within $I$ and by the conditional failure bound whenever a pair is selected.
+
+In the average case $\epsilon/d_h\to0$. Write $B_t=1-\prod_{o\in J}(1-\rho_{ot}(K))$. Taking negative logarithms in \eqref{eq:maskprod} gives $\sum_{t\in I}B_t\le-\log(1-\epsilon/d_h)/(p^2\pi)=O(\epsilon)$. Thus $\sum_{t\in I,o\in J}\rho_{ot}(K)\le\sum_{t\in I}-\log(1-B_t)=O(\epsilon)$. In the uniform case the product in \eqref{eq:maskprod} is simply $\prod_{t\in I,o\in J}(1-\rho_{ot}(K))\ge 1-2\epsilon$. In particular every $\rho_{ot}(K)\le2\epsilon_0$. Combining the two classes and, where applicable, the singleton bounds proves \eqref{eq:rho}.
+\end{proof}
+
+\subsection{Converse and construction}
+\begin{proof}[Proof of \cref{th:coarse}]
+Fix $j$ and take $h\ge q+j$. Apply \cref{lem:long} at resolution $j$ to each skeleton edge at each time, with $m=h-q$. Normalize the resulting $\bar C$ by $\log W$ and denote it by $c_{ote}$. For every $t,e$,
+\begin{equation}\label{eq:edgebudget}
+           \sum_o c_{ote}\le b^{h-q-j} L_j/\log W .
+\end{equation}
+Since $\log n=\alpha\log W-O_{q,j}(1)$, \eqref{eq:long} gives uniformly for $0\le c_{ote}\le M_0$ with any fixed $M_0$,
+\begin{equation}\label{eq:excess}
+     -\frac{\log(1-u_{ote})}{\log W}
+                 \le (c_{ote}-\alpha)_++O_{q,j,M_0}((\log W)^{-1/2}).
+\end{equation}
+Indeed $1-e^{-v}\ge(1-e^{-1})\min(1,v)$ for $v\ge0$. Also $u_{ote}=o(1)$ uniformly for $c_{ote}<\alpha-(\log W)^{-1/4}$.
+
+It suffices to consider subsequences with $r\ge c_0 W/\log W$ for some $c_0>0$. If $\lambda>0$, \eqref{eq:rho} gives, for a uniformly chosen reader and time,
+\[
+           \E\rho_{ot}(K)\le C\epsilon/(Tr^\delta)
+                            \le W^{-\lambda+o(1)} .
+\]
+For fixed $0<\eta<\lambda/2$, Markov's inequality and finiteness of the cut family show that a proportion $1-o(1)$ of reader-time pairs have
+$-\log\rho_{ot}(K)\ge(\lambda-\eta)\log W$ on every distinguishing cut. For each such pair put
+\[
+      y_e=\min\{1,(c_{ote}-\alpha)_+/(\lambda-2\eta)\},\qquad
+      F=\{e:y_e>0\}.
+\]
+Every cut containing a truncated coordinate meets its constraint. On other cuts the $c_{ote}$ are bounded by $\alpha+\lambda$ and \eqref{eq:excess} gives $\sum_{e\in K}(c_{ote}-\alpha)_+\ge\lambda-2\eta$ for sufficiently large $h$. Thus the choice is feasible and costs at most $c_{ote}+2\eta$ in coordinate $e$.
+
+If $\lambda=0$, take $F=\{e:c_{ote}\ge\alpha-(\log W)^{-1/4}\}$ and $y=\one_F$. A cut missing $F$ would have $\rho_{ot}(K)\to1$ uniformly, contradicting \eqref{eq:rho}. Every pair now gives a feasible choice at cost at most $c_{ote}+o(1)$.
+
+Taking the empirical mixture over the good pairs and using \eqref{eq:edgebudget} yields
+\[
+        C_G(\alpha,\lambda)\le
+          \frac{b^{h-q-j}L_j}{(1-o(1))r\log W}+2\eta+o(1)
+\]
+with $\eta=0$ allowed in the second case. Let $h$ grow, then $\eta\downarrow0$ and $j\to\infty$. This proves the converse.
+
+For the construction take a finite optimal mixture and choose $r$ to be the integer part of $1-\nu'$ times the right side of \eqref{eq:coarse}, with fixed $0<\nu'<1$. Assign these choices to readers, rounding multiplicities with bounded errors. In edge $e$ make a request of size $s_i=\lambda y_e$ for each assigned type using $e\in F$. The unused fraction $\nu'$ allows fixed sufficiently small $\xi,\nu>0$ in \eqref{eq:alloc} simultaneously on all edges. Use \cref{lem:allocate}. Give each reader the posterior statistic in its fragment of each assigned cell.
+
+Conditional on any microscopic assignment these statistics are independent across cells with laws depending only on the skeleton word, by sign covariance. They have the same affinities as the fragments. Each reader chooses a maximum likelihood word and returns its $G$ value. Under a fixed true word, the probability a specified competing word has at least as high a likelihood is at most their affinity, by integrating over the region where the competing density dominates. For different labels the distinguishing cut contains assigned cells whose total $y$ is at least one. Hence the affinity is at most $W^{-\lambda-\xi/2}$. The number of competitors is fixed. A union bound over $T$ times and, when $\delta=1$, all $r$ readers costs a factor $Tr^\delta=\epsilon W^{\lambda+o(1)}$. This gives the required uniform error for large $h$. Finally let $\nu'\downarrow0$.
+\end{proof}
+
+The expression $b^q C_G$ is unchanged if the same function is represented on a deeper fixed skeleton. This also follows from \eqref{eq:coarse} because it describes the same operational maximum.

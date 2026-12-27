@@ -1,0 +1,69 @@
+\subsection{Which rank wins?}
+
+For the calculation of the rank we need the first nonconstant terms as the rank tends to infinity. Here the correlation can be held fixed. Set $z=\rho^2$, $q_z=\sqrt{(1-z)/(1+z)}$ and $h_z=q_z(1-q_z^2)$.
+
+\begin{lemma}[Expansion for round cylinders]\label{lem:rexp}
+The function $R_z(\theta,\mu)=\mathcal S_{\sqrt z}(F_{\theta,\mu})/z$ on the signed ranks $\theta=\pm b_j$ extends to a $C^4$ function of $(\theta,\mu)$ near $(0,0)$, with uniform derivative bounds for $0<z\le1/8$. It satisfies $R_z(-\theta,-\mu)=R_z(\theta,\mu)$ and
+\begin{equation}\label{eq:rexp}
+ \begin{aligned}
+  R_z(\theta,\mu)
+   =\frac{c_G^2}{z}\left[
+       \arcsin z-\frac{h_z(3q_z^2+2)}9\theta^2
+       -\frac{2h_z}{3c_G}\theta\mu
+       -\frac{1-q_z}{c_G^2}\mu^2\right]+O((|\theta|+|\mu|)^4).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use \eqref{eq:zd} with all active coefficients equal. The derivative of the covariance is the integral of the joint characteristic function divided by the common denominator, with prefactor $1/\pi^2$. More explicitly, put $p=\mathrm i t$, $q=\mathrm i u$, $U=p+q$, $P=pq$ and, for $0\le y\le z$, put $h=1-y$, $D=1-2\theta U+4h\theta^2P$. Then
+\begin{equation}\label{eq:jointder}
+ R_z(\theta,\mu)=\frac{1}{\pi^2 z}\int_0^z\int_{\mathbb R^2}
+    \exp\left(-m_{\theta,\mu} U-\frac U{2\theta}
+                   -\Big(1+\frac1{4\theta^2}\Big)\log D\right)
+                      \dd t\dd u\dd y .
+\end{equation}
+The integral is real by conjugacy. The logarithm is continued from $\theta=0$. This gives the extension by allowing all sufficiently small real $\theta$ and taking the removable limit in the exponent. Define $m_{\theta,\mu}$ by the stationary point condition of \cref{lem:momentexp} with the corresponding one-variable logarithm
+\[
+             -\frac{\mathrm i t}{2\theta}
+                  -\frac1{4\theta^2}\log(1-2\mathrm i t\theta).
+\]
+At zero the law is standard Gaussian. The integral for the derivative of the first absolute moment is smooth to the orders needed and has positive derivative in the threshold at zero. Hence this prescription works by the implicit function theorem. To justify the smoothness, the decay proof for \eqref{eq:jointchar} uses the multiplicity $1/(2\theta^2)$ only as an exponent and so works unchanged. After the linear cancellation in the logarithm use the integral Taylor remainder of order two before dividing by $\theta^2$. Each of the first four derivatives is bounded by a polynomial in $|t|+|u|$, uniformly near $\theta=0$, since the derivatives of $\log D$ are so bounded by $|D|\ge7/8$. The same proof applies to the one-variable logarithm, with its derivatives vanishing at $t=0$. These bounds justify all the differentiations. Simultaneous sign reversal gives the symmetry and $m_{-\theta,-\mu}=-m_{\theta,\mu}$.
+
+By the calculation in \cref{lem:momentexp}, or the first-order expansion in the stationary point equation, $m_{\theta,\mu}=-\mu/c_G-2\theta/3+O((|\theta|+|\mu|)^3)$. The odd symmetry removes quadratic terms. Through order two the exponent in \eqref{eq:jointder} is
+\[
+      U^2/2-hP+\theta A_1+(\mu/c_G)U+\theta^2 A_2 ,
+\]
+where
+\[
+       A_1=\tfrac83 U+\tfrac23 U^3-2hUP,\qquad
+       A_2=U^4-4hU^2P+2h^2P^2+2U^2-4hP .
+\]
+The integral of $e^{U^2/2-hP}$ is $2\pi/\sqrt{1-y^2}$. Under its normalized density, $t+u$ and $t-u$ are independent normal variables of variances $2/(1+y)$ and $2/(1-y)$. With $P=(U^2-(p-q)^2)/4$, the ordinary even Gaussian moments give
+\[
+ \begin{aligned}
+     \E(A_2+A_1^2/2)&=-\frac{2(8y^2-17y+5)}{9(1+y)^3},\\
+     \E(A_1 U)&=\frac{4(2y-1)}{3(1+y)^2},\qquad
+     \E(U^2/2)=-\frac1{1+y}.
+ \end{aligned}
+\]
+Integrate each against $\dd y/\sqrt{1-y^2}$ from zero to $z$, substituting $\sqrt{(1-y)/(1+y)}$. The results are respectively $-h_z(3q_z^2+2)/9$, $-2h_z/3$ and $-(1-q_z)$. Symmetry removes all cubic terms and the uniform fourth derivative bound gives \eqref{eq:rexp}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:cyl}]
+Use \cref{prop:exactround}. We may restrict to an arbitrarily small fixed neighborhood of $\theta=0$ by decreasing $\rho_0,\mu_0$ and increasing $n_0$. Indeed the finitely many excluded ranks have a uniform positive loss in $\mathcal S_\rho/z$ by \cref{th:gauss}, whereas the full rank at vanishing $\mu,\rho$ and increasing $n$ gives the limit $c_G^2$ after division by $z$.
+
+Write $u=|\mu|$, taking $\mu=-u$ by symmetry. On this neighborhood \cref{lem:rexp} gives, with absolute constants,
+\[
+                    \partial_{\theta\theta} R_z\le-c,\qquad
+                    \partial_{\theta\mu} R_z\le-c .
+\]
+Indeed $h_z/z$ is bounded below, and the bounds for higher derivatives are uniform. The positive orientation therefore beats the negative orientation at $u>0$, by integrating the second inequality and using symmetry at zero. At $u=0$ the strict concavity and symmetry choose the smallest available $|\theta|$, as claimed.
+
+For $j$ large the divided difference
+\[
+         D_j(u)=\frac{R_z(b_j,-u)-R_z(b_{j+1},-u)}{b_j-b_{j+1}}
+\]
+is strictly increasing in $u$ with derivative at least $c$. It is negative at zero and has a unique zero of order $b_j$, by the second derivative bounds. At fixed $u$, $D_{j+1}(u)>D_j(u)$ by strict concavity. Thus the zeros decrease strictly. Expanding the average of $\partial_\theta R_z$ between $b_{j+1}$ and $b_j$ using \eqref{eq:rexp} gives \eqref{eq:rankasympt}, since the derivative remainder is $O((|\theta|+u)^3)$. The signs of successive differences give precisely the rank rule, restricting to $j\le n$ for the finite-dimensional claim. Take the initial index large enough for these calculations and then $\mu_0$ small enough that its threshold exceeds $\mu_0$ uniformly. Squaring \eqref{eq:rankasympt} and using $u=2|p-1/2|$ proves \eqref{eq:ranklimit}.
+
+For the stability statement, adjoin unused coordinates so that $n\to\infty$. At the fixed nonzero mean, \cref{prop:exactround} gives $W_g+G\to0$ and a bounded set of candidate ranks, since $|\theta|\asymp|\mu|$. The cylinder values must approach the supremum, so only maximizing ranks and orientations occur eventually. We have $\|Q-Q_\theta\|_2\le \sqrt{2G}/|\theta|\to0$ and $|m-m_*|\to0$ by \cref{lem:momentexp}. The reference laws have no atoms, so $F_0-F_*\to0$ in probability. Finally $W_g\to0$ implies $\E|g|\to0$ by the uniform density bound, splitting at $|Q-m|=\eta$ and then sending $\eta$ to zero. This proves \textup{(iv)}.
+\end{proof}

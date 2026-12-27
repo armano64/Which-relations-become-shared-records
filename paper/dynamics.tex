@@ -1,0 +1,109 @@
+\section{Persistence and closed dynamics}\label{sec:dynamics}
+\subsection{How long a shared answer can be used}
+There is a change in the extremal family when accuracy or duration becomes the dominant cost. Use either a fixed instrument with $\tau>0$ or the changing instruments of \cref{th:array}, and write $L=L_h\to\infty$. Define
+\[
+             g=\log(T/\epsilon),\qquad
+             d_G=\min_{K\in\cK(G)}|K| .
+\]
+
+\begin{theorem}[Long horizons]\label{th:long}
+Suppose $g/\log L\to\infty$. Use the same error and target conventions as in \cref{th:main}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $g=o(L)$, a fixed coarse target on $H_q$ has
+\begin{equation}\label{eq:life}
+               R_\delta(G)\sim\frac{d_G L}{b^q g}.
+\end{equation}
+If $g/L\to\gamma\in(0,\infty)$, a fixed integer $r\ge1$ is feasible eventually when $r\gamma< d_G/b^q$ and infeasible eventually when $r\gamma>d_G/b^q$.
+\item The largest possible value of $d_G/b^q$ is one. For $b\ge3$ only $P$ and its relabelings attain it. For $b=2$ \emph{every} nonconstant reversal-invariant function on $H_1$ attains it.
+\item These upper bounds also control the optimization over arbitrary targets. If $r\ge cL/g$ for fixed $c>0$, every such feasible target is a function on a bounded skeleton up to error $O(e^{-g/2})$ under $U_h$ in the average case, and exactly so under the uniform criterion. If $g/L\to\infty$, even one reader is impossible for all sufficiently large $h$.
+\end{enumerate}
+The equality case at the integer threshold in \textup{(i)} is left open here.
+\end{theorem}
+\begin{proof}
+For a fixed coarse target, \cref{lem:mask} on a smallest cut implies
+\[
+   \frac1{rT}\sum_{o,t}\sum_{e\in K}-\log(1-u_{ote})
+       \ge g+\delta\log r-O(1)
+\]
+by Jensen's inequality. Apply \cref{lem:long} at resolution $j+J$ from \cref{th:array}. Since $n\ge1$, the bound $1-e^{-v}\ge(1-e^{-1})\min(1,v)$ gives
+\[
+       -\log(1-u_{ote})\le\bar C_{ote}+O_J(\sqrt{\bar C_{ote}}+1).
+\]
+The average of $\bar C_{ote}$ at one edge is at most
+$B=(1+O(b^{-J}))L/(rb^q)$, by \eqref{eq:arraytel}. Consequently $g\le d_G(B+O_J(\sqrt B+1))+O(1)$. Take the limits with $J$ last. The same argument permits the $o(1)$ approximation in the average criterion.
+
+For achievability split the $b^{h-q-j}$ rows of height-$j$ cells within each coarse edge into $r$ intervals as equal as possible. From \cref{lem:strip} in these units each exponent is at least $L/(rb^q)-O(\log L)$. Every distinguishing pair differs on at least $d_G$ cells. The likelihood construction of \cref{th:coarse} applies with total error at most a constant times
+$Tr^\delta\exp(-d_G L/(rb^q)+O(\log L))$. Taking $r$ a fixed fraction below the bound in \eqref{eq:life}, or a fixed integer under the indicated strict inequality, suffices.
+
+For reduction of arbitrary targets reconsider a nonempty even character with youngest generation $k$. Let $D_{ot}$ be the sum of the fragment exponents in its at most two incident cells after the reveal in \eqref{eq:young}. Then
+\[
+   1-Q_{ot}(S)\ge \tfrac12 e^{-2D_{ot}},\qquad
+   \sum_o D_{ot}\le2 L_{h-k}.
+\]
+The first inequality uses \eqref{eq:basic} on the revealed experiment and the second uses \cref{lem:disjoint}. By Jensen, for $k>q$ the reader average of $1-Q_{ot}(S)$ is at least
+\[
+         \tfrac12\exp\{-4(L/b^{q+1}+H_a)/r\}.
+\]
+For $r\ge cL/g$, take $q$ so large that the exponent loss is at most $g/2$ eventually. Combining with \eqref{eq:projection}--\eqref{eq:isolation} now gives the asserted projection error. Odd characters have zero posterior as before.
+
+For the uniform case use an essential vertex of largest generation and the binary test witnessing the change, made independently at all times. Its optimal single-time error is at least $e^{-2D_{ot}}/4$. Product success for each reader gives $\sum_t e^{-2D_{ot}}\le4[-\log(1-\epsilon)]$. Averaging over readers and times implies $g\le 4L_{h-k}/r+O(1)$, excluding all $k>q$ for $q$ large. Global reversal must again preserve the function.
+
+Finally the star bound on $d_G$ gives $d_G/b^q\le2/b^k$ for any essential generation $k\ge1$. On the first cycle the smallest distinguishing cut has size two for every nonconstant invariant function by \cref{lem:cycle}. The terminal case has one edge at depth zero. Passing to a fixed label partition along subsequences as in \cref{th:main} proves the remaining assertions.
+\end{proof}
+
+\subsection{A characterization of autonomy}
+Readability concerns an observation law. Autonomy concerns a transition law. Here the first problem singles out a collection of variables on which the second has a simple necessary and sufficient condition.
+
+Take $q_*=0$ for $b\ge3$ and $q_*=1$ for $b=2$. Let $R(\sigma)$ denote the vector of signs of the vertices of $H_{q_*}$ relative to one fixed vertex there, omitting that reference coordinate. Its state space is the group $\mathcal B=\{\pm1\}^{|V_{q_*}|-1}$ under componentwise multiplication. By \cref{th:main} its nontrivial characters are exactly the maximizing signed parities in the polynomial regime. This statement concerns the optimal readout of each variable with its own partition. A common partition for the entire vector can have smaller capacity.
+
+Say a function of the state has \emph{closed dynamics} if the conditional distribution of its next value given the present microscopic state depends only on its present value. This is strong lumpability for that function \cite{ks}. It implies a Markov law for every initial distribution.
+
+\begin{theorem}[Closure of all maximizers]\label{th:closure}
+For any uniform-preserving transition on the hidden signs, the following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Every maximizing signed parity in \cref{th:main} has closed dynamics.
+\item The conditional law of $R(\sigma')R(\sigma)$ given $\sigma$ is a single law $\nu$ on $\mathcal B$, independent of $\sigma$.
+\end{enumerate}
+Write $N=|\mathcal B|$. If for each nontrivial character the next conditional mean is uniformly within $\eta$ of some function of that character's current sign, the conditional laws in \textup{(ii)} are all within $\sqrt{N-1}\,\eta$ in total variation of one common law.
+\end{theorem}
+\begin{proof}
+Write $X=\chi(R(\sigma))$ and $X'=\chi(R(\sigma'))$. Any function of $X$ has form $a_\chi+c_\chi X$. Under stationary uniform input both $X$ and $X'$ have mean zero, so the stated approximation implies $|a_\chi|\le\eta$. More precisely, if $e(\sigma)=\E[X'\mid\sigma]-a_\chi-c_\chi X$, then $a_\chi=-\E e$ and
+\[
+     \E[X'X\mid\sigma]=c_\chi+X(e(\sigma)-\E e).
+\]
+The stationary mean of the left side is $c_\chi+\E[Xe]$. Subtract it. On the class $X=1$ the difference is $e(\sigma)-\E[e\mid X=1]$, and on $X=-1$ it is the negative of $e(\sigma)-\E[e\mid X=-1]$. Its magnitude is at most $2\eta$. These are precisely the nontrivial Fourier coefficients of the difference between the conditional increment law and its stationary average. Parseval on $\mathcal B$ and Cauchy--Schwarz bound total variation by half the Euclidean norm of these coefficients. Taking $\eta=0$ proves necessity. Conversely, \textup{(ii)} gives
+\[
+          \Prob(X'=x'\mid\sigma)=
+                    \tfrac12(1+x'X\,\widehat\nu(\chi)),
+       \qquad \widehat\nu(\chi)=\sum_{z\in\mathcal B}\nu(z)\chi(z).
+\]
+This is closed dynamics for each character.
+\end{proof}
+
+In the long-horizon regime of \cref{th:long} one gets an even more restrictive condition. For all the maximizers in that theorem to have closed dynamics, the projected kernel must have the form
+\begin{equation}\label{eq:dep}
+   \Prob(R(\sigma')=z\mid \sigma)=
+      c\,\one_{\{R(\sigma)=z\}}+(1-c)/N,\qquad
+                            -1/(N-1)\le c\le1 .
+\end{equation}
+Indeed the parity conditions first give a translation-invariant transition. The maximizing family now contains the indicator of $R=z$ for each $z$. Its probability from any other state must be constant, so all nonidentity increments have equal weight. Conversely \eqref{eq:dep} gives closed dynamics for \emph{every} function of $R$ by summing over fibers.
+
+For example, $\sigma'=\sigma Z$ with a fresh random sign vector $Z$ independent of $\sigma$ satisfies \cref{th:closure}. Flips at different vertices can be arbitrarily correlated. A lower bound $pU_h$ on the increment law gives \eqref{eq:refresh}. Under a common realization of all future increments, changing the sign of a vertex in a selected parity toggles its entire future path. The observation theorem alone cannot imply closure. A transition which refreshes with probability $p<1$ and otherwise swaps a terminal sign with an interior sign preserves the uniform law, but the next expected terminal product then depends on that interior sign.
+
+\subsection{Substitution in later decisions}
+For one joint decision on a fixed state, the total variation distance of the answer vector from the point mass at the ideal copies equals the probability that some reader is wrong. The constructions above are online with bounds uniform in the microscopic input. If the conditional failure budget at step $t$ is $e_t^*$ for every history, couple a process using the decoded answers with one using ideal copies by sharing all other randomness until the first disagreement. Their entire transcript laws are within $\sum_t e_t^*$ in total variation, even when the next state, intervention or action depends on past answers. This is a joint guarantee. A per-reader criterion alone gives the analogous conclusion for a specified reader, or a union bound for the group. An offline average guarantee for a stationary trajectory does not justify extrapolation to arbitrary interventions.
+
+For a stationary trajectory and a target satisfying \eqref{eq:approx}, the probability that its trajectory differs anywhere from that of $G_h$ is $O(\epsilon)$ by a union bound. Thus the approximation in \cref{th:main} also controls the law of an entire passive history, at the same order as the original reading error.
+
+\subsection{A million uses with complete replacement}\label{sec:million}
+Take a square network of height ten. Its $4^{10}=1\,048\,576$ links each have $A=1$ with probability $9/10$ and $A=0$ otherwise. Exactly zero information is available to any set of fewer than $1\,024$ links. A cell reveals its product if its perfect links connect the terminals. If they do not, the component flip proves complete erasure. Hence the probability of erasure is given exactly by
+\[
+          f_0=1/10,\qquad f_{i+1}=[f_i(2-f_i)]^2.
+\]
+These probabilities are also the affinities $z_i$. Five iterations give $f_5<6.541\cdot10^{-15}$. The remaining five levels have 32 disjoint routes of 32 such modules. Assign one to each reader. With a fair guess when a module is erased, a million uses have total joint failure probability at most
+\[
+         10^6\,32^2 f_5/2 < 0.00000335 .
+\]
+Meanwhile $f_{10}\le(4f_5)^{32}/4<10^{-434}$, by $f_{i+1}\le4f_i^2$. By \cref{th:coherence} below, the excess of optimal entanglement fidelity over $1/2$ is less than $10^{-434}/2$. These numbers are finite bounds, independent of the asymptotics. At each use all interior signs may be replaced. The entire bit operation is implemented by relations among fresh components.
+
+To keep one bit through turnover, feed a designated reader's output to the next encoding. To implement a state transition instead, apply a chosen Boolean rule to the previous outputs and external inputs before re-encoding. For any such rule and initial value the entire resulting history can be coupled to the ideal rule with the error above. The choice of rule and the means of re-encoding are supplied here. The result proves stability under this specified replacement mechanism and says nothing about the spontaneous origin of that mechanism.

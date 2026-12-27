@@ -1,0 +1,283 @@
+\section[Critical response]{Why arbitrary finite calibration lists fail}\label{sec:calibration}
+We prove \cref{th:phase} by studying the response of a critical law to moving a small amount of probability mass. In this appendix $N$ is a height, $d$ a probability and $B_j$ a width. To distinguish the graph parameters from the locations of atoms, write $a_i,b_i$ for the chain length and branch count at step $i$, fixed at the integers of \cref{sec:model}. In this appendix alone $b$ without a subscript denotes a sensor reliability in $(0,1)$ unless the dimensions of a single rectangle are specified. Put
+\[
+ m_i=a_i b_i,\qquad M_j=\prod_{i=1}^j m_i,\qquad B_j=\prod_{i=1}^j b_i,
+          \qquad m_{\max}=\sup_i m_i .
+\]
+Then $M_j$ counts physical links, and
+\begin{equation}\label{eq:separation}
+                       B_j\ge 2^j,\qquad M_j\ge2^jB_j.
+\end{equation}
+Write $G_i$ for the $i$th rectangular building block, $X_j$ for the signed posterior at height $j$, $\mu_j$ for the law of $|X_j|$ and $q_j=\E X_j^2$. From \eqref{eq:basic} and $u_j^2\le q_j\le u_j$, failure $q_j\to0$ means $L_j\to0$, and success $q_j\to1$ means $\tau>0$. Call every other input critical. Write $\mathcal U$ for a weak neighborhood of a critical law $\mu^\circ$. Such laws exist by connectedness and openness of the two nonempty basins proved below.
+
+Each test has the form
+\begin{equation}\label{eq:stat}
+             S(\mu)=\int f(a_1,\ldots,a_k)\prod_{i=1}^k\mu(\dd a_i)
+\end{equation}
+for a bounded Borel score $f$, padding shorter tests by unused draws. We prove a stronger structural fact about the motion of the critical point under small changes of the input distribution.
+
+\begin{theorem}[Dimension of the threshold response]\label{thm:surface}
+In $\mathcal U$ and for every $n\ge1$ there is an affine family of laws on a fixed finite set strictly below one
+\begin{equation}\label{eq:affine}
+ \mu(w,d,e)=\mu^0+\sum_{\ell=1}^n w_\ell V_\ell
+                  +d(\delta_c-\delta_0)+e(\delta_b-\delta_0),
+ \qquad 0<b<c<1 .
+\end{equation}
+Here $\mu^0$ is fixed, $V_\ell$ are fixed signed measures of mass zero, $w$ ranges in an $n$-dimensional cube about zero, and $d,e$ range in intervals common to that cube. For $n$ distinct settings $d_i>0$ each has a unique critical $e=E_i(w)$, with failure below and success above. The map
+\[
+                    w\longmapsto (E_1(w),\ldots,E_n(w))
+\]
+is bi-Lipschitz on this cube, with constants allowed to depend on $n$ and the neighborhood. The finite-height crossings defined by $q_N=1/2$ satisfy the same two Lipschitz bounds for all sufficiently large $N$.
+\end{theorem}
+
+Thus even if a decoder is told the two settings $d,e$, it cannot decide the phase in all contexts from any prescribed finite number of continuous features of the remaining mixture. To see this take $n$ greater than the feature dimension and apply Borsuk--Ulam to a sphere inside the cube. Two opposite points have identical features but different thresholds at some setting. Choosing $e$ in between suffices. The inverse bound also gives independent variation of the $n$ thresholds near the center by invariance of domain.
+
+\begin{proof}[Proof of \cref{th:phase} assuming \cref{thm:surface}]
+Take $n=m\binom{k+2}{2}+1$. For fixed $w$, each $S_i(\mu(w,d,e))$ is a polynomial of degree at most $k$ in two variables. Its coefficients depend continuously on $w$, even for discontinuous $f$, because the alphabet is finite and fixed. The coefficient lists give a continuous map to $\R^{n-1}$. By Borsuk--Ulam \cite{borsuk}, there are opposite $w,-w$ on any sufficiently small sphere of radius $r>0$ at which \emph{every coefficient} agrees. The answers then agree for every common choice of the two settings.
+
+If $a>0$ is the lower Lipschitz constant of the threshold map, some $i$ has $|E_i(w)-E_i(-w)|\ge2ar/\sqrt n$. Use $d=d_i$ and the midpoint of these two values of $e$. This gives opposite phases and a separation from the respective critical settings of $ar/\sqrt n$. The two laws approach each other in total variation as $r\downarrow0$. When the center is finite with maximum below one, the construction even works inside a total variation neighborhood.
+\end{proof}
+
+\section[Reaching both phases]{Reaching both phases near every critical law}\label{sec:sharp}
+\subsection{One cell is another symmetric experiment}
+Given a cell's two terminal signs, the likelihood of its reports relative to the unconditional law is $1+P X$ where $P$ is their product and $X$ its signed posterior. This follows by simultaneous sign reversal and Bayes' rule. Consequently a cell can be replaced by its output reliability $|X|$ and the sign of $X$, with a fair independent sign at ties. This experiment again has the form of a single link. It suffices for inference involving the rest of the network. The new sensor law is a multilinear function of the child laws, with the child slots treated separately. Let $T_G$ be this operation when they all have the same law. Then $\mu_{j+1}=T_{G_{j+1}}\mu_j$.
+
+The map is weakly continuous. For any fixed child magnitudes, sum over finitely many sign reports. A posterior is a ratio of polynomials in the magnitudes. A term with zero denominator has zero report probability, so the probability times a bounded continuous test of the posterior extends continuously there by zero. Integrating gives continuity, including for laws charging one. In particular $q_j$ and its derivatives in signed mixture directions are continuous at every fixed height.
+
+Under \emph{planting} set all true signs positive and use $\ep$ for expectation. Magnitudes and sign noises on different child links are independent. A change of true spins acts on the reported signs by multiplying by the corresponding endpoint products. The conditional law is covariant. Any invariant function therefore has the same average under planting and the original prior. On a sign orbit the absolute posterior is constant and
+\begin{equation}\label{eq:plant}
+ \ep[X\mid\text{orbit}]=X^2 .
+\end{equation}
+Indeed under the prior $\E[P X\mid\text{reports}]=X^2$, and $PX$ and the orbit are invariant under simultaneous changes of true and reported signs. The global planted variance is $q_j(1-q_j)$.
+
+\subsection{Uniform entrance tests}
+For a cell $u$ is the total variation distance of the two report laws conditional on the terminal product. Their affinity (integral of the geometric mean) is $z$. For a constant $K$ depending only on the finite set of possible building blocks,
+\begin{equation}\label{eq:small}
+ u_{j+1}\le K u_j^2,\qquad z_{j+1}\le K z_j^2 .
+\end{equation}
+A child can be simulated by revealing its product with probability $u_j$ and using the common part of the two laws on erasure. If revealed links do not connect the terminals, their product is hidden by a component flip. Use a union bound over paths of length at least two. For affinity, expand the two mixtures over spin assignments and bound the geometric mean of the sums by the sum over pairs. Each pair with different terminal products disagrees on a cut, giving a factor at most $z_j^2$. There are boundedly many pairs.
+
+Since $u_j\le\sqrt{q_j}$ and $z_j\le\sqrt{1-q_j}$, we can fix $0<\epsilon<1/2$ so that $q_j<\epsilon$ forces failure and $q_j>1-\epsilon$ forces success. In the former case all later $q$ are below $1/2$, and in the latter all are above $1/2$, by choosing $\epsilon$ small in \eqref{eq:small} and using $1-q_j\le z_j$. Thus the two basins are open, and $q_N=1/2$ requires
+\begin{equation}\label{eq:interior}
+                        \epsilon\le q_j\le 1-\epsilon\qquad(0\le j\le N).
+\end{equation}
+
+\subsection{The growth of dependence on children}
+For any cell $B$ of the height-$N$ network, let $I_B$ be the expected planted variance of $X_N$ when its exterior reports are held fixed. We first take finite laws with maximum below one.
+\begin{lemma}\label{lem:boost}
+If the child cells $B_i$ of $B$ have $q_j\le1-\epsilon$, then $\sum_i I_{B_i}\ge(1+\kappa) I_B$ with $\kappa>0$ uniform over the collection.
+\end{lemma}
+\begin{proof}
+Under planting use the child magnitudes and signs $(A_i,S_i)$ as independent coordinates, with $\ep[S_i\mid A_i]=A_i$. Observing the full child data gives the same estimator. Let $E_i$ average out coordinate $i$, $P_i=I-E_i$. For a group $J$ put $P_J=I-\prod_{i\in J} E_i$. These commuting projections give the orthogonal decomposition into subsets of centered coordinates by expanding $\prod_i(E_i+P_i)$. If $B_2(f)$ is the squared norm of terms using at least two coordinates, then
+\[
+                    \sum_i\|P_i f\|^2\ge\Var_+(f)+B_2(f).
+\]
+If $f$ is odd under reversing all reported signs in $J$, then $\|P_J f\|^2\ge\eta\|f\|^2$ with $\eta=(1-\sqrt{1-\epsilon})^{m_{\max}}$, $m_{\max}=\max_i m_i$. In fact the group law contains a submeasure symmetric in every sign of mass $\prod_{i\in J}(1-\E A_i)\ge\eta$, by retaining weight $1-A_i$ at each magnitude with fair sign. The integral there vanishes. Cauchy--Schwarz on the remainder gives the claim.
+
+Write $U$ for the product across $B$ and $M$ for its posterior from this cell alone. Given exterior data, compute under the uniform prior
+\[
+       a=\E[P\mid\text{exterior}],\quad v=\E[U\mid\text{exterior}],
+       \qquad D=\Cov(P,U\mid\text{exterior}).
+\]
+Bayes' rule gives $X_N=a+D M/(1+vM)$. Put $O=M/(1-v^2M^2)$, $W=MO$, $H=O-W$. The response $M/(1+vM)$ equals $O-vW$. Under planting the exterior is independent of the cell and, conditional on $|v|,D^2$, the mean of $v$ is $v^2$ by \eqref{eq:plant} for the exterior experiment. Thus for each fixed orthogonal projection $R$ on the child variables,
+\begin{equation}\label{eq:split}
+ \ep[\|R(O-vW)\|^2\mid |v|,D^2]
+       =(1-v^2)\|RO\|^2+v^2\|RH\|^2 .
+\end{equation}
+
+For $O$, the groups of links incident to the two terminals are disjoint by the distance hypothesis. It is odd under either reversal. Projecting away the average over the first group preserves oddness in the second. Applying the oddness estimate twice gives $B_2(O)\ge\eta^2\|O\|^2$.
+
+For $H$, equation \eqref{eq:plant} shows that $W$ is the conditional expectation of $O$ given the orbit. So $H$ has zero conditional mean given all magnitudes. Its component on coordinate $i$ alone is $(S_i-A_i)\bar g_i(A_i)$, where $g_i$ is half the difference of $H$ at the two signs of $i$ and the bar averages the other coordinates. At least one endpoint of $i$ is internal. Reversing all signs incident to that endpoint fixes $H$, so $g_i$ is odd under reversal of the other incident signs. If there are no others, $g_i=0$. The squared norm $J_i$ of the one-coordinate term therefore satisfies
+\[
+ J_i\le(1-\eta)\ep[(1-A_i^2)g_i^2]\le(1-\eta)\|P_i H\|^2 .
+\]
+The last inequality retains only the variance in the sign given the magnitude. Summing and writing $J=\sum_i J_i$ gives $J\le(1-\eta)(J+m_{\max} B_2(H))$, so $B_2(H)\ge(\eta/m_{\max})\Var_+(H)$.
+
+Apply \eqref{eq:split} to total centering and to projection onto at least two coordinates. Both remove the exterior constant $a$. Multiply by $D^2$, average and use the subset count. This proves the lemma with $\kappa=\min(\eta^2,\eta/m_{\max})$.
+\end{proof}
+
+In particular, whenever \eqref{eq:interior} holds, iteration from the root gives, for single physical links $l$,
+\begin{equation}\label{eq:leaf}
+            \sum_l I_l\ge (1+\kappa)^N q_N(1-q_N).
+\end{equation}
+
+\subsection{Moving probability mass}
+For $0\le s<1$ and $x\in[0,1]$ put
+\[
+                           \phi_s(x)=x/(1-s^2x).
+\]
+In the notation of the preceding proof, if the removed cell is replaced by a sensor of reliability $\sqrt x$, the gain in expected squared posterior given the exterior is
+\begin{equation}\label{eq:gain}
+                                  D^2\phi_{|v|}(x).
+\end{equation}
+This follows by averaging the squared update over the two signs. With inputs bounded by $c<1$, the conditional planted variance in one physical link is at most $D^2 c^2/(1-c)^2$, by subtracting the exterior constant $a$. Also $D^2$ is invariant under sign changes. Thus transferring mass $e$ from zero to any fixed $b\in(0,c)$ gives, on \eqref{eq:interior},
+\begin{equation}\label{eq:der}
+ \partial_e q_N\ \ge\ \frac{b^2(1-c)^2}{c^2}\,(1+\kappa)^N q_N(1-q_N) .
+\end{equation}
+We used multilinearity to sum \eqref{eq:gain} over all leaf positions. The derivative is nonnegative everywhere.
+
+We also need a way to move into both open basins near arbitrary critical laws, even with perfect atoms. For $\mu_t=(1-t)\mu+t\delta_i$, $i=0$ or $1$, the derivative has sign $-$ or $+$ respectively, and for $0\le t<1$ on the strip,
+\begin{equation}\label{eq:open}
+                (1-t)|\partial_t q_N|\ge (1+\kappa)^N q_N(1-q_N) .
+\end{equation}
+To see it, the absolute change in $q_N$ from replacing one current sensor by an erased or a perfect one equals the expected squared change of estimator, by orthogonality of conditional expectation. The estimators with sensor removed, current, and true product revealed form a nested sequence of projections. Once the true product is revealed the old report can be ignored. These squared differences are invariant, so their averages equal the planted averages. Under planting the two extreme estimators depend only on exterior data since the true product is then constant. Each change thus bounds $I_l$ from above. Sum and use multilinearity and \eqref{eq:leaf}. For perfect atoms or general laws use finite approximations below one to the \emph{current} law. The inequality for the sum of changes passes by continuity with $\epsilon/2$ in place of $\epsilon$ in Lemma~\ref{lem:boost}, decreasing $\kappa$ once throughout. The comparison of limiting changes is still by nested information. This proves \eqref{eq:open} without dividing by a vanishing likelihood.
+
+For either monotone variation there cannot be a nondegenerate interval of critical parameters. On such an interval \eqref{eq:interior} holds at every height and integration would violate $0\le q_N\le1$. In particular any positive dilution of a critical law by erasures fails and any positive perfect replacement succeeds. For the $e$ variation with endpoints in opposite basins, monotonicity, openness and connectedness give a unique critical $e$. At large $N$ the crossing $q_N=1/2$ exists, is unique by \eqref{eq:der}, and converges to that critical value by bracketing with any two nearby parameters on opposite sides.
+
+\subsection{A common choice of controls near a critical law}
+Fix $\mathcal U$ as in Theorem~\ref{th:phase}, passing to a convex neighborhood inside it. Take $\delta>0$ small. By \eqref{eq:open}, openness and approximation choose a finite law $\nu$ with maximum below one and a $b<1$ close enough to one so that
+\begin{equation}\label{eq:base}
+                  (1-\delta)\nu+(\delta-e)\delta_0+e\delta_b
+\end{equation}
+runs from failure to success as $e$ runs from $0$ to $\delta$, all within the neighborhood. For the optional total variation assertion use $\nu=\mu^\circ$. Fix a closed subinterval inside $(0,\delta)$ still crossing between open basins. We may add any sufficiently small mass $d$ at $c>\max(b,\max\operatorname{supp}\nu)$ and small masses at other probe locations in $(0,b)$, using the remaining atom at zero. The endpoints still work uniformly, by the finite entrance tests and continuity. In particular at all sufficiently large heights the endpoint $q_N$ values straddle $1/2$. Choose $c<1$ sufficiently close to one as specified below. In what follows every input has mass $d>0$ at $c$ and all remaining mass below a fixed $a_0<c$, where we allow equality at $a_0=\max(b,\max\operatorname{supp}\nu)$.
+
+
+\section[One-sensor response]{A positive measure for changing one sensor}\label{sec:transport}
+Fix a height $N$, a law as above, and the successive child laws $\mu_j$. In this section all have maximum below one. We compute a derivative of $q_N$ in different input directions. It is enough to use $\delta_{\sqrt x}-\delta_0$ by linearity. Even for directions that leave the probability simplex, the derivative refers to the multilinear expression on a finite alphabet enlarged by the specified locations.
+
+For $0\le j\le N$ let $\eta_j$ represent this derivative if the common input at height $j$ is varied, with all subsequent stages still applied. More precisely the derivative of the terminal mean square is
+\begin{equation}\label{eq:rep}
+                        \int \phi_s(x)\,\eta_j(\dd s).
+\end{equation}
+Start with $\eta_N=\delta_0$. We give a positive kernel taking $\eta_{j+1}$ back to $\eta_j$.
+
+For one edge $l$ of $G_{j+1}$, give the other edges independent sensors of law $\mu_j$ and condition on their reports. Write $P$ for this graph's terminal product, $U$ for the omitted edge's product and
+\[
+              m=\E[P\mid\cdot],\quad v=\E[U\mid\cdot],\quad
+              D=\Cov(P,U\mid\cdot).
+\]
+For every $s$ in the incoming measure, sum the following two weighted point masses, average over the exterior data and sum over the choices of $l$. The rule is
+\begin{equation}\label{eq:kernel}
+   \text{location }\left|v+\frac{\pm s D}{1\pm sm}\right|,
+       \qquad \text{weight }\frac{D^2}{2(1\pm sm)^3}.
+\end{equation}
+Integrate against $\eta_{j+1}(\dd s)$ to get $\eta_j$. We will use the unnormalized recursion, then normalize each resulting measure to a probability $\widehat\eta_j$.
+
+\begin{proof}[Verification of the kernel]
+Add a virtual link of reliability $s$ between the two terminals. The second moment after this additional observation, if the original effective reliability is $a$, is
+\[
+                         s^2+(1-s^2)^2\phi_s(a^2)
+\]
+by taking the virtual observation first in \eqref{eq:gain}. Its sign conditional on the exterior without $l$ has probabilities $(1\pm sm)/2$. That observation changes $v$ to the signed value in \eqref{eq:kernel} and $D$ to $D(1-s^2)/(1\pm sm)^2$, by Bayes' rule. Apply \eqref{eq:gain} now to $l$ and divide by $(1-s^2)^2$. This proves the formula for the derivative of $\phi_s$ averaged over the output. The chain rule gives \eqref{eq:rep}. The locations are all strictly below one by finite positive likelihoods.
+\end{proof}
+
+The virtual link converts the influence of an arbitrary number of higher scales into one real number $s$. Its distribution, weighted by the sensitivity of the final answer, matters. The proof will separate these distributions near their largest possible values.
+
+\section[Extreme response tails]{How a rare reliability enters the extreme tail}\label{sec:tail}
+We use constants $C,c'>0$ that can change between inequalities. They depend on the finite set of possible building blocks, the strip and the chosen fixed reliability bounds, and are independent of the frequency $d$, the probe weights and the total height. All estimates below at crossings assume \eqref{eq:interior}.
+
+\subsection{Maximum reliability in a rectangle}
+For a building block with chains of length $a$ and width $b$, write $r_i$ for the product of the signed child messages along chain $i$. Its output is
+\[
+                     \tanh\left(\sum_{i=1}^b\atanh r_i\right)
+\]
+by multiplication of likelihood ratios. The absolute output is bounded by the all-positive formula with every magnitude increased to its maximum. If the initial cap $c_0=c$ is sufficiently close to one, the successive maxima satisfy
+\[
+ c_{j+1}=\tanh(b_{j+1}\atanh(c_j^{a_{j+1}})),\qquad
+                  1-c_j=\exp[-\Theta(B_j)].
+\]
+Indeed $1-c_{j+1}$ is between two fixed positive multiples of $(1-c_j)^{b_{j+1}}$ near one, uniformly for the allowed integers. Divide the negative logarithms by $B_{j+1}$ and sum the errors, bounded by $C\sum_{j\ge0}1/B_{j+1}$. Take $-\log(1-c)$ sufficiently large.
+
+With mass $d$ at $c$ and the rest at most $a_0<c$, for some $C_1$ we have
+\begin{equation}\label{eq:rare}
+ \Prob(A_j=c_j)\ge(d/2)^{M_j},\qquad
+ \Prob(A_j>c_j-e^{-C_1 B_j})\le d^{M_j},\quad A_j\sim\mu_j .
+\end{equation}
+For the first bound take all maximal reliabilities and all positive signs under planting. For the second, if one physical link is below the cap, take the all-positive maximum everywhere else and propagate the deficit. At layer $j+1$ varying just one nonnegative child reliability $x$ yields derivative
+\[
+        (1-\text{output}^2)\frac{c_j^{a_{j+1}-1}}{1-x^2 c_j^{2a_{j+1}-2}}
+                         \ge e^{-C B_j}.
+\]
+As $\sum_{i\le j}B_i\le2 B_j$, even one such deficit excludes the stated neighborhood of the maximum.
+
+\subsection{The largest response location}
+At layer $j$ omit one edge of the rectangle $G_{j+1}$. Let $R$ be the signed product of the other messages on that chain and $m$ the signed parallel combination of the remaining complete chains. The omitted product is the terminal product times the product of the other true signs on its chain, where here each true sign means an edge product. Those other edge products have independent fair priors independent of the terminal product, because one edge is missing. Conditional on the exterior data this gives
+\[
+           v=Rm,\qquad D=R(1-m^2),\qquad
+           \left|v+\frac{\pm sD}{1\pm sm}\right|
+                         =|R|\left|\frac{m\pm s}{1\pm sm}\right| .
+\]
+At the all-positive maxima write $R_j=c_j^{a_{j+1}-1}$ and $m_j^*=\tanh((b_{j+1}-1)\atanh(c_j^{a_{j+1}}))$. Every location is at most
+\[
+                F_j(s)=R_j\frac{m_j^*+s}{1+m_j^*s},\qquad 0\le s\le1 .
+\]
+Here $1-m_j^*=\exp[-\Theta(B_j)]$. Direct differentiation gives
+\begin{equation}\label{eq:slope}
+      e^{-C B_j}\le F_j'(s)\le C e^{-c' B_j},\qquad
+      F_j(0)\ge c',\qquad 1-F_j(1)\ge e^{-C B_j}.
+\end{equation}
+
+For each $j$ the nested intervals $F_j\circ\cdots\circ F_{n-1}([0,1])$ shrink to one point $s_j^*$ as $n\to\infty$, by \eqref{eq:slope}. Write $s_*=s_0^*$. These numbers depend on the cap $c$ and the hierarchy only. We have
+\[
+       s_j^*=F_j(s_{j+1}^*),\quad c'\le s_j^*\le1-e^{-C B_j},\qquad
+       \operatorname{supp}\eta_j\subset[0,s_j^*] .
+\]
+The support statement follows from $\eta_N=\delta_0$ and monotonicity. The width of the interval from $0$ through $h-1$ is at most $\exp(-c' B_h)$ for large $h$, since $B_{h-1}\ge B_h/\max b_i$ and $\prod_{j<h} C e^{-c' B_j}$ absorbs the constant factors. Distances of ordered arguments under the same composition decrease by at most a factor $\exp(-C B_h)$ in the sense that their final separation is at least that factor times their original separation.
+
+\begin{lemma}[Tail of the response]\label{lem:tail}
+There exist continuous functions $0\le\psi_h\le1$ on $[0,1]$, constants $C_2,C_3$ and an integer $K_0$ such that, for every sufficiently large $h$ and every $N\ge h+K_0$ satisfying \eqref{eq:interior},
+\begin{equation}\label{eq:tail}
+ \underbrace{\exp[-C_2(1+|\log d|)M_h]}_{\mathcal L_d(h)}
+ \le\int\psi_h\,\dd\widehat\eta_0
+ \le\underbrace{\exp(C_3 B_h)d^{M_h}}_{\mathcal U_d(h)} .
+\end{equation}
+The same functions work for all $d$ and for every assignment of the remaining probability below the fixed cap $a_0$.
+\end{lemma}
+\begin{proof}
+First the total outgoing weight in \eqref{eq:kernel} from any one $s$ lies between $\exp(-C B_j)$ and $\exp(C B_j)$. For the upper bound $|m|\le1-\exp(-C B_j)$ by the bound on $m_j^*$. The numerator is bounded. For the lower bound take all sibling reliabilities at least $\sqrt{\epsilon/2}$, an event of probability bounded below uniformly by \eqref{eq:interior} and independence. Positive signs on this fixed-size graph also have probability bounded below, since we can first require all vertex signs positive. Then $D\ge\exp(-C B_j)$ by the formula for $D$. Use the plus weight. This proves positivity of all $\eta_j$ and bounds each normalization factor in the recursion from $\widehat\eta_{j+1}$ to $\widehat\eta_j$.
+
+Consider layer $h$. For each choice $l$ select another child $l'$ of its own chain.  If its reliability is at most $c_h-e^{-C_1 B_h}$, the resulting location is at most $s_h^*-e^{-C B_h}$. Indeed replace all signs by positive, maximize other siblings and raise $s$ to $s_{h+1}^*$. The factor $R_h$ then loses at least $c_h^{a_{h+1}-2} e^{-C_1 B_h}$, while the factor multiplying $R_h$ at the maximum is bounded below by $m_h^*$.  Even the maximal preceding maps $F_0,\ldots,F_{h-1}$ leave a deficit at least $e^{-C' B_h}$ at the output by \eqref{eq:slope}. Thus, for sufficiently large fixed $C_4$, any result within $\rho_h=e^{-C_4 B_h}$ of $s_*$ requires the selected sibling to exceed that reliability bound. Its unconditional probability is at most $d^{M_h}$ by \eqref{eq:rare}. The weight, normalization and sum over choices of edge in this and the preceding layers cost at most $\exp(C_3 B_h)$, using $\sum_{j\le h} B_j\le2B_h$. This proves the upper estimate for any bump supported within that radius.
+
+Conversely take all layers $j=0,\dots,h+K_0-1$. For every incoming $s$ choose an edge attaining $F_j(s)$, force its siblings to have their maximum reliabilities and positive signs, and take the plus branch. Ties may be broken in a fixed order. By \eqref{eq:rare}, independence and the weight bounds, the resulting normalized kernel from any incoming probability retains along this prescription a mass factor at least
+\[
+          \exp(-C B_j)\,(d/2)^{(m_{j+1}-1)M_j}
+\]
+at that step, with the fixed probability of positive signs absorbed in $C$. The normalized recursion divides by a scalar for the entire step, bounded above as just proved. The product cost is therefore at most $\exp[C_2(1+|\log d|)M_h]$ in inverse mass, since $\sum_{j<h+K_0} M_{j+1}\le 2M_{h+K_0}\le 2m_{\max}^{K_0}M_h$.
+
+All these outputs are within $\rho_h/2$ of $s_*$ if $K_0$ is large enough. In fact they lie in $F_0\circ\cdots\circ F_{h+K_0-1}([0,1])$, of width at most $\exp(-c' B_{h+K_0})$, and $B_{h+K_0}\ge2^{K_0}B_h$. Take $\psi_h=1$ within half the radius, zero outside the radius, and linear between. This gives both bounds.
+\end{proof}
+
+
+\section[Independent thresholds]{Turning separated tails into independent thresholds}\label{sec:independent}
+\begin{proof}[Proof of Theorem~\ref{thm:surface}]
+We work inside the family \eqref{eq:base} with room for the additional masses described there. Choose $d_1>\cdots>d_n>0$, all sufficiently small, satisfying
+\[
+              |\log d_{i+1}|>C_2(1+|\log d_i|)+1 .
+\]
+By \eqref{eq:separation} and \eqref{eq:tail},
+\[
+      \max_{k>i}\frac{\mathcal U_{d_k}(h)}{\mathcal L_{d_i}(h)}
+                     \longrightarrow0\qquad (h\to\infty).
+\]
+
+\paragraph{A uniform matrix inequality.}
+Choose a sufficiently large $h_n$ and then $h_{n-1},\ldots,h_1$ in this order, so large that for every $i<n$
+\begin{equation}\label{eq:perm}
+       \max_{k>i}\frac{\mathcal U_{d_k}(h_i)}{\mathcal L_{d_i}(h_i)}
+       \prod_{j>i}\frac{1}{\mathcal L_{d_j}(h_j)}
+                              <\frac1{2n!}.
+\end{equation}
+For each $i$ allow any probability $\xi_i$ satisfying \eqref{eq:tail} at all the selected heights for $d_i$. Set $R_{ij}=\int\psi_{h_j}\dd\xi_i$. Its determinant is at least $\frac12\prod_i\mathcal L_{d_i}(h_i)>0$. Indeed compare a nonidentity permutation product with the diagonal product. At the first displaced column $i$ the assigned row has index $k>i$. Earlier factors cancel and later numerator entries are at most one. Use \eqref{eq:perm}. This lower bound holds for \emph{independently} chosen rows, including any convex mixtures permitted by the bounds.
+
+\paragraph{Realizing the columns with physical links.}
+The span of $s\mapsto\phi_s(x)$, $0<x<b^2$, is dense in $C[0,1]$. The coefficient of $x^{j+1}$ in $\phi_s(x)$ is $s^{2j}$, and finite differences at zero recover it uniformly by the convergent geometric series. The value at zero is identically zero. Polynomials in $s^2$ are dense by ordinary polynomial approximation. We can therefore fix finite linear combinations
+\[
+           g_j(s)=\sum_t \alpha_{jt}\phi_s(a_t^2),\qquad 0<a_t<b ,
+\]
+approximating $\psi_{h_j}$ so well that every matrix $(\int g_j\dd\xi_i)_{ij}$ still has a common strictly positive determinant lower bound. This follows by uniform continuity on bounded matrix entries. Take
+\[
+                  V_j=\sum_t\alpha_{jt}(\delta_{a_t}-\delta_0).
+\]
+Add small fixed strictly positive masses at the finitely many $a_t$, taking them from the remaining mass at zero. Use these and the $e=0$ term of \eqref{eq:base} as $\mu^0$. For all $d$ between $d_n$ and $d_1$ (or in a small enlargement), all allowed $e$ and a sufficiently small closed cube of $w$ about zero, \eqref{eq:affine} is physical, stays inside the specified neighborhood, and keeps the endpoint straddle. In particular all non-$c$ reliabilities are bounded by $a_0<c$.
+
+\paragraph{Integrating the threshold derivatives.}
+Take $N$ large enough for the common straddle and for $N\ge\max h_i+K_0$. At $d=d_i$ write $e=E_i^N(w)$ for the unique crossing $q_N=1/2$. It is continuously differentiable on the cube by \eqref{eq:der} and the implicit function theorem. At that crossing \eqref{eq:interior} holds and \eqref{eq:rep} yields
+\begin{equation}\label{eq:jac}
+          \partial_{w_j} E_i^N
+             =-\frac{\int g_j(s)\,\widehat\eta_0(\dd s)}
+                          {\int\phi_s(b^2)\,\widehat\eta_0(\dd s)} .
+\end{equation}
+The denominator belongs to $[b^2,b^2/(1-b^2)]$.
+
+Average the Jacobian along any straight segment in the cube. Each row of its negative is a positive scalar between $(1-b^2)/b^2$ and $1/b^2$ times a row of the above determinant test. In fact normalize the average of the probability measures reweighted by the reciprocal denominators. The resulting probability still satisfies the tail bounds for that row. This step prevents cancellation as the input moves. Thus the averaged Jacobian has bounded norm and determinant bounded away from zero in absolute value, uniformly in $N$ and the segment. Its least singular value has a positive lower bound. Integrating along the segment proves both Lipschitz estimates, and taking pointwise limits of the crossings gives the same bounds for $E_i$. This proves Theorem~\ref{thm:surface}.
+\end{proof}

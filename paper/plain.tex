@@ -1,0 +1,38 @@
+\phantomsection
+\addcontentsline{toc}{section}{The question in plain language}
+\markright{The question in plain language}
+\section*{The question in plain language}
+\noindent\textbf{When does a relationship become something other parts of a system can use?}
+Imagine a network of switches. Each is either $+$ or $-$. You cannot see a switch directly. A wire tells you only whether its two ends agree, and sometimes it gives the wrong answer. Reverse every switch and all the comparisons stay the same. Even a reader with every wire cannot tell which way any one switch points.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  bit/.style={circle,inner sep=0pt,minimum size=6.5mm,draw=ink,thick,fill=white,font=\large},
+  edge/.style={font=\small,sloped,above=1pt,inner sep=1.5pt}]
+ \node[bit] (s) at (0,0) {$+$};
+ \node[bit] (u) at (2.45,1.02) {$+$};
+ \node[bit] (t) at (4.9,0) {$-$};
+ \node[bit] (d) at (2.45,-1.02) {$-$};
+ \draw[teal,line width=1.25pt] (s)--node[edge]{same}(u)--node[edge]{different}(t);
+ \draw[rust,line width=1.25pt,dashed] (s)--node[edge,below=1pt]{different}(d)--node[edge,below=1pt]{same}(t);
+ \node[anchor=west,text width=6.9cm,align=left,font=\small] at (5.85,0) {
+    \textcolor{teal}{\textbf{Reader one}} uses the upper route.\\[2pt]
+    \textcolor{rust}{\textbf{Reader two}} uses the lower route.\\[5pt]
+    Each sees one change, so both infer that the endpoints differ. They share no wire.};
+\end{tikzpicture}
+\end{center}
+
+\noindent The two routes illustrate what we mean by a \emph{shared record}. We ask how many separate readers can recover the same fact reliably, allowing them to choose the fact itself. We exclude answers that can be guessed by always saying the same thing.
+
+\paragraph{What survives noise?}
+On a large enough network, one relationship can be invisible to every small fragment and still be available in many places. In a worked example, any 1,023 wires reveal nothing about the endpoints. Yet 32 readers with larger disjoint bundles can all get the answer right a million times with a probability of any error below four in a million. This is a bound proved from the model (\cref{sec:million}).
+
+\paragraph{Where does memory come from?}
+Now let each switch flip independently. Its present value tells you everything its own past could tell you about its next value. When connections grow long enough compared with the number of alternative routes, the most widely readable answers behave differently. Over suitable observation periods, a majority vote can reach far more readers than any single product of signs. The current vote hides the margin. A narrow win can reverse more easily than a landslide. The surprising part is that \emph{every} answer reaching the optimal order of readership in this regime requires a growing number of memory states for increasingly accurate prediction (\cref{th:memory}).
+
+\paragraph{A measurable consequence.}
+Among such bits, choose one that is as predictable as possible, measured by correlation at one sufficiently long delay. That choice fixes the pattern of answers at every delay in the large-network limit. In \cref{ex:repeat}, two successive answers agree two thirds of the time. A two-state model with the same one-step behavior that remembers only the current answer would predict agreement two steps apart about $55.56\%$ of the time. The actual prediction is $58.04\%$. The older answer still matters.
+
+\paragraph{What this can tell us.}
+A relationship can become a common input to later decisions while its history becomes harder to describe than that of any one part. This gives separate tests for access and for memory. Applying those tests to a molecule, a cell or a reported perception would require evidence about that system. The model by itself cannot establish how life or conscious experience begins.
+\clearpage

@@ -1,0 +1,77 @@
+\section{What pooled observations can identify}\label{sec:examples}
+A pooled experiment makes every report available at one location. For a fixed prior of full support on the labels its posterior vector is a sufficient statistic. Conditional on this vector, the distribution of the reports is independent of the label, by the defining property of conditional expectation. Thus equal laws of the posterior vector give experiments that simulate each other by randomized postprocessing, in the sense of Blackwell \cite{blackwell}. This includes equal accuracy for every decision problem and equal affinities of every pair of label laws.
+
+\subsection{Matching residual coherence}
+With $a=b=2$, list the four edge signs of $H_1$ cyclically. Compare one edge sign with the majority of the first three signs. The fourth is the product of the first three, and each of the eight possible words has equal probability. Both targets are balanced. In each case, among the $16$ ordered cross-label pairs from the positive to the negative class, $12$ differ in exactly two coordinates. The other four are opposite words. By \cref{th:closest} both residual coherences are asymptotic to $3 z_{h-1}^2$. But the first function has two colors and the second has four. Indeed no pair of edge flips preserves this majority on every word. At $\beta=0$ the majority supports just two thirds as many readers in either criterion, by \eqref{eq:cycle}. Matching the first term of the coherence expansion need not match redundancy.
+
+\subsection{Identical experiments at every height}
+For erasure instruments there is a stronger separation. Use $a=3,b=2$ and write the six cyclic edge signs on $H_1$ as $(-1)^{e_j}$ for $0\le j\le5$. The bits have even sum. Set $v=\sum_{j=0}^4 2^j e_j$ and define
+\begin{equation}\label{eq:masks}
+   G_A(e)=\left\lfloor\frac{56\,622\,160}{2^v}\right\rfloor\bmod 2,
+   \qquad
+   G_B(e)=\left\lfloor\frac{4\,231\,203\,900}{2^v}\right\rfloor\bmod 2 .
+\end{equation}
+These are just two explicit truth tables of length $32$.
+
+\begin{theorem}[Equal pooled experiments, unequal reader counts]\label{th:twins}
+For every $h\ge1$ and every probability of perfect reporting in an instrument with $A\in\{0,1\}$, the experiments for $G_A$ and $G_B$ are equivalent when pooled. In particular their optimal entanglement fidelities in \cref{th:coherence} are equal. Nevertheless for any fixed such imperfect instrument with $\tau>0$ and $\beta=0$,
+\[
+   \frac{R_0(G_B)}{R_0(G_A)}\longrightarrow\frac{25}{24},\qquad
+   \frac{R_1(G_B)}{R_1(G_A)}\longrightarrow
+              \frac{\alpha+1/2}{(4/5)(\alpha+1)}>1,\qquad \alpha=\log_2 3 .
+\]
+\end{theorem}
+\begin{proof}
+Within each first-level cell, an open terminal path reveals the product and absence of such a path leaves it completely hidden by component reversal. These events have a common probability of revelation $p'$ and are independent across cells and of the word. Given the word, the cell laws factor. It suffices to retain the set $S$ of revealed positions and their values.
+
+For $j=|S|$ each possible observation has $m_j=2^{\max(5-j,0)}$ equally likely completions. If $k$ of these have label one, the posterior probability of one is $k/m_j$, and the probability of that observation is $m_j(p')^j(1-p')^{6-j}/32$. The counts of observations with each $k$ are as follows for \emph{both} functions. Each entry $(k,c)$ gives the count $c$.
+\begin{center}
+\small
+\begin{tabular}{@{}cl@{}}
+\toprule
+$j$ & $(k,c)$ \\ \midrule
+0 & $(16,1)$\\
+1 & $(6,1),\ (8,10),\ (10,1)$\\
+2 & $(2,7),\ (3,6),\ (4,34),\ (5,6),\ (6,7)$\\
+3 & $(0,7),\ (1,36),\ (2,74),\ (3,36),\ (4,7)$\\
+4 & $(0,56),\ (1,128),\ (2,56)$\\
+5 & $(0,96),\ (1,96)$\\
+6 & $(0,16),\ (1,16)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a direct finite verification let $w(v)=v+32(\operatorname{popcount}(v)\bmod2)$, where the population count is the number of ones in the binary expansion. For each six-bit mask $s$, initialize one empty bin for each possible value of the bitwise conjunction $s\mathbin{\&}w(v)$. For $0\le v<32$ add bit $v$ of the integer in \eqref{eq:masks} to the corresponding bin. Count bins by their sums at $j=\operatorname{popcount}(s)$. This gives the table and shows both labels are balanced.
+
+Checking shifts $v\mapsto v\mathbin{\mathrm{xor}}t$ for $0\le t<32$ gives the invariant shifts $\{0\}$ and $\{0,1\}$ respectively. The latter nonzero shift flips positions zero and five. Thus $k_{G_A}=6$ and $k_{G_B}=5$. At $\lambda=0$ formula \eqref{eq:cycle} gives the first ratio. At $\lambda=1$ the minimum for $G_A$ is $\alpha+1/2$ and that for $G_B$ is $(4/5)(\alpha+1)$, since $3/2<\alpha<2$. This proves the strict second ratio. The ordered regime here is nonempty, for instance at microscopic erasure probability $1/100$ by \eqref{eq:tel}.
+\end{proof}
+
+The equality in \cref{th:twins} concerns one observation law at a time. A pooled experiment has forgotten which parts produced a posterior value. It is natural to ask whether this loss persists for every choice of instrument.
+
+\subsection{One instrument that identifies the distribution of information}
+There is an exact converse if the instrument can be chosen. Its precision requirements are severe. It identifies the structure from a \emph{law} of posteriors, not from a single noisy observation.
+
+Let $\mathcal D\subseteq\F_2^n$ be the set of possible edge words of a connected graph in bit notation. We use graphs in which every link lies on a cycle and every pair of links lies on a common simple cycle. These conditions hold for $H_q$, $q\ge1$. Indeed, at the first replacement separating two links into different subcells, take two branches including the required subcells and choose paths through the specified links within them. If both subcells lie along the same branch, use any second branch to close the cycle. A uniform sign assignment induces a uniform word of the linear space $\mathcal D$.
+
+\begin{theorem}[Identification by one finite instrument]\label{th:probe}
+Fix $n$. There exists a single finite rational law of observed reliabilities, used independently on all $n$ links, with the following property. Consider two graphs as above with $n$ links, and nonconstant functions of their edge words with the same label alphabet. If the two laws of the posterior vector under the uniform word priors agree, a permutation of links followed by translation by a fixed binary word carries one word space and its labeled partition to the other. The conclusion still follows if the total variation between the two posterior laws is less than $(4n)^{-n}$.
+
+In particular the two experiments then have identical attainable error guarantees for all disjoint allocations after the corresponding permutation, for \emph{every} common law of link reliabilities, under independent uniform configurations or under the uniform criterion. They have identical costs \eqref{eq:price} after identical cell replacement.
+\end{theorem}
+\begin{proof}
+For $z=(z_1,\ldots,z_n)$ use the monomial $z^v=\prod_i z_i^{v_i}$ and define
+\[
+       D(z)=\sum_{v\in\mathcal D}z^v,\qquad
+       N_i(z)=\sum_{v\in\mathcal D:G(v)=i}z^v.
+\]
+First $D$ is irreducible over the rationals. It has degree one in every variable. In any nontrivial factorization, the factors must use disjoint nonempty groups of variables by additivity of degree in each variable. Since the constant coefficient is one, the support would then be a Cartesian product on this partition. In particular the restriction of any edge word to either group, zeroed elsewhere, would still be an edge word. Take a cycle meeting both groups and a vertex on it where the group changes. The word of a single flip at that vertex meets the cycle in two edges. Restricting to one group leaves odd parity on the cycle, which is impossible. This proves irreducibility. For any nonempty proper label class $D$ does not divide $N_i$, since a quotient would have to be constant.
+
+Set $B=4^n+1$ and choose error odds $z_j=B^{-(n+2)^{j-1}}$ for $1\le j\le n$, uniformly on this list at each link. The observed reliability for odds $z$ is $(1-z)/(1+z)$. Consider the outcome with the listed odds in their given order and all reported bits zero. Its posterior vector is $(N_i(z)/D(z))_i$. Its probability is at least $n^{-n}2^{-n}2^{-n}$, by considering just the all-zero true word. Under either hypothesis of the theorem this posterior value therefore occurs also in the other experiment.
+
+For the other outcome, each of the $n$ links has one of the listed odds, possibly with repetitions, and the reported bit vector is some $y$. Form $D',N'_i$ as above using the other labeled words translated by $y$ and substituting the corresponding variable for each link, allowing repetitions. These substitutions implement the likelihoods because the common channel factors cancel. Thus $N_i D'=N'_iD$ numerically at the chosen odds. These are polynomial identities. Indeed the degree in each variable is at most $n+1$, so the exponents of $B^{-1}$ are distinct for distinct monomials by base $n+2$ representation. Coefficients on each side are nonnegative integers at most $4^n<B$. Uniqueness of a finite radix expansion proves the claim.
+
+For a nonempty proper class, irreducibility now implies $D\mid D'$. Every variable must occur in $D'$, so all $n$ chosen odds on the other graph were distinct. The substitution is a permutation. The degree bound is now one in each variable and the nonzero coefficients of $D'$ are one. Hence $D'=D$ and all $N'_i=N_i$. This gives the required labeled bijection. Since both original spaces are linear, the translating word lies in the corresponding space.
+
+Permuting the links and flipping their reported signs by the fixed translation maps the entire conditional product experiment for each true word to its counterpart. This respects every disjoint allocation. For cell replacement the distinguishing cuts are exactly the supports of differences of words with different labels, so the linear program is preserved as well.
+\end{proof}
+
+The probability bound and the exponents in this construction make clear why the theorem is an identifiability statement. It gives no efficient procedure for estimating the posterior law at the required precision.

@@ -1,0 +1,176 @@
+\subsection{The converse as a connectivity problem}
+We prove the lower bounds with a comparison related to the information-percolation method \cite{ab,pw}. Take the product of $H_h$ with the discrete time interval. Independently open each spatial edge with probability $\xi$ and each temporal edge with probability $\omega^2$. A point is a vertex together with a time. Use $\leftrightarrow$ for connection by an open path. Paths need not move forward in time.
+
+\begin{lemma}[Comparison with independent bonds]\label{lem:bond}
+Let $\mathcal Y$ be the pooled reports. For a nonempty $S$ at a specified time $t_0$ and $v\in S$,
+\[
+     Q(S)=\E\!\left[\E(\chi_S(\sigma(t_0))\mid\mathcal Y)^2\right]
+       \le \Prob\big((v,t_0)\leftrightarrow
+                       (S\setminus\{v\})\times\{t_0\}\big).
+\]
+\end{lemma}
+\begin{proof}
+First put independent fair signs at \emph{all} points and measure each temporal edge by an additional comparison of reliability $\omega$. Conditioning all temporal reports to be positive gives exactly the turnover prior, by multiplying the transition factors. Any other temporal report pattern can be transformed to the all-positive one by sign changes at individual points, since the temporal edges form a forest. Transform the spatial reports accordingly. The posterior character changes by a sign and its square is unaffected. Thus averaging the squared posterior over the temporal reports gives exactly the quantity on the left.
+
+Replace the spatial and temporal reports one by one by perfect reveals with the indicated probabilities, using \eqref{eq:singleprojection} conditional on all remaining data. The squared projection can only increase. Given all masks and reveals, the assignments consistent with them are equiprobable. Each connected component has one independent free sign. If the component of $(v,t_0)$ meets no other marked point, the conditional character has mean zero. Its squared conditional mean is always at most one.
+\end{proof}
+
+We need to bound connection to \emph{any} time at the opposite end of a cell. Ordinary bond percolation on hierarchical networks \cite{rozenfeld} deals with spatial connections. Here there are repeated attempts to cross and the high-degree vertices themselves sustain long temporal connections. We control both effects.
+
+For now use all integer times. Group them into consecutive intervals $[i\Delta,(i+1)\Delta-1]$ called time blocks, and write $v[i]$ for all points on vertex $v$ in block $i$. We use two versions of the percolation estimate. Spatial bonds always open with probability $\xi$, $q=\Delta\xi$. Each temporal step at a vertex is supplied by one or more independent bonds in parallel, each open with probability $\theta$.
+\begin{enumerate}[label=\textup{(\Alph*)}]
+\item In the original version there is a single bond, $\theta=\omega^2$ and $\nu=\theta q^2$. Note that $\theta^\Delta\le e^{-1}$ and $\theta^{\Delta-1}\ge e^{-2}$. If $\Delta=1$, then $\theta<1/4$.
+\item In a comparison used later, take $\Delta=1$, $0<\theta\le1/4$ and $\nu=\theta$. Supply one temporal bond per incident spatial edge. Deleting vertices from a cell keeps these temporal bonds at all surviving vertices, even for edges whose opposite ends were removed.
+\end{enumerate}
+In a graph subscript suppress the product with time. For $H_j$ let
+\[
+                X_j=\sum_{i\in\mathbb Z}\Prob_{H_j}(s[0]\leftrightarrow t[i]).
+\]
+Let $I_j$ be the spatial graph obtained by deleting both terminals from $H_j$. Form $S_j(d)$ from $d$ copies of $H_j$ with first terminal identified at a center $s$ and the other terminals deleted. Set
+\[
+          Y_j=\max_{1\le d\le b}\sum_{i\in\mathbb Z}
+                     \Prob_{S_j(d)}(s[0]\leftrightarrow s[i]).
+\]
+For fixed heights these sums converge since a simultaneous closure of all temporal bonds at a step has positive probability. On an interval of length $T$ beginning at zero write $X_j(T),Y_j(T)$ for the row sums maximized over starting blocks, with all connections confined to the interval. A partial final block is allowed. Thus $Y_j(T)\le\min(Y_j,\lceil T/\Delta\rceil)$.
+
+Two product-measure facts will be used. Decreasing events have intersection probability at least the product of their probabilities, by Harris's inequality \cite{harris}. This follows by conditioning on one bond at a time, since functions monotone in the same direction on one bit have nonnegative covariance. Increasing events witnessed by disjoint sets of open bonds have disjoint-occurrence probability at most the product of the event probabilities, by the van den Berg--Kesten inequality \cite{bk}. For completeness, split any bond of probability above $1/2$ into a parallel family with the same probability of at least one opening and individual probabilities at most $1/2$. Disjoint witnesses lift to disjoint witnesses. For two increasing events with sections $A_i,B_i$ according to the last bit of probability $p\le1/2$, the zero section of disjoint occurrence is $A_0\mathbin{\square} B_0$. The one section lies in
+$(A_1\mathbin{\square} B_0)\cup(A_0\mathbin{\square} B_1)$, whose intersection contains the zero section. Induction bounds the probability by
+\[
+          (1-2p)a_0 b_0+p(a_1 b_0+a_0 b_1),
+       \qquad a_i=\Prob(A_i),\quad b_i=\Prob(B_i).
+\]
+The product of the two event probabilities exceeds this by $p^2(a_1-a_0)(b_1-b_0)\ge0$. Iteration treats more events. Finite exhaustion suffices for all the path events below.
+
+\begin{lemma}[Changes of coarse vertex]\label{lem:walk}
+Whenever $bY_jX_j\le1/2$,
+\begin{equation}\label{eq:xwalk}
+                     X_{j+1}\le 2 b^a Y_j^{a+1} X_j^a .
+\end{equation}
+The same bound holds using the two finite-interval quantities under the corresponding condition. For either time domain the probability of reaching any opposite terminal line from a given center point of $d\le b$ joined cells of height $j$ is at most $dY_jX_j$, using the appropriate quantities.
+\end{lemma}
+\begin{proof}
+Take a simple open path in the height-$(j+1)$ graph, and follow its visits to the vertex lines of $H_1$. Between arrival at a coarse vertex and the last visit there before changing to a different vertex, the path is confined to the star formed by deleting the other coarse vertices. It then crosses a single height-$j$ cell. The crossing segment, from its last visit at one end to its first at the other, uses no temporal bond at either end. This allows version (B) as well. Include a final return segment. Even if a coarse vertex is revisited later, these successive connections have disjoint bond witnesses. The disjoint-occurrence estimate and summation over successive time blocks charge at most $Y_j$ for each return and $X_j$ for each crossing. There are at most $b^n$ walks with $n$ changes, since the maximum coarse degree is $b$. There must be at least $a$ changes. Sum the geometric series. Stopping at the first change instead proves the last assertion.
+\end{proof}
+
+
+\subsection{Bounding temporal returns}
+Throughout the next estimate constants depend only on $a,b$. Put $B_j=\sum_{i=0}^{j-1}(b/a)^i$, with $B_0=0$.
+
+\begin{lemma}[Temporal persistence before crossing]\label{lem:slabs}
+There are constants $C<\infty$ and $\eta>0$ such that, for both versions and all sufficiently small $q$,
+\begin{align}
+  X_j&\le q^{9a^j/10} &&\text{if }\nu B_j\le\eta\ell,\label{eq:xsmall}\\
+  \log Y_j&\le C\big((j+1)^2+\nu b^j\big),
+       \qquad bY_jX_j\le q^{3a^j/4}
+            &&\text{if }\nu B_{j+1}\le\eta\ell .\label{eq:ysmall}
+\end{align}
+\end{lemma}
+\begin{proof}
+A slab of length $n$ runs between times $r\Delta$ and $(r+n)\Delta$ inclusive. It is crossed if there is an open path within it from its first to its last slice, with any spatial endpoints. Crossing does not depend on horizontal edges in either end slice, by taking a subpath from its last visit to the first slice up to its first subsequent visit to the last. Consecutive slabs with just a common end slice thus have independent crossing events. If the crossing probability is at most $1/2$, the connection probability between any two vertex blocks at block difference $k$ in the full cylinder is at most
+$2^{-\lfloor (|k|-1)_+/n\rfloor}$.
+Even a path with detours must cross each intervening slab.
+
+We construct integers $n_j$ for which a slab of length $n_j$ in $I_j$ has crossing probability at most $1/2$. Start with $n_0=1$, as $I_0$ is empty. Let $D_j$ be the neighbors of the first terminal lying in $I_j$. To control possible return excursions put
+\[
+         R_j=\sum_{v,w\in D_j}\ \sum_{k\ge k_0}
+                (k+1)\,\Prob_{I_j}(v[0]\leftrightarrow w[k]),
+       \qquad k_0=\one_{\{\Delta=1\}} .
+\]
+Here $R_0=0$ and $R_1\le C_1\theta$. For the second bound when $\Delta=1$ a connection to time $k\ge1$ requires an open temporal bond somewhere at each step of this fixed graph. The one-step probability is $O(\theta)$ and also bounded away from one. When $\Delta\ge2$ we have $\theta\ge1/4$. In a slab of length one the absence of spatial openings and an interruption on every temporal line have joint probability bounded below on this graph, since $q$ is small and $\theta^\Delta\le e^{-1}$. Using separated slabs gives a geometric bound on the time sum.
+
+For $j\ge2$ write $E_j$ for the contribution obtained by counting only connections with a simple path leaving the interior of the first child in its branch. Once the slab property at $j$ holds,
+\begin{equation}\label{eq:rexc}
+          R_j\le b R_{j-1}+E_j,\qquad
+          E_j\le C_2 b^{2j} n_j^2 \sqrt{X_{j-1}/q}.
+\end{equation}
+Indeed, such a path first hits the next coarse vertex $z$ along that branch. For a given $v$, the sum over hitting blocks of the probabilities of the first connections to $z$ is at most $C X_{j-1}/q$. To see this, additionally require all temporal steps at $v$ within block zero to be open and at least one $s$--$v$ link to be open there. These conditions have joint probability at least $c q$ by $\theta^{\Delta-1}\ge e^{-2}$ in (A) and $\Delta=1$ in (B). By positive association they cost at most a factor $1/(c q)$, and they give a connection from $s[0]$ within that child. The remaining path from the hitting block at $z$ to $w[k]$ has time sum at most $C n_j$ by the slab bound. The original two paths have disjoint witnesses. Thus the sum over $k$ for a specified pair is at most $C n_j X_{j-1}/q$. The second moment with weights $(1+k)^2$ is at most $C n_j^3$, again by the slab bound. Cauchy--Schwarz gives \eqref{eq:rexc} after counting at most $b^{2j}$ pairs.
+
+For $\Delta=1$ and very small $\theta$ we will use a further factor. Set $\theta'=\max(\theta,b^{-j}/2)$. In either version,
+\begin{equation}\label{eq:raise}
+                  E_j(\theta)\le C_3 (ab)^j b^j\theta E_j(\theta') .
+\end{equation}
+Every connection counted here needs an open temporal bond between times zero and one. Sum over all such bonds in $I_j$, at most $C(ab)^j$. Conditional on that bond being open the event of the specified kind of path is increasing in the remaining bonds. Its intersection with this opening therefore costs at most $\theta/\theta'$ times the corresponding probability at $\theta'$, which proves the bound.
+
+Fix $\bar R>1+C_1/b$. We will maintain $R_j\le\bar R\theta b^j$. Assume this and the slab property at height $j$. For the center of $S_j(d)$ call a time block $r$ clean in a window if the following events hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item At some step from $r\Delta$ up to $(r+1)\Delta$ all temporal bonds at the center are closed.
+\item There is no open return excursion in the window from the center at a time in block $i\le r$ to the center at a strictly later time in block $i'\ge r$, staying off the center in between and using spatial edges at the beginning and end.
+\end{enumerate}
+In (A) the first event has probability at least $1-e^{-1}$. In (B) its probability is $(1-\theta)^{d b^j}\ge e^{-2d\theta b^j}$. A specified excursion of block difference $k\ge k_0$ with first and last neighbors $v,w$ in the same copy requires two distinct open spatial edges and an interior connection. Summing over actual times in the two blocks costs at most $\Delta^2$ for fixed blocks. There are at most $k+1$ choices of starting block. By positive association of the absence events, using $1-x\ge e^{-2x}$ for $0\le x\le1/2$, the probability of a clean block is at least
+\begin{equation}\label{eq:clean}
+           \exp(-C_4(1+\nu b^j)-2d q^2 R_j)
+                          \ \ge\ e^{-C_5(1+\nu b^j)} .
+\end{equation}
+This applies also at any coarse vertex of $I_{j+1}$ while the other coarse vertices are deleted.
+
+
+Take a large constant $B$ and set
+\[
+       N=n_{j+1}=\left\lceil n_j e^{B(1+\nu b^j)}
+                                  (1+\log n_j)^2\right\rceil,\qquad
+       L=n_j\lceil 10\log_2(2N)\rceil .
+\]
+The following bounds apply to the slab of length $N$ in $S_j(d)$ and in $I_{j+1}$.
+\begin{itemize}
+\item The probability of an interior path in any of the constituent $I_j$ copies spanning at least $L$ in block index is at most $C_6 N 2^{-\lfloor (L-1)/n_j\rfloor}$, by taking intervening slabs and summing over possible starting blocks and copies.
+\item In $I_{j+1}$ a passage between distinct coarse vertices within one child costs at most $C_6(N+1)X_j$ after summing over children and possible first blocks. There is no such passage to count in a star.
+\item For each coarse vertex take blocks $r$ in the middle half of the slab with disjoint windows of blocks $[r-2L,r+2L]$. There are at least $c N/L$ of them for $B$ sufficiently large. By \eqref{eq:clean}, the chance that some vertex lacks a clean one is at most
+\[
+             C_6 \exp\!\left(-c(N/L)e^{-C_5(1+\nu b^j)}\right).
+\]
+\end{itemize}
+Outside these events no path can cross the slab. Indeed a crossing must visit a coarse vertex, and can visit only one such vertex. It must visit that vertex within $L$ blocks of both ends of the slab. To cross a closed step in its clean block the path would have to make a return excursion. Such an excursion lies inside the tested window, since otherwise the interior portion has block span at least $L$.
+
+The first and third bounds can be made smaller than $1/8$ each uniformly by increasing $B$. For the third, $N/L$ is bounded below by a constant times $e^{B x}/(1+Bx)$ for $x=1+\nu b^j$. Thus $Y_j\le C_7 n_{j+1}$ by the slab estimate in the star. We also have the required slab property in $I_{j+1}$ provided $C_6(N+1)X_j\le1/4$.
+
+We finish by checking all smallness requirements together. Fix $B$ as above. Its recursion implies
+\begin{equation}\label{eq:nsize}
+            \log n_{j+1}\le C_8((j+1)^2+\nu b^j).
+\end{equation}
+For example first use $\log(1+\log n_j)\le\log n_j$ to bound $\log n_j$ by a fixed exponential in $j$, and then $\log(1+\log n_j)=O(j+1)$ in the original recursion. At height zero $X_0\le C_9 q$. Sum over successive changes between the two lines, charging a bounded block sum for each run on a line and $q$ for each change in a specified block. The former bound follows from $\theta^\Delta\le e^{-1}$ in (A) and $\theta\le1/4$ in (B). Disjoint occurrence gives a convergent geometric series for small $q$.
+
+At each valid step \eqref{eq:xwalk} and \eqref{eq:nsize} give, by summation after division by the appropriate power of $a$,
+\[
+           a^{-(j+1)}\log X_{j+1}
+                \le -\ell+C_{10}+C_{10}\nu B_{j+1}.
+\]
+All constants so far are fixed before choosing $\eta$. Take it sufficiently small and then $\ell$ sufficiently large. If $\nu B_{j+1}\le\eta\ell$ and $X_j\le q^{9a^j/10}$, \eqref{eq:nsize} gives
+\[
+              \max\{C_6(n_{j+1}+1),bC_7 n_{j+1}\}\, X_j
+                      \le q^{3a^j/4}.
+\]
+Here $(j+1)^2/a^j$ is bounded and $\nu b^j/a^j\le \eta\ell$. This ensures the slab property, \eqref{eq:ysmall} and applicability of \eqref{eq:xwalk}. The summed inequality then gives $X_{j+1}\le q^{9a^{j+1}/10}$.
+
+To verify the remaining bound on $R_j$, perform the induction simultaneously in all parameters, establishing the slab property for a height before estimating its $R_j$. For $\Delta=1$ we can use that slab property at $\theta'$ in \eqref{eq:raise} since $b^{-j}B_j$ is bounded and $\ell$ is large. The increase of $\nu b^{j-1}$ upon this substitution is bounded by one. When $\Delta\ge2$, $\theta\ge1/4$ already. Hence \eqref{eq:rexc}--\eqref{eq:raise} and \eqref{eq:nsize} give at every required $j\ge2$,
+\[
+      \frac{E_j}{\theta b^j}
+         \le \exp\!\left(C_{11} j^2+C_{11}\eta\ell a^{j-1}
+                         -\ell(0.9a^{j-1}-1)/2\right).
+\]
+Reducing $\eta$ once leaves a bound $C e^{-c\ell a^{j-1}}$, summable to $o(1)$ as $q\downarrow0$. Thus $R_j/(\theta b^j)\le C_1/b+o(1)\le\bar R$, completing the induction.
+\end{proof}
+
+\begin{proof}[Completion of \cref{th:weak}]
+In either version, let $j_*$ be the largest index with $\nu B_{j_*}\le\eta\ell$, allowing $j_*=\infty$. If $a>b$, then $j_*=\infty$ for small $q$. Otherwise fix any $T$ with
+\begin{equation}\label{eq:weakwindow}
+              \log\lceil T/\Delta\rceil\le c_0\ell a^{j_*}
+\end{equation}
+for sufficiently small $c_0$. Beyond $j_*$ use $Y_j(T)\le \lceil T/\Delta\rceil$. Starting with $X_{j_*}(T)\le q^{9a^{j_*}/10}$, \eqref{eq:xwalk} gives
+\[
+  a^{-j}\log X_j(T)\le -0.9\ell+
+        \frac{\log(2b^a)+(a+1)\log\lceil T/\Delta\rceil}{(a-1)a^{j_*}}
+                   \le -0.8\ell\qquad(j\ge j_*).
+\]
+This is inductive since $b\lceil T/\Delta\rceil q^{0.8a^j}<1/2$ in that range. Combining the ranges, and using only the first if $j_*=\infty$, gives
+\begin{equation}\label{eq:pooledsmall}
+                   bY_j(T) X_j(T)\le q^{a^j/2}\qquad(j\ge0).
+\end{equation}
+
+Apply (A). Choose a youngest vertex in a nonempty character $S$, of generation $k$. To connect to another vertex of $S$ it must first reach an opposite terminal in one of at most two incident cells of height $h-k$. By \cref{lem:bond,lem:walk}, $Q(S)\le q^{a^{h-k}/2}$. Thus even with pooled data, at any specified time the error for a nonconcentrating target is at least
+\[
+                          \tfrac12(1-\sqrt q)\zeta
+\]
+by \eqref{eq:projection}. This also rules out any block of length $T$, as otherwise \cref{th:local} at this fixed $T$ would contradict the bound. For $a>b$ this proves \textup{(iii)} for all observation lengths.
+
+When $b>a$ we have $j_*=\log_{b/a}(\ell/\nu)+O(1)$ and $\ell a^{j_*}\asymp \nu^{-\alpha/(1-\alpha)}\ell^{1/(1-\alpha)}$. When $b=a$ we have $j_*=\lfloor\eta\ell/\nu\rfloor$. The forbidden range \eqref{eq:weakwindow} gives the matching lower bounds.
+\end{proof}

@@ -1,0 +1,39 @@
+\section{When different relations compete}\label{sec:competition}
+So far each reader wanted the same function. Now split readers in advance into a fixed finite number of groups. Group $i$ wants $G_i$ on the same depth-$q$ skeleton. Each reader is still assigned a disjoint subset of the physical links at each time, including disjointness across groups. For $\delta=1$ require simultaneous success of \emph{all} groups. The other criterion still constrains each individual reader.
+
+\begin{proposition}[Jointly feasible counts]\label{prop:region}
+Under the hypotheses of \cref{th:coarse} the set of limiting normalized counts $x_i=\lim r_i/\opt$ is exactly the set of nonnegative vectors satisfying
+\begin{equation}\label{eq:region}
+      \sum_i x_i c_{ie}\le \frac{\alpha+\lambda}{b^q}
+                     \qquad(e\in E_q)
+\end{equation}
+for some vectors $c_i$ in the convex hull of the feasible costs for $G_i$ in \eqref{eq:profile}--\eqref{eq:price}.
+\end{proposition}
+\begin{proof}
+Discard zero-rate groups in the upper bound. Apply \cref{lem:mask} and the proof of \cref{th:coarse} to each remaining group separately. The sum of the normalized $\bar C$ budgets in \eqref{eq:edgebudget} is shared across groups. The empirical costs on the good reader-time pairs in each group therefore satisfy \eqref{eq:region} in the limit, taking $j\to\infty$ and $\eta\downarrow0$ as before. Compactness of the finite product of cost polytopes gives the required limiting choices. Conversely, reduce all positive counts by the same arbitrarily small fixed fraction. The proof of \cref{lem:allocate} applies to the combined list of types from all groups. The likelihood tests and union bound in \cref{th:coarse} are unchanged since the number of groups is fixed. Letting the unused fraction go to zero along a diagonal sequence attains the boundary.
+\end{proof}
+
+The following consequence gives a particularly simple competition law. Assume $b=2$, and take a collection of maximizing parities on the first cycle. For parity $i$ divide the cycle edges into its two nonempty color classes $S_i$ and $S_i^c$. Multiplying edge signs along either class gives the parity, because the color changes at exactly the selected vertices.
+
+\begin{theorem}[Pairwise competition and collective capacity]\label{th:competition}
+A vector $x$ of rates relative to $\opt$ for these parities is attainable if and only if for every probability measure $\pi$ on the cycle edges,
+\begin{equation}\label{eq:dual}
+                \sum_i x_i\min\{\pi(S_i),1-\pi(S_i)\}\le\tfrac12 .
+\end{equation}
+For any two maximizing parities the region is precisely $x_1+x_2\le1$ in the nonnegative quadrant. For the $2a$ individual edge signs together it is given by
+\[
+                   x_i\ge0,\qquad x_i+x_j\le1\quad(i\ne j).
+\]
+In particular the maximum total readership across these groups is $a\opt$ to leading order, attained by giving each edge sign half its own individual maximum.
+\end{theorem}
+\begin{proof}
+Write $A_*=\alpha+\lambda$. Each feasible cost for parity $i$ dominates a mixture of $A_*\one_{S_i}$ and $A_*\one_{S_i^c}$. Indeed let $t$ be the minimum weight on $S_i$. Every weight on $S_i^c$ is at least $1-t$ by the pair constraints. For $y_e>0$ the coordinate cost is at least $A_* y_e$, and the zero cases cause no problem. Thus $t$ and $1-t$ are valid mixture proportions. Both pure choices are feasible.
+
+After division by $A_*$ in \eqref{eq:region}, we must mix these choices to make the maximum edge load at most $1/2$. This maximum is the maximum of expected load over all probabilities $\pi$ on edges. Finite linear programming duality interchanges minimization over mixtures and maximization over $\pi$. For fixed $\pi$ each group selects its cheaper class, giving \eqref{eq:dual}.
+
+For two nontrivial partitions of the edges there is a pair of edges split by both. Otherwise all pairs crossing the first partition would have equal colors for the second, making it constant. Taking $\pi$ uniform on this pair gives $x_1+x_2\le1$. Equal mixing on each partition proves sufficiency. The same argument gives all pair constraints for the individual edge signs. If all $x_i\le1/2$, allocate each group directly on its own edge. Otherwise exactly one group, say $i$, exceeds $1/2$. Use its own edge for $1/2$ of normalized demand and its entire complementary path for the excess. Every other edge has load $x_j+x_i-1/2\le1/2$. Finally sum the pair constraints to bound $\sum_i x_i\le a$.
+\end{proof}
+
+For a square with slowly vanishing error and one use, two groups asking separately for two adjacent edge signs have total rate at most $\opt$. If each reader must return both signs, the ordered pair has three colors, so $3\opt/4$ readers can each return two bits. If four separate groups each request a different edge sign, their total rate can reach $2\opt$. These are different specifications of what it means for the same physical records to support several collective variables.
+
+For arbitrary collections, pairwise feasibility can miss an obstruction. Number the edges of a square $0,1,2,3$ and take the three classes $S_1=\{0\}$, $S_2=\{0,1\}$ and $S_3=\{0,2\}$. Every pair of groups can each have rate $1/2$. Yet the price measure putting equal mass on edges $0$ and $3$ forces $x_1+x_2+x_3\le1$.

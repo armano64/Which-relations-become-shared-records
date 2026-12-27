@@ -1,0 +1,130 @@
+\section{Can entangled readers do better?}\label{sec:sim}
+The asymptotic construction uses classical readers and its converse even allows general local marginals. One can ask when the same conclusion holds \emph{exactly} in a single finite experiment. The relevant optimization is local simultaneous state discrimination with classical questions \cite{lssd,parallel}. A referee samples a hidden label and a tuple of questions, one for each reader. Success means that all readers return the label. Questions can be correlated with one another and with the label. The response law depends only on the questions.
+
+\subsection{An arbitrary number of readers of one bit}
+\begin{theorem}[A common threshold]\label{th:binary}
+For a binary hidden label and any finite number of readers with finite classical question sets, the optimal simultaneous success probability under local marginal constraints is attained by a deterministic classical strategy.
+\end{theorem}
+\begin{proof}
+Given a strategy write $p_i(a_i)$ for the marginal probability that reader $i$ says one on question $a_i$. On a fixed tuple of questions the probability of all ones is at most $\min_i p_i(a_i)$, and that of all zeros is at most $1-\max_i p_i(a_i)$. Draw a common uniform $U$ on $[0,1]$ independent of everything else. Let reader $i$ say one exactly when $U<p_i(a_i)$. Both upper bounds are attained simultaneously on every tuple. Average over the experiment and fix a threshold with success at least that average.
+
+For general measurable questions on standard Borel spaces, the argument gives equality of the two suprema and replaces any given strategy by one deterministic strategy at least as good.
+\end{proof}
+
+This answers the arbitrary-player question of \cite[Sec.~1.2 and App.~C]{parallel} with no binary restriction on the questions. It is the elementary upper coupling of Bernoulli events. For a finite experiment the threshold can also be fixed by maximizing over the finitely many distinct response tables it generates. A trajectory of bits is a single answer with more than two values, so this proof alone gives no such conclusion for a trajectory.
+
+\subsection{Two independent noisy bits}
+In the next experiment two readers receive independent noisy versions of the same uniform two-bit string. Every bit flips independently with probability $p\in[0,1/2]$, and both readers must return the whole string. Write $t=p/(1-p)$ and $G=\F_2^2$, indexing the elements by $0,1,2,3$ in binary order. Denote Hamming weight by $|i|$ and addition in $G$ by $\oplus$.
+
+\begin{theorem}[Two copies of the binary symmetric channel]\label{th:two}
+The optimal quantum and classical joint success probabilities coincide and equal
+\begin{equation}\label{eq:two}
+            \frac{\max\{4,\ 1+(1+2t)^2,\ (1+t)^4\}}{4(1+t)^4}.
+\end{equation}
+This proves Conjecture~4.4 of \cite{parallel}. The bound holds in every dimension. For $p>1/2$ both readers may first complement their questions.
+\end{theorem}
+
+\begin{proof}
+Scale success by $4(1+t)^4$. The three scores in the numerator are attained, respectively, by both readers returning their own question, both using the map $(0,1,2,3)\mapsto(0,0,0,3)$, or both returning zero. In particular the middle strategy has a cluster of three questions centered on one label and a singleton.
+
+\paragraph{From measurements to vectors.}
+Use a pure shared state $\psi$, purifying a mixed state on a larger space if needed. Take the real part of the inner product. On question $a$ let $E_{ai}$ be the first reader's effect for the answer $a\oplus i$, and on question $b$ let $F_{bj}$ be the second reader's effect for $b\oplus j$. The effects in each row are positive and sum to the identity. Operators acting on different tensor factors commute. The argument also works whenever the two families commute with one another.
+
+Here is an explicit construction valid even for nonprojective measurements. In a direct sum of the original space and two groups of four copies, put
+\[
+ \begin{aligned}
+       U_{ai}&=\left(E_{ai}\psi,\
+          \big(\sqrt{E_{ak}}(\one_{\{i=k\}}\psi-E_{ai}\psi)\big)_{k\in G},\ 0\right),\\
+       V_{bj}&=\left(F_{bj}\psi,\ 0,\
+          \big(\sqrt{F_{bk}}(\one_{\{j=k\}}\psi-F_{bj}\psi)\big)_{k\in G}\right).
+ \end{aligned}
+\]
+The sum of each row is the unit vector $(\psi,0,0)$. For fixed $a$, expanding the inner product on the second group of coordinates gives $\one_{\{i=i'\}}\langle\psi,E_{ai}\psi\rangle-\langle E_{ai}\psi,E_{ai'}\psi\rangle$. Thus each row of $U$ is orthogonal, and the same holds for $V$. The two additional groups do not overlap, so
+\[
+       \langle U_{ai},V_{bj}\rangle
+       =\langle E_{ai}\psi,F_{bj}\psi\rangle
+       =\|\sqrt{E_{ai}}\sqrt{F_{bj}}\psi\|^2
+\]
+is the joint probability of the indicated answers. Here the square roots commute across readers by the spectral theorem. The scaled score is
+\begin{equation}\label{eq:bil}
+ S=\sum_{a,b,i,j\in G}
+       \one_{\{i\oplus j=a\oplus b\}}\,t^{|i|+|j|}\langle U_{ai},V_{bj}\rangle .
+\end{equation}
+We use just these vector conditions.
+
+\paragraph{A larger family of weights.}
+Replace $t^l$, $0\le l\le4$, by weights $A,B,C,D,E$ in order. Suppose they are nonnegative and satisfy
+\begin{equation}\label{eq:cone}
+     0\le h=B+C-A/2\le C,\qquad E\le E_*=A-2C-4D .
+\end{equation}
+We prove the scaled score is at most $4\ell$, where $\ell=A+h$. This is the score of the middle strategy for these weights, since it equals $2A+4B+4C$.
+
+First increase the last weight to $E_*$. For $s\in G$ let $W_s$ be the $4$ by $4$ matrix with entry at $(i,j)$ equal to the resulting weight of index $|i|+|j|$ if $i\oplus j=s$, zero otherwise. Enlarge it further to $K_s=W_s+P_s$, where $P_0=0$,
+\begin{align*}
+ P_1&=\begin{pmatrix}
+ h/2&0&0&D+h/2\\
+ 0&2B&A/2-C&B+D\\
+ 0&A/2-C&0&0\\
+ D+h/2&B+D&0&2D+h/2
+ \end{pmatrix},
+ &
+ P_3&=\begin{pmatrix}
+ 0&0&0&0\\
+ 0&0&0&C\\
+ 0&0&0&C\\
+ 0&C&C&2C
+ \end{pmatrix},
+\end{align*}
+and $P_2$ is $P_1$ with rows and columns $1,2$ interchanged, using indices starting at zero. All these entries are nonnegative by \eqref{eq:cone}. The enlarged score $S_K=\sum_{a,b,i,j} (K_{a\oplus b})_{ij}\langle U_{ai},V_{bj}\rangle$ dominates the original one.
+
+\paragraph{A sum of squared norms.}
+Set $x=C+2D+h$, $y=A-2C+h$, $z=A/2+2D+h$ and
+\[
+     L_*=\begin{pmatrix}
+            \ell&B&B&x\\ B&\ell&y&z\\ B&y&\ell&z\\ x&z&z&\ell
+          \end{pmatrix}.
+\]
+Write $\mathcal L$ for the block diagonal matrix with four copies of $L_*$ and $\mathcal K$ for the block matrix with $(a,b)$ block $K_{a\oplus b}$. For a real symmetric matrix $M$ let $M[w]=\sum_{ij}M_{ij}\langle w_i,w_j\rangle$. Row orthogonality gives $\mathcal L[U]=\mathcal L[V]=4\ell$. Polarization yields
+\begin{equation}\label{eq:polar}
+      4\ell-S_K=\tfrac14\bigl((\mathcal L-\mathcal K)[U+V]
+                                +(\mathcal L+\mathcal K)[U-V]\bigr).
+\end{equation}
+For $r\in G$ put $\widehat U_{ri}=\sum_a(-1)^{r\cdot a}U_{ai}$ and $\widehat K_r=\sum_s(-1)^{r\cdot s}K_s$, and similarly for $V$. Orthogonality of characters transforms \eqref{eq:polar} into
+\begin{equation}\label{eq:sos}
+  4\ell-S_K=\frac1{16}\sum_{r\in G}
+      \bigl((L_*-\widehat K_r)[\widehat U_r+\widehat V_r]
+           +(L_*+\widehat K_r)[\widehat U_r-\widehat V_r]\bigr).
+\end{equation}
+In the minus-matrix term the entries of the vector tuple sum to zero for $r\ne0$. In the plus-matrix term they sum to zero for every $r$.
+
+For clarity, the following identities list every form needed to verify nonnegativity. In the first line of the table there is no restriction on $w$ for $r=0$. In all other cases substitute $w_0=-w_1-w_2-w_3$.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & $r=0$ & $r=1,2$ & $r=3$ \\ \midrule
+$(L_*-\widehat K_r)[w]$ & $(C-h)\|w_1-w_2\|^2$ & $C\|w_1+w_2\|^2$ & $(C+h)\|w_1-w_2\|^2$\\
+$m_r$ & $2C$ & $C$ & $2C$\\
+$n_r$ & $C+h$ & $2C$ & $C-h$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{align*}
+ (L_*+\widehat K_r)[w]
+    &= 2A\|w_1+w_2+w_3\|^2+2E_*\|w_3\|^2\\
+    &\quad +m_r\|w_1+w_2\|^2+n_r\|w_1-w_2\|^2 .
+\end{align*}
+These are direct expansions of the displayed matrices. Equivalently, for the restricted identities multiply $L_*\pm\widehat K_r$ on the right by the matrix with columns $e_i-e_0$, $i=1,2,3$, and on the left by its transpose. All coefficients are nonnegative. This proves the upper bound on the cone.
+
+\paragraph{Completing the parameter range.}
+Take $(A,B,C,D,E)=(1,t,t^2,t^3,t^4)$. Let $t_1=(\sqrt3-1)/2$ and let $t_2$ be the positive root of $2t^2+4t^3+t^4=1$. The increasing polynomial on the left is below one at $t_1$ and above one at $1/2$. Conditions \eqref{eq:cone} hold throughout $[t_1,t_2]$. There $4\ell=1+(1+2t)^2$. At $t_1$ this is four, and at $t_2$ it is $(1+t_2)^4$. Below $t_1$ the \emph{scaled} score of any fixed strategy is nondecreasing in $t$ because every coefficient in \eqref{eq:bil} is nonnegative. Above $t_2$ the optimum \emph{unscaled} success cannot increase. Starting with bit error $p_2=t_2/(1+t_2)$, each reader can privately add an independent flip of probability $(p-p_2)/(1-2p_2)$ to each bit to simulate $p$. Thus the constant strategy is optimal there. The three lower bounds and the upper bounds prove \eqref{eq:two}.
+\end{proof}
+
+\begin{example}[Why joint success changes the answer]\label{ex:twobits}
+Take $p=2/7$. Each reader's best individual estimate is the string received. If both use it, both are right with probability $(5/7)^4=625/2401$, about $26.03\%$. Always returning $00$ succeeds with probability $25\%$. Now agree beforehand to return $11$ on receiving $11$, and $00$ in all other cases. When the true string is $00$ each reader succeeds with probability $45/49$. When it is $11$ the probability is $25/49$, and on either remaining string it is zero. The noises are independent conditional on the string. Joint success is therefore
+\[
+                 \frac14\left[\left(\frac{45}{49}\right)^2+
+                               \left(\frac{25}{49}\right)^2\right]
+                     =\frac{1325}{4802}\simeq 27.59\%.
+\]
+The readers sacrifice accuracy on two strings to concentrate their successes on the same trials. By \cref{th:two} this is optimal even with shared entanglement. The next section shows how the answer can change for a different observation law.
+\end{example}

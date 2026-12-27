@@ -1,0 +1,122 @@
+\section{When time makes a relation observable}\label{sec:temporal}
+
+How much time is needed before any nontrivial relation can be shared? Here we show that the block condition in \cref{sec:local} is necessary for growing readership. In the weak-signal limit a second geometric threshold appears at $a=b$. It concerns \emph{whether} more time can help. The threshold $a=b^3$ concerned \emph{what} to read once a useful block exists.
+
+Let $K_*$ be the least length of a block as defined before \eqref{eq:localscales}, allowing any finite height. Write $K_*=\infty$ if none exists. We allow both the turnover and the sensor law to vary, keeping $0<\gamma<1/2$ and $0<\xi=\E A^2<1$. Put
+\begin{equation}\label{eq:clockscale}
+        \omega=1-2\gamma,\qquad
+        \Delta=\left\lfloor\frac{1}{2\gamma}\right\rfloor,\qquad
+        q=\Delta\xi,\qquad \nu=\omega^2 q^2 .
+\end{equation}
+Thus $q$ is the accumulated squared reliability in a period comparable to one correlation time. When $q<1$ put $\ell=\log(1/q)$.
+
+\begin{theorem}[Observation length]\label{th:weak}
+Under independent local turnover the following assertions hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Fix the instrument and turnover as $h$ grows. At fixed $T<K_*$ even a pooled reader cannot recover a nonconcentrating sequence with vanishing average error. For varying $T$, vanishing average error for a nonconcentrating sequence and a number of readers tending to infinity requires $T\ge K_*$ eventually. Conversely, for $T\ge K_*$ the conclusions of \cref{th:local} hold under its scaling assumptions.
+\item Always $K_*\gtrsim 1/\xi$. For $q$ sufficiently large, $K_*\asymp 1/\xi$. If $a\le b$, $K_*$ is finite for every $q>0$. For $q$ sufficiently small,
+\begin{align}
+    \log(K_*/\Delta) &\asymp
+        \nu^{-\alpha/(1-\alpha)}\ell^{1/(1-\alpha)}
+                                      &&(a<b), \label{eq:weakwide}\\
+    \log\log(K_*/\Delta) &\asymp \ell/\nu &&(a=b). \label{eq:weaksquare}
+\end{align}
+\item If $a>b$, then $K_*=\infty$ for $q$ sufficiently small. No nonconcentrating target can then be recovered with vanishing error even at one specified time, with all reports and arbitrarily long observation.
+\end{enumerate}
+All constants and thresholds in \textup{(ii)} and \textup{(iii)} can be chosen depending only on $a,b$.
+\end{theorem}
+
+\begin{theorem}[One, two or a diverging number of snapshots]\label{th:trichotomy}
+For a fixed sensor law, $K_*$ is nondecreasing in $\gamma$. Its behavior as $\omega\downarrow0$ distinguishes the single-snapshot regimes.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $\tau>0$, then $K_*=1$ for every $\omega>0$.
+\item If $L_j$ tends neither to zero nor to infinity, then $K_*=2$ for every $\omega>0$.
+\item If $L_j\to0$, then as $\omega\downarrow0$,
+\[
+  \begin{array}{ll}
+  \log K_* \asymp \omega^{-2\alpha/(1-\alpha)} & (a<b),\\
+  \log\log K_* \asymp \omega^{-2} & (a=b),\\
+  K_*=\infty\ \text{eventually} & (a>b).
+  \end{array}
+\]
+Here constants can also depend on the sensor law.
+\end{enumerate}
+In the last case with $a>b$, a critical $\gamma_*\in(0,1/2)$ separates finite $K_*$ for $\gamma<\gamma_*$ from infinite $K_*$ for $\gamma\ge\gamma_*$. As $\xi\downarrow0$, $\gamma_*\asymp \xi$ uniformly over sensor laws.
+\end{theorem}
+
+The estimates in \eqref{eq:weakwide} and \eqref{eq:weaksquare} are for the indicated logarithms. They do not give observation lengths up to a constant factor. The long time on the square comes from a balance at each height. A chain attenuates a weak signal by raising it to the $a$th power. The time over which records can be aligned at a common endpoint grows exponentially in the number of links there. Its logarithm grows as $b^j$ at height $j$. When $a=b$, every scale contributes a comparable amount to overcoming the initial loss.
+
+\subsection{Removing information about the terminals}
+In a height-$j$ cell call a decision about the first terminal product \emph{uniform at the ends} if, after multiplication by the true product, its law is the same conditional on every choice of the two terminal trajectories. The interior follows its original law. We use independent private coins when needed. In disjoint cells meeting only at their terminals, such oriented decisions are independent given the skeleton trajectories, with no dependence on those trajectories.
+
+\begin{lemma}[From a strong decision to a block]\label{lem:strongblock}
+Suppose an experiment on $K$ consecutive times, with no restriction on the links used, gives a decision uniform at the ends with signed mean $u$ satisfying $\sqrt{1-u^2}<e^{-H_a}$ and $u>0$. Then $K_*\le K$.
+\end{lemma}
+\begin{proof}
+At the height of this decision the outputs can be used as ordinary noisy comparisons of the first signs. Conditional on all first signs of the skeleton they factor, by conditioning first on the trajectories. Iterating the single-snapshot construction of \cref{sec:infer} therefore gives decisions uniform at the ends with signed means $u_j>0$ at all sufficiently large heights, with $\sum_j(1-u_j)<\infty$. Indeed the starting exponent exceeds $H_a$ and \eqref{eq:tel} gives exponential decay in $b^j$ of the error. These decisions still use only $K$ times.
+
+We next restrict the observations at one end to the first time. At a fixed large starting height $j_0$, take a path at the first time. Its signed mean is $v_{j_0}=(\E A)^{a^{j_0}}>0$. At height $j+1$ follow a single branch, using the restricted decision on the first child and the unrestricted one on each of the remaining $a-1$ children. The product has signed mean
+\[
+                         v_{j+1}=v_j u_j^{a-1}.
+\]
+Thus $\inf_j v_j=v_*>0$. Reflection gives the same assertion at the other end.
+
+Use the $b^l$ edge-disjoint paths of $H_l$ in a cell of height $j+l$. Each has $a^l$ cells of height $j$. Restrict the first and last cells at the outer ends and use unrestricted decisions in between. The path decisions have independent oriented errors and signed means at least $v_*^2 u_j^{a^l-2}$. For any fixed $l$ this is at least $v_*^2/2$ for large $j$. Choose $l$ large and then $j$ large. Majority error can be made arbitrarily small. By \eqref{eq:basic} this gives the required block.
+\end{proof}
+
+For use in both directions we quantify how well the increments of an endpoint can be estimated. Put $\omega=1-2\gamma$. On $d$ incident edges with distinct interior neighbors, take the sign of the sum of
+\[
+              A_e(t)A_e(t+1)Y_e(t)Y_e(t+1)
+\]
+as an estimate of the endpoint increment. After orientation the summands are independent, bounded by one in magnitude, of mean $\omega\xi^2$ and second moment $\xi^2$. By the exponential moment bound $e^{-x}\le1-x+x^2$ for $|x|\le1$, using the multiplier $\omega/2$, the error is at most
+\begin{equation}\label{eq:orient}
+                      \exp(-\omega^2 \xi^2 d/4).
+\end{equation}
+Use a fair coin at a tie. This bound holds conditional on both terminal trajectories when the neighbors are interior.
+
+\begin{proof}[Proof of \cref{th:weak}\textup{(i)}]
+Consider any sequence of successful protocols as in the necessity assertions, with $\epsilon\to0$. For the fixed-$T$ assertion take $r=1$, and for the varying-$T$ assertion take $r\to\infty$. Apply \eqref{eq:projection} to a reader's entire data for its first answer. Orthogonality still holds, by reversing a vertex at all times. Since the total nonconstant mass is at least $\zeta$, this and \eqref{eq:localspectral} give a nonempty character with first-time squared projection $1-o(1)$ and youngest generation $k$ satisfying
+\begin{equation}\label{eq:usefulage}
+           b^j\ge r\log(T/\epsilon)/(8 L_0),\qquad j=h-k .
+\end{equation}
+Indeed the mass violating this lower bound is $O((\epsilon/T)^{1/2})$. In both cases $j\to\infty$ and $\log T=o(b^j)$.
+
+Give the reader the trajectories of every depth-$k$ vertex except a specified youngest one in this character. Also give the increments of this last vertex. Only its first sign is unknown on this skeleton. There are at most two incident cells. Their full experiments are independent given that sign and the revealed information. Correcting the signs of reports on the ends by the known increments reduces either experiment to a height-$j$ cell with constant terminal signs of unknown product. The law depends on the two signs only via their product, by interior reversal. Write $z^+$ for the affinity of this experiment. The squared projection tending to one forces the combined variation to tend to one, and hence $(z^+)^2\to0$ by \eqref{eq:basic} and multiplication.
+
+In a single unrestricted cell use \eqref{eq:orient} with $d=b^j$ at both ends over all transitions, and run the preceding decision with the inferred increments. Even though some reports are used twice, a union bound increases the error by at most $2T\exp(-\omega^2\xi^2 b^j/4)=o(1)$. This procedure can be taken uniform at the ends. Multiplying either terminal trajectory by any prescribed signs transforms the estimated increments by the associated successive products in distribution, including at ties. It then transforms the corrected data by the first multipliers only. The symmetric likelihood decision has the desired covariance. Thus \cref{lem:strongblock} gives $K_*\le T$ for all large heights. Sufficiency follows from \cref{th:local}.
+\end{proof}
+
+
+\subsection{A finite test with no endpoint condition}
+
+\begin{lemma}[An averaged decision suffices]\label{lem:robust}
+There is a constant $\delta_0>0$ depending only on $a,b$ with the following property. If, at any finite height, all links over $K$ times give a decision about the first terminal product with average error at most $\delta_0$, then $K_*\le K$.
+\end{lemma}
+\begin{proof}
+Symmetrize the decision by randomly reversing each terminal for its entire trajectory and correcting the output. Its error given the terminal trajectories depends only on their increments. Call a terminal trajectory good if, in either terminal position, the error averaged over the opposite end is at most $\sqrt{\delta_0}$. The probability of a bad trajectory is at most $2\sqrt{\delta_0}$ by Markov's inequality. The good set is invariant under reversal.
+
+In the next height take one branch and multiply the $a$ decisions. Conditional on good outer trajectories, the first and last decisions each have error at most $\sqrt{\delta_0}$ and each middle one has error at most $\delta_0$. We used only that the internal junctions have their original law. A union bound gives error at most $a\sqrt{\delta_0}$.
+
+We propagate this estimate to arbitrarily large heights. Fix a large $B$ and use real scores $V$ in $[-B,B]$, initially $B$ times the decision just obtained. Bound the conditional mean of $e^{-PV}$ by $z$ for any two good ends. The initial bound is $e^{-B}+a\sqrt{\delta_0}\,e^B$. Combine scores in series by $\atanh\prod_i\tanh V_i$. Its oriented negative exponential is at most the sum of the children's oriented negative exponentials. For two terms, with $x,y$ denoting these exponentials, the result is
+$\sqrt{(x^2+y^2)/(1+x^2y^2)}\le x+y$. The series score remains in $[-B,B]$. With good outer ends, the chance of any bad junction is at most $2(a-1)\sqrt{\delta_0}$. Given the outer trajectories, branches are independent. Add their scores and clip to $[-B,B]$. Clipping adds at most $e^{-B}$ to the negative exponential, so the new bound is
+\[
+               \big(az+2(a-1)\sqrt{\delta_0}\,e^B\big)^b+e^{-B}.
+\]
+Choose a small fixed $z>0$ so that $(2az)^b<z/2$ and $2\sqrt z<e^{-H_a}$. Take $B$ large and then $\delta_0$ small. The bound $z$ holds at all subsequent heights. Thresholding the score at zero gives error at most $z$.
+
+With the true terminal increments given, the reports can be rotated to any fixed pair of good trajectories up to their initial signs. Use the resulting decision there. As in the proof of \textup{(i)}, for fixed $K$ and arbitrarily large height \eqref{eq:orient} removes the increment information with vanishing loss, uniformly at the ends. The procedure is equivariant in law by the initial symmetrization and the oddness of the score rules under endpoint reversal. Apply \cref{lem:strongblock}.
+\end{proof}
+
+\begin{proof}[Universal lower bound and large $q$ in \cref{th:weak}\textup{(ii)}]
+Give all increments for free. This leaves $K$ independent reports per spatial edge of the first configuration, after correction. A single link with reliability $x$, conditional on all other data and prior mean $m$ of its true sign, increases the squared projection norm of any hidden statistic by
+\begin{equation}\label{eq:singleprojection}
+                    \frac{x^2(1-m^2)}{1-x^2m^2}
+\end{equation}
+times the increase from seeing that sign perfectly. Regression on a binary variable is linear and the report multiplies the covariance by $x$, proving the formula. If the sign is already known both increases are zero. The fraction is at most $x^2$. Each fresh reliability is independent of the other data. Replacing one report at a time by a perfect reveal with probability $\xi$ can only increase the projection norm. The effective reveal probability is at most $K\xi$. If this is sufficiently small, the bound $p\mapsto bp^a$ on reveal probabilities gives vanishing squared projection for $P$ as height grows. This precludes a block at $K$ by \cref{th:local}.
+
+Conversely, on one edge take $K=\lceil C/\xi\rceil$ observations. With no flip at either end, thresholding $\sum_t A(t)Y(t)$ has error at most $\exp(-K\xi/4)$ by the same exponential bound as in \eqref{eq:orient}. The chance of any such flip is at most $2\gamma(K-1)\le C/q$. Choose $C$ large and then $q$ sufficiently large. Apply \cref{lem:robust}.
+\end{proof}
+
+\input{weakdecoder}
+\input{cylinder}
+\input{trichotomy}

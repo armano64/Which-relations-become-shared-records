@@ -1,0 +1,109 @@
+\subsection{Aligning measurements through local changes}\label{sec:align}
+We prove the upper bounds on the required time for $a\le b$. We first treat $q$ sufficiently small. For any other sensor we can independently erase reports to reach a smaller positive $q$, so this also proves finiteness for all $q$.
+
+Choose a small constant $\delta>0$, to be fixed below. Divide time into slots of length
+\[
+         L=\max\{1,\lfloor\delta/\gamma\rfloor\},\qquad
+         r=L\xi,\qquad \lambda=\omega^2 r^2 .
+\]
+Here $r$ denotes a signal size. We have $L\asymp\Delta$, $r\asymp q$ and $\lambda\asymp\nu$, with constants allowed to depend on $\delta$. A slot has no change at a specified vertex with probability at least $1-\delta$. Even in a very long run we can compare the orientations of two typical slots. Requiring an unbroken run of constant slots would give too short a time.
+
+\begin{lemma}[Alignment]\label{lem:align}
+Given $d$ links from a terminal to distinct neighbors, let $D=\lambda d$. For sufficiently large $D$, over at most $e^{cD}$ consecutive slots, the ratio of the terminal's initial signs in any two specified slots can be estimated with error at most $2\delta+e^{-cD}$. The estimate is invariant under constant sign reversals at either end of any of these links. The constant $c>0$ is uniform for sufficiently small $\delta$.
+\end{lemma}
+\begin{proof}
+For $L=1$ use \eqref{eq:orient} and a union bound. For $L\ge2$ we reconstruct the terminal trajectory $X$ on each pair of adjacent slots up to an overall sign and fewer than $L/16$ errors. We use only the reports on this pair. All constants below can be chosen uniformly since $\omega^{2L}$ is bounded below by a positive constant close to one for $\delta$ small.
+
+Use candidate sign strings $x$ constant on each of
+$N=\min(2L,\lceil c_1D\rceil)$ consecutive intervals of lengths differing by at most one. For neighbor $e$ put $B_{et}=A_e(t)Y_e(t)$ and form the score
+\[
+                 V_e(x)=\sum_{1\le i<j\le2L}x_i x_j B_{ei}B_{ej}.
+\]
+Conditional on $X$, its mean is
+$\xi^2\sum_{i<j} x_i x_j X_iX_j\omega^{j-i}$.
+Its second moment is at most $C(r^2+r^3+r^4)\le C' r^2$. Indeed terms in the square involve two, three or four distinct times, costing at most $\xi$ per distinct time by conditioning on the signs and using $\E[B_{ei}^2]=\xi$.
+
+A candidate at distance at least $L/16$ from both $X$ and $-X$ loses at least $c_2 r^2$ in mean score relative to $X$, by counting pairs on which $x_i X_i$ and $x_j X_j$ disagree. One within $\eta L$ errors of $X$ loses at most $4\eta r^2$. Fix $\eta$ small compared with $c_2$. Such a candidate exists except with probability $e^{-c_3D}$ for large $D$. If the grid is exact there is nothing to check. Otherwise every interval containing a flip can cost at most $\lceil 2L/N\rceil\le4L/N$ errors. The number of flips is binomial of mean at most $2\delta$, with probability at most $e^{-c_3 D}$ of exceeding $\eta N/4$, by the elementary binomial tail bound.
+
+Clip each score to a fixed interval $[-B,B]$ before averaging over the neighbors. The change in its mean is at most $C' r^2/B$, so a sufficiently large $B$ preserves a fixed positive gap times $r^2$. Conditional on $X$, the scores are independent across neighbors. The probability that the average of one candidate deviates from its clipped mean by more than a fixed small multiple of $r^2$ is at most $2e^{-c_4 d r^2}$. This follows by the exponential moment estimate used in \eqref{eq:orient}, applied to the centered bounded scores with second moment $O(r^2)$ and a sufficiently small constant multiplier. A union bound over $2^N$ candidates works by taking $c_1$ small. A maximizing candidate, with a fixed tie rule, has the required accuracy except with probability $e^{-c_5D}$.
+
+Choose the signs of successive reconstructions to agree on a majority of their overlap. When all are accurate this fixes them consistently up to a common sign. The number of pairs allows a union bound for sufficiently small $c$. In each of the two specified slots use a majority of the reconstructed signs from an adjacent pair. The ratio is correct if both specified slots were constant, regardless of changes in the intervening slots. A single slot requires no comparison. Finally, each score uses only products at two times on the same link, which gives the invariance.
+\end{proof}
+
+\subsection{Amplification when errors in alignment are correlated}
+A direct count of all incorrect alignments could swamp the weak signal being amplified. We use conditional first and second moments to retain a \emph{relative} bound on the loss. For independent terminal trajectories $X,Y$ on a window, let $f(X)$ be the first sign. A score $F$ for their first product has kernels
+\[
+       A(X,Y)=\E[f(X)f(Y)F\mid X,Y],\qquad
+       U(X,Y)=\E[F^2\mid X,Y].
+\]
+In this subsection only, $A$ without a link index denotes a kernel. Kernel multiplication integrates the middle variable against the trajectory law. Write $\|\cdot\|_2$ for the Hilbert--Schmidt norm, the square root of the mean square over both trajectories, which is submultiplicative. Write $J_0$ for the constant-one kernel.
+
+\begin{lemma}[One amplification step]\label{lem:weakstep}
+Fix a small $\eta_0>0$ depending only on $a$. Suppose that on $K_j$ slots a height-$j$ score has kernels $A_j,U_j$ and $u_j=\E A_j>0$ with
+\begin{equation}\label{eq:kern}
+          \|U_j\|_2\le1,\qquad
+          \|A_j-u_j J_0\|_2\le\eta_0 u_j .
+\end{equation}
+Require its oriented value to depend only on the noises and the increments within the window, including those of the terminals. Take $D_j=\lambda b^j$ sufficiently large and $n\ge n_0$ with $n K_j\le e^{cD_j}$ as in \cref{lem:align}. For sufficiently small $\delta$ there is a height-$(j+1)$ score on $nK_j$ slots with the same properties and
+\begin{equation}\label{eq:weakgain}
+                  u_{j+1}\ge c_6\min\{\sqrt n\,u_j^a,1\}.
+\end{equation}
+If $u_j$ is bounded below by a fixed positive constant, choosing $n_0,D_j$ sufficiently large and $\delta$ sufficiently small makes the error of the next score's sign at most $\delta_0$ from \cref{lem:robust}.
+\end{lemma}
+\begin{proof}
+In one top branch, multiply the $a$ child scores in series within each of $n$ consecutive disjoint windows. After orientation by the first terminal product of that window the mean and second moment kernels are
+$C=A_j^a$ and $U_j^a$ because the junction signs cancel and the junction trajectories are independent. Let $m_C=\E C$. By expanding the difference of the powers in \eqref{eq:kern} and using $J_0^a=J_0$, we have
+\[
+          m_C\ge u_j^a/2,\qquad \|C\|_2\le2u_j^a,\qquad
+                         \|U_j^a\|_2\le1
+\]
+for sufficiently small $\eta_0$. Denote the oriented products by $Z_i$ and the corresponding values of the mean kernel by $C_i$. Given the outer terminal trajectories, the $Z_i$ are independent, with conditional means $C_i$. For this assertion, as well as independence of the $C_i$ before conditioning, it is essential that initial signs disappear from the oriented scores. The increments within disjoint windows are independent even if the signs themselves have memory.
+
+In another top branch apply \cref{lem:align} on $b^j$ incident links at each end. Correct each product to the initial pair of slots and average the resulting scores. Multiplication by the true first product of the whole window turns this average into
+\[
+                      S=\frac1n\sum_i G_i Z_i ,
+\]
+where $G_i=\pm1$ is the signed alignment error, with $\Prob(G_i=-1)\le p=4\delta+2e^{-cD_j}$. The two families $(G_i)$ and $(Z_i)$ are independent conditional on the outer trajectories because the branches have disjoint interiors. We use no independence among the $G_i$. The oriented output still depends only on increments and noises.
+
+Let $\mathcal T$ denote the outer trajectories. Conditional Jensen and independence of the $C_i$ give
+\begin{align}
+  \|\E[S\mid\mathcal T]-m_C\|_2
+        &\le C_7\|C\|_2(n^{-1/2}+p^{1/4}),\label{eq:alignmean}\\
+  \|\E[S^2\mid\mathcal T]\|_2
+        &\le 1/n+\|C\|_2^2 . \label{eq:alignvar}
+\end{align}
+For the first inequality the average of $C_i$ has standard deviation at most $\|C\|_2/\sqrt n$. The squared norm of the correction is bounded by the mean square of $n^{-1}\sum_i (G_i-1)C_i$. Its diagonal terms contribute at most $4\|C\|_2^2/n$, and for $i\ne k$ a term before division by $n^2$ is bounded by
+\[
+          4\sqrt p\,\|C_i C_k\|_2=4\sqrt p\,\|C\|_2^2
+\]
+by Cauchy--Schwarz. For \eqref{eq:alignvar} the diagonal uses $\|U_j^a\|_2\le1$, and the conditional cross terms are bounded in magnitude by $|C_i C_k|$.
+
+Divide the actual observable average by $(1/n+\|C\|_2^2)^{1/2}$. Equations \eqref{eq:alignmean}--\eqref{eq:alignvar} give \eqref{eq:kern} and \eqref{eq:weakgain}, by making $n_0$ large and $p$ small. For instance $c_6=1/(4\sqrt5)$ works. For the final assertion use the same diagonal and cross-term estimates on $n^{-1}\sum_i(G_i-1) Z_i$, conditioning first on $\mathcal T$ and $(G_i)$. Its squared norm is at most $4/n+4\sqrt p\,\|C\|_2^2$. The uncorrected oriented average $n^{-1}\sum_i Z_i$ has variance at most $1/n$. Thus $\E(S-m_C)^2$ can be made arbitrarily small while $m_C$ stays bounded below. Threshold at zero.
+\end{proof}
+
+
+\begin{proof}[Upper bounds on $K_*$ in \cref{th:weak}\textup{(ii)}]
+Take the first $j_0\ge1$ with $\lambda b^{j_0}\ge C_0$ for a sufficiently large fixed $C_0$. We start with one slot. On each edge of a path of length $d=a^{j_0}$ use the score
+\[
+                      \frac{\sum_{i=1}^L A_e(i)Y_e(i)}{\sqrt{r+r^2}}.
+\]
+Conditional on the two trajectories its second moment is at most one. Its oriented kernel is $\sqrt{r/(1+r)}$ times
+\[
+           B(X,Y)=\frac1L\sum_{i=1}^L f(X)X_i f(Y)Y_i .
+\]
+This is a positive semidefinite kernel of trace one and $\langle 1,B1\rangle\ge1-4\delta$, since a slot has a flip with probability at most $\delta$. Hence it has a top eigenvalue $\rho\ge1-4\delta$, its remaining eigenvalues sum to at most $4\delta$, and the squared overlap of its top unit eigenfunction with $1$ is at least $1-8\delta$. Consequently $\|\rho^{-d} B^d-J_0\|_2\le C\sqrt\delta$ uniformly in $d\ge1$, by separating that eigenspace. Multiplying along the path gives \eqref{eq:kern} for $\delta$ small and
+\[
+                      u_{j_0}\ge (c_8\sqrt r)^{a^{j_0}} .
+\]
+The oriented path score uses only increments and noises.
+
+Use $n_j=\lfloor e^{\theta\lambda b^j}\rfloor$ and $K_{j+1}=n_j K_j$ starting at $K_{j_0}=1$. Choose $\theta>0$ small enough that
+$\log K_{j+1}\le\theta\lambda b^{j+1}/(b-1)\le cD_j$.
+Writing $d_j=-\log u_j$, \cref{lem:weakstep} gives
+\[
+                 d_{j+1}\le C_9+(a d_j-c_{10}\lambda b^j)_+ .
+\]
+Here $C_9$ can be fixed using $c_6$ alone, so in the final assertion of that lemma take the lower bound $e^{-C_9}$ before fixing $\delta,C_0$. Until $d_{j+1}\le C_9$, division by $a^{j+1}$ gives a decrease of at least $c_{11}\lambda(b/a)^j$ in $d_j/a^j$, increasing $C_0$ if needed. Initially $d_{j_0}/a^{j_0}\le C_{12}\ell$. If $b\ge a$ the accumulated decrease would diverge. After reaching $d_j\le C_9$, one more step gives a decision to which \cref{lem:robust} applies, so $K_*\le L K_{j+1}$.
+
+For $b>a$ the index where the decrease must stop is at most $\log_{b/a}(\ell/\nu)+O(1)$, since $(b/a)^{j_0}=O(\nu^{-(1-\alpha)})$. For $b=a$ it is at most $j_0+O(\ell/\nu)$. Inserting these estimates in the upper bound on $\log K_{j+1}$ proves \eqref{eq:weakwide} and \eqref{eq:weaksquare} in the required direction.
+\end{proof}

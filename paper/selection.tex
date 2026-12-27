@@ -1,0 +1,139 @@
+\section{Why the maximizers are parities}\label{sec:selection}
+\subsection{Reducing an arbitrary target}
+The upper bound so far is useful only if we can find a small skeleton carrying the requested variable. We now do this without restricting its alphabet or imposing spatial regularity.
+
+Let $\Phi(\sigma)$ be the unit coordinate vector corresponding to $f_h(\sigma)$. Expand under $U_h$ as
+\[
+    \Phi=\sum_{S\subseteq V_h}\widehat\Phi(S)\chi_S,\qquad
+    w_S=\|\widehat\Phi(S)\|^2,\qquad \sum_S w_S=1 .
+\]
+Let $\cY_{ot}$ denote the observations of reader $o$ at time $t$ alone, and put
+\[
+          Q_{ot}(S)=\E\bigl[\E(\chi_S\mid\cY_{ot})^2\bigr].
+\]
+This expectation uses the one-time uniform prior. Write $e_{ot}$ for the Bayes error of predicting $f_h$ from $\cY_{ot}$ alone.
+
+\begin{lemma}[Projection and isolation]\label{lem:projection}
+For every reader,
+\begin{align}
+   \sum_S w_S(1-Q_{ot}(S))
+          &=\E\|\Phi-\E(\Phi\mid\cY_{ot})\|^2\le 2e_{ot},
+              \label{eq:projection}\\
+   \sum_{t=1}^T e_{ot} &\le \frac{2}{p^2}[-\log(1-\epsilon)].
+              \label{eq:isolation}
+\end{align}
+Here the protocol need only meet either average criterion. Also $Q_{ot}(S)=0$ for odd $|S|$.
+\end{lemma}
+\begin{proof}
+Multiplying the assignment by any fixed sign vector and transforming the reports accordingly preserves their joint law. Each posterior character is multiplied by its own character of that vector. Distinct posterior characters are therefore orthogonal in $L^2$, by a flip on their symmetric difference. Global inversion proves the odd case. Orthogonal projection and Parseval give the equality in \eqref{eq:projection}. A conditional label distribution $v$ has squared residual $1-\sum_i v_i^2\le2(1-\max_i v_i)$ after conditional averaging.
+
+For either class of times in the isolation construction, condition on the refresh indicators and give the reader all nonisolated configurations for free. The selected isolated problems are independent and separate even given the extra data. The best probability of correctly answering those entries is the product of their individual Bayes success probabilities, by maximizing a product posterior. Hence $1-\epsilon\le\prod_{t\in I}(1-p_t e_{ot})$. Taking logarithms and adding over the two classes proves \eqref{eq:isolation}.
+\end{proof}
+
+For a nonempty even $S$, let $v\in S$ have largest generation $k$. Reveal every sign of $H_k$ except $\sigma_v$. Then $\chi_S$ equals the unknown sign times a known sign. Only the incident cells yield information on it, since all younger signs remain independent and fair. There are two such cells, or one if $k=0$. Their experiments are independent conditional on $\sigma_v$, up to known rotations of the outputs. The total variation of their product experiment is at most the sum of the individual variations by the triangle inequality. As $\E M^2\le\E|M|$ and extra information increases squared projection norm, $Q_{ot}(S)\ge1/2$ implies one of these fragments has variation at least $1/4$. By \eqref{eq:coarsebound},
+\begin{equation}\label{eq:young}
+      \#\{o:Q_{ot}(S)\ge1/2\}
+              \le 2 B_{1/4} b^{h-k}/(h-k+1).
+\end{equation}
+
+\begin{proposition}[Reduction to relative signs]\label{prop:reduce}
+Suppose $r\ge c W/\log W$, where $c>0$ is fixed. There is a depth $q$ independent of $h$ and a function $G_h$ of the relative signs of $H_q$ such that, for all sufficiently large heights,
+\begin{equation}\label{eq:approx}
+  \Prob_{U_h}(f_h\ne G_h)
+                 \le \frac{16[-\log(1-\epsilon)]}{p^2 T}
+\end{equation}
+under the average criterion. Under the uniform criterion there is such a depth giving equality $f_h=G_h$ everywhere.
+\end{proposition}
+\begin{proof}
+The function $b^m/(m+1)$ is nondecreasing for integral $m\ge0$. Choose $q$ sufficiently large that the right side of \eqref{eq:young} is at most $r/2$ for $k>q$ and large $h$. For these $S$, the average of $Q_{ot}(S)$ over readers is at most $3/4$ at each time. Odd sets also satisfy this inequality. Summing \eqref{eq:projection} over readers and times and applying \eqref{eq:isolation} bounds the mass of all odd sets and sets outside $V_q$ by the right side of \eqref{eq:approx}.
+
+The remaining characters span the functions of the relative signs on $H_q$. Indeed averaging over the other signs and over global reversal kills exactly the excluded characters. The projection residual is therefore the expected value of $1-\sum_i v_i^2$ for the label posterior $v$ given those relative signs. Choosing a most likely label gives error $1-\max_i v_i\le1-\sum_i v_i^2$ before averaging, as required.
+
+For the uniform case call a vertex essential if some flip of that sign changes the label. First, global reversal must preserve the label since otherwise identical report laws would require success above $1/2$ on two different answers. For a nonconstant target choose an essential vertex with largest generation $k$. The label depends only on $H_k$. Fix the other signs there at values witnessing the change, choose the vertex sign fairly and randomize all younger signs. Take other times independently. The two labels must be distinguishable with variation at least $1-2\epsilon_0$ for each reader. Only the incident cells carry information, so \eqref{eq:coarsebound} gives
+\[
+        r\le 2B_{(1-2\epsilon_0)/2}\, b^{h-k}/(h-k+1).
+\]
+Thus $k$ is bounded. A constant target already has the required form.
+\end{proof}
+
+If $\tau=0$, the same reveal argument bounds every nonempty character, even with all reports, by
+\[
+          Q_{ot}(S)\le \sqrt{1-e^{-4H_a}}<1 .
+\]
+Indeed at most two incident cells contribute, each with exponent at most $H_a$ by \eqref{eq:tel}. For a nonconcentrating sequence $1-w_\varnothing=1-\sum_i\Prob(f_h=i)^2\ge\zeta$. Equations \eqref{eq:projection} and \eqref{eq:isolation} rule out vanishing error, proving the first assertion of \cref{th:main}.
+
+\subsection{A bound from a single essential vertex}
+For a coarse target $G$ with an essential vertex of generation $k\ge1$, the star at that vertex in $H_q$ is a distinguishing cut with $2b^{q-k}$ edges. Every choice costs at least $\alpha+\lambda$ on it. Consequently
+\begin{equation}\label{eq:star}
+     b^q C_G\ge\tfrac12 b^k(\alpha+\lambda),\qquad
+     \limsup R_\delta(G)/\opt\le 2/b^k .
+\end{equation}
+The same upper bound holds for the approximation in \cref{th:coarse}. If all essential vertices are terminals, a nonconstant invariant function is a relabeling of $P$, with $C_P=\alpha+\lambda$ at $q=0$. For $b\ge3$ this proves the gap. It is attained by the product of one terminal and an interior vertex on a chain of $H_1$. There are two edge-disjoint paths between them, one direct along the chain and another via the opposite terminal and a different chain. Assign half the readers to each path and pay $\alpha+\lambda$ on each edge used. Every distinguishing cut meets each path, so this matches \eqref{eq:star}.
+
+\subsection{Exact solution of the cycle problem}
+For $b=2$ the first skeleton is a cycle with $n=2a$ edges. Represent sign flips by vectors over $\F_2$. Let $H_G$ consist of all flips leaving $G$ unchanged on \emph{every} assignment. This is a subgroup containing the global flip. Work in the quotient $B_G=\F_2^{V_1}/H_G$. Color one edge by zero. Walking around the cycle, add the class of each vertex when crossing it to get the next edge color. This rule closes because global reversal is in $H_G$. Let $k_G$ be the number of distinct colors.
+
+\begin{lemma}[Cycle formula]\label{lem:cycle}
+For a nonconstant $G$ on this skeleton, $k_G\ge2$ and
+\begin{equation}\label{eq:cycle}
+       C_G(\alpha,\lambda)
+          =\min\left\{\left(1-\frac1{k_G}\right)(\alpha+\lambda),
+                                  \ \alpha+\lambda/2\right\}.
+\end{equation}
+The case $k_G=2$ occurs exactly for a nonconstant even parity up to relabeling.
+\end{lemma}
+\begin{proof}
+A flip of a vertex subset changes the products on its boundary. Summing the colors of those boundary edges gives precisely the class of the flip, since internal edges occur twice. Every even set of edges is such a boundary. Consequently a cut is distinguishing exactly when its color sum is nonzero. This criterion means there exists an assignment witnessing a change. In particular any two edges of different colors form a distinguishing cut, and every distinguishing cut contains such a pair. Thus \eqref{eq:profile} reduces to $y_i+y_j\ge1$ for pairs of different colors.
+
+Choose one representative per color. In a feasible choice at most one representative can be outside the support. If one is absent, the others have weight one. If all are present, summing the pair inequalities gives total weight at least $k_G/2$. Averaging the costs on these representatives gives the indicated lower bound, also for mixtures. It is achieved either by omitting one uniformly chosen color and using weight one elsewhere, or by using weight $1/2$ everywhere.
+
+The colors span $B_G$ because differences of successive colors generate all vertex classes. Since zero occurs, two colors mean a one-dimensional quotient. The nontrivial functional with this kernel is an even parity since it kills global reversal. A nonconstant $G$ on the two cosets is a relabeling of this parity. Conversely a nonconstant even parity has a one-dimensional quotient and hence two colors.
+\end{proof}
+
+\begin{proof}[Completion of \cref{th:main}]
+On any subsequence with rate bounded below by a positive fraction of $\opt$, \cref{prop:reduce} supplies a fixed depth. The coarse functions are eventually nonconstant. There are only finitely many partitions of the assignments at that depth, so we may pass to a subsequence with the same function up to relabeling. Apply \cref{th:coarse}, including its approximation clause. For $b\ge3$ the star bound and the terminal calculation suffice. For $b=2$ any essential vertex beyond depth one costs at least a factor two. On the cycle, $k_G=2$ gives the optimum. For $k_G\ge3$ the best remaining rate occurs at $k_G=3$ in \eqref{eq:cycle}, giving \eqref{eq:gap}. The ordered pair of two adjacent edge products has exactly three colors. For instance, the two single-edge products and the rest of the cycle form the three classes under the test of which pair flips preserve the label. This proves sharpness. The subsequence argument and \eqref{eq:approx} give the stated uniform stability of the classification.
+\end{proof}
+
+\subsection{How many bits can be shared?}
+One can trade the number of readers for the number of variables. In the next result an information unit is one bit of an exactly equiprobable target.
+
+\begin{corollary}[Resolution at a polynomial number of readers]\label{cor:depth}
+Let $\tau>0$, $\log(T/\epsilon)=O(\log W)$ and $r\ge W^\theta$ for a fixed $\theta>0$. Suppose $U=W/(r\log W)\to\infty$. For either criterion, with $\epsilon\to0$ in the average case, the largest possible $\log_2$ of the cardinality of an equiprobable target is
+\[
+                              \Theta(U^{1+\alpha}).
+\]
+More precisely, relative signs through depth $\lfloor\log_b U\rfloor-O(1)$ can all be read by the same $r$ readers, while any feasible target admits the reduction of \cref{prop:reduce} at depth $\lfloor\log_b U\rfloor+O(1)$.
+\end{corollary}
+\begin{proof}
+In \eqref{eq:young} take $q=\lfloor\log_b U\rfloor+C$. Then $h-q$ is at least a positive constant times $\log W$ and $b^{h-q}=O(b^{-C}r\log W)$. A sufficiently large fixed $C$ gives the projection bound or its uniform analogue. The skeleton has
+$2+b(a-1)\sum_{i=0}^{q-1}(ab)^i=\Theta((ab)^q)$ vertices, hence at most $2^{|V_q|-1}$ relative assignments. An approximating function with error $o(1)$ must attain a fraction $1-o(1)$ of all equiprobable labels.
+
+Conversely use $q=\lfloor\log_b U\rfloor-C$. In each of the $(ab)^q$ cells assign a fragment to each reader with affinity at most $W^{-A}$ for a fixed $A$ large enough that $rT(ab)^qW^{-A}\le\epsilon$. This follows by the proof of \cref{lem:allocate} with $s_i=A$, $\xi=1$ and $C$ sufficiently large. Indeed $b^{h-q}\ge b^C r\log W$ and the route length is still bounded by $W^\alpha$. Decode the cell products and propagate along a spanning tree. A union bound gives a uniform guarantee for the entire vector of relative signs, which is equiprobable. Since $(ab)^q=\Theta(U^{1+\alpha})$, the two estimates agree in order.
+\end{proof}
+
+\subsection{Approaching the transition}
+Even when the microscopic instrument changes with system size, one pooled statistic gives the correct \emph{scale} for the optimization over all targets.
+
+\begin{theorem}[Changing instruments]\label{th:array}
+At height $h$ allow a common law $\mu^{(h)}$ on all links with uniformly bounded $L_0$. Write $L=L_h$ for the exponent of the full terminal experiment at that height. If $L\to\infty$, the selection, stability and fixed-function conclusions of \cref{th:main,th:coarse,cor:depth} hold on replacing $\tau W$ by $L$ and $W$ in the remaining scale conditions and rates by $L$. In particular the optimum becomes
+\[
+      \frac{L}{(\alpha+\beta+\delta)\log L},
+            \qquad \beta=\lim\frac{\log(T/\epsilon)}{\log L}<\infty .
+\]
+If $L$ remains bounded along a subsequence, no nonconcentrating sequence has vanishing average error along the full sequence.
+\end{theorem}
+\begin{proof}
+Use $L_i$ for the exponents evaluated at the current microscopic law. Telescoping \eqref{eq:series} gives
+\begin{equation}\label{eq:arraytel}
+         0\le L_i-L/b^{h-i}\le H_a,\qquad 0\le i\le h.
+\end{equation}
+This already proves the bounded-subsequence assertion by the two-incident-cell argument. Otherwise let $j$ be the first index with $L_j\ge H_a+1$. At this crossing $L_j$ is uniformly bounded above by $\max\{\sup L_0,b(H_a+1)\}$. Thus $N=b^{h-j}\asymp L$ and $\ell=L/N$ stays bounded above and away from zero.
+
+To see that the reduction is uniform, if $m<j$ the number of fragments of fixed positive variation in a height-$m$ cell is bounded by \cref{lem:disjoint}. For $m\ge j$ use \eqref{eq:long} at resolution $j$. The proof of \eqref{eq:coarsebound} gives $O(b^{m-j}/(m-j+1))$ with a uniform constant. Substituting these two bounds in the proof of \eqref{eq:young} gives exactly the depths used in \cref{prop:reduce,cor:depth}, now with $L$ in place of $W$.
+
+For the sharp fixed-depth upper bound, use resolution $j+J$ with $J$ fixed. Here $L_{j+J}$ is bounded in terms of $J$ and $\log n=\alpha\log L+O_{q,J}(1)$. By \eqref{eq:arraytel},
+\[
+  b^{h-q-j-J}L_{j+J}\le b^{-q} L(1+H_a b^{-J}/\ell).
+\]
+This replaces the numerator of \eqref{eq:edgebudget}. The proof using \eqref{eq:excess} is unchanged, taking $J\to\infty$ last. For the allocation, regard whole height-$j$ cells as the elementary links of a new network of width $N$. The consecutive row estimate uses $\ell$ in place of $\tau$, because every subcell of width $w'$ in those units has exponent at least $\ell w'$. With module width of order $\log^2 L$, one gets the budget $\ell N/b^q=L/b^q$ and route length at most $O(L^\alpha)$. The proof also covers the growing depths of \cref{cor:depth}, since the width remaining there is at least a constant multiple of $r\log L$. The finite maximization is independent of the instrument and therefore unchanged.
+\end{proof}

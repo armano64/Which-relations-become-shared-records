@@ -1,0 +1,62 @@
+\subsection{An exact example and the meaning of memory}\label{sec:exactmemory}
+The separator bound concerns the number of distinct states required. It does not imply that the average amount of information stored, measured by entropy, has to grow. We can resolve both questions for the majority used in \cref{th:local}.
+
+\begin{theorem}[The majority trajectory]\label{th:majority}
+Let $Y_t$ be the signed majority of $n=2m'+1$ independent votes, each the product of two independent vertex signs with flip probability $\gamma\in(0,1/2)$, using disjoint pairs.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The minimum classical separator size is exactly $n+1$, already on the window $[-m',m'+1]$. Any quantum memory as in \cref{cor:qmemory} requires dimension at least $\sqrt{n+1}$. For $n>1$ the answer process has no finite Markov order.
+\item There is nevertheless an exact classical generator whose persistent state at stationarity has Shannon entropy bounded by a constant depending only on $\gamma$, uniformly over $n$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The vector of votes is a uniform product chain with one-coordinate transition eigenvalue $\theta=(1-2\gamma)^2\in(0,1)$. Its count $C$ of positive votes is a Markov chain on $0,\ldots,n$. This gives the upper bound in \textup{(i)}.
+
+Write $F$ for signed majority on the vote cube and $A$ for the vote transition. The Walsh coefficients of $F$ on any set of $2r+1$ coordinates are
+\begin{equation}\label{eq:majcoef}
+    \frac{\binom{2m'}{m'}}{2^{2m'}}\,
+               \frac{(-1)^r\binom{m'}r}{\binom{2m'}{2r}}
+                       \qquad (0\le r\le m').
+\end{equation}
+Indeed the difference of $F$ between a positive and a negative value on one specified coordinate, divided by two, is the indicator that the remaining signs tie. Conditional on a tie, the average product of a prescribed $2r$ of them is the coefficient of $z^{2r}$ in $(1+z)^{m'}(1-z)^{m'}$ divided by $\binom{2m'}{2r}$. Even degrees vanish.
+
+The symmetric odd functions of the votes have dimension $m'+1$ and one direction at each odd degree. Because \eqref{eq:majcoef} is nonzero at all those degrees and the eigenvalues $\theta^{2r+1}$ are distinct, the functions $A^jF$, $0\le j\le m'$, span this space by the Vandermonde formula. Multiplication by $F$ is invertible and sends the space onto the symmetric even functions. Hence the $n+1$ functions
+\[
+                           A^jF,\qquad F A^jF\qquad (0\le j\le m')
+\]
+form a basis of all symmetric functions.
+
+They are the conditional means of past statistics $Y_{-j},Y_0Y_{-j}$ given the votes at zero, by reversibility. Their future counterparts $Y_{1+j},Y_1Y_{1+j}$ give the same functions at time one. The matrix of cross moments of these lists is therefore $(\langle u,A v\rangle)_{u,v}$ in this basis. It is positive definite because all eigenvalues of $A$ are strictly positive. Conditional independence across a separator gives the same rank bounds for moments as for event probabilities. This proves the dimension claims. For $n>1$ the probability of a positive next majority is strictly increasing in the current count. Changing one vote increases its next positive probability strictly and the other votes can tie with positive probability. Thus prediction varies within the positive class. The proof using \eqref{eq:memorywitness} works at every $k$ since the transition is strictly positive definite on the finite cube.
+
+For \textup{(ii)} let $P_c$ be the probability vector of the next count conditional on current count $c$. Uniformly in $c<n$ we have
+\begin{equation}\label{eq:counttv}
+                       \TV(P_c,P_{c+1})\le C_\gamma/\sqrt n .
+\end{equation}
+Indeed, the two sums can be realized with $n-1$ common Bernoulli terms and one differing term. At least half of the common terms have the same parameter, either $(1+\theta)/2$ or $(1-\theta)/2$. Convolution by the others contracts total variation. A binomial law differs from its unit translate by its maximum atom, by unimodality. This atom is $O_\gamma(n^{-1/2})$ by Stirling's bounds, handling $n=1$ separately.
+
+Partition counts by the integer
+\[
+             b_j(c)=\left\lfloor 2^j(c-n/2)/\sqrt n\right\rfloor ,
+                                    \qquad j=0,1,\ldots .
+\]
+These partitions are nested and become singletons. For each bin $B$ at level $j$ let $p_B$ be the componentwise minimum of the $P_c$ for $c\in B$. For the parent of a level-zero bin use the zero vector. By summing successive positive coordinate losses from the first count in a bin and using \eqref{eq:counttv},
+\[
+      1-\|p_B\|_1\le\sum_{c,c+1\in B}\TV(P_c,P_{c+1})\le C_\gamma 2^{-j}.
+\]
+Write $d_B=p_B-p_{\mathrm{parent}(B)}\ge0$ and $w_B=\|d_B\|_1$. For each current count $c$ the vectors $d_B$ over its successive bins telescope to $P_c$. Draw one such bin with probability $w_B$ and retain only the pair $(j,b_j(c))$. At the next step draw the new count from $d_B/w_B$, emit its majority, choose its new bin by the same rule, and discard the count. Zero weights are never used. This is an exact generator with fresh private randomness and only the indicated state across each cut.
+
+Under the stationary count law let $\pi_B=\Prob(C\in B)$. The retained state has mass $\pi_B w_B$ at bin $B$ and $w_B\le C_\gamma'2^{-j}$ at level $j$. Its entropy is the sum of
+\[
+          \sum_{j,B}\pi_B w_B\log(1/w_B)
+          \quad\text{and}\quad
+          \sum_{j,B}\pi_B w_B\log(1/\pi_B).
+\]
+The first is finite uniformly, by $x\log(1/x)\le C\sqrt x$ and $\sum_{B\text{ at level }j}\pi_B=1$. The second is at most $C_\gamma'\sum_j2^{-j}\operatorname{Ent}(b_j(C))$. Since $\Var(C)=n/4$, the integer $b_j(C)$ has variance $O(4^j+1)$, so its entropy is $O(j+1)$. For the latter bound add independent uniform noise on $[0,1]$ and use the Gaussian maximum for differential entropy at fixed variance. This proves the uniform bound.
+\end{proof}
+
+For another check on the interpretation, let the flip probability of each original vertex in a perturbation be $p$. The large-$n$ probability of a change of the majority is
+\begin{equation}\label{eq:arcsine}
+   \lim_{n\to\infty}\Prob(Y\ne Y')=
+      \frac{\arccos((1-2p)^2)}{\pi}
+       \sim \frac{\sqrt{8p}}{\pi}\qquad (p\downarrow0).
+\end{equation}
+The bivariate central limit theorem for the two sums of votes gives two centered normal variables of correlation $(1-2p)^2$. Their signs differ in two planar wedges of total angle twice the displayed arccosine, by rotational symmetry. This example illustrates the order in \cref{th:square}. At any fixed $n$ the change probability is instead a polynomial in $p$ with leading order $p$ near zero. The order of limits is essential.

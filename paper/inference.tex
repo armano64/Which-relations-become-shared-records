@@ -1,0 +1,124 @@
+\section{Inference on one cell}\label{sec:infer}
+\subsection{An additive information budget}
+In this section $P$ denotes the terminal product of the cell under consideration.
+Let $M=\E[P\mid\text{reports}]$ for a fragment, with fair input. Then
+\begin{equation}\label{eq:basic}
+ u=\E|M|,\quad z=\E\sqrt{1-M^2},\quad
+                 1-u\le z\le\sqrt{1-u^2}.
+\end{equation}
+The identities follow by substituting $M=(p_+-p_-)/(p_++p_-)$. The inequalities use the chord and concavity of $\sqrt{1-x^2}$ on $[0,1]$. A fair random tie break gives the optimal sign decision. Flipping the sign at any vertex and changing the incident reports accordingly preserves the experiment and multiplies the posterior by the resulting multiplier of $P$.
+
+\begin{lemma}[Disjoint fragments]\label{lem:disjoint}
+For disjoint fragments of a cell the signed posteriors are independent conditional on its terminal product, even though the raw reports need not be. For their individual exponents $L_i^{\rm frag}$,
+\[
+                         \sum_i L_i^{\rm frag}\le L_{\rm cell}.
+\]
+The assertions hold also when one of the fragments has no information.
+\end{lemma}
+\begin{proof}
+Write $Y=U Z$ on every edge. The pairs $(A,Z)$ are independent even of the true assignment. With an assignment fixed, multiplication of observations by the true products sends that assignment to all plus. Therefore $PM$ equals the posterior evaluated at $(A,Z)$ alone. Each fragment uses disjoint noises. Its conditional law given the assignment depends only on $P$, proving the first assertion. Each $M$ retains the full affinity of its own reports by \eqref{eq:basic} and the tower property. Affinities multiply under independent products. Discarding information increases affinity by conditional Cauchy--Schwarz. Apply this to the map from the full reports to the list of fragment posteriors.
+\end{proof}
+
+For cells in series the child terminal products are independent fair signs before conditioning on their product. The parent posterior is the product of child posteriors, since their reports factor under that prior. For parallel branches the reports are independent given the common terminal product by sign symmetry and disjoint interiors. In a chain of $a$ identical children the affinity is between $z$ and $az$, by
+\[
+ \max_i\sqrt{1-M_i^2}\le\sqrt{1-\prod_i M_i^2}\le\sum_i\sqrt{1-M_i^2}.
+\]
+Multiplication of branch affinities gives
+\begin{equation}\label{eq:series}
+       b(L_{i-1}-\log a)\le L_i\le b L_{i-1}.
+\end{equation}
+In particular $b^{-j}L_j$ is decreasing in the weak sense, is nonnegative and has a limit. Summing the losses in \eqref{eq:series} proves
+\begin{equation}\label{eq:tel}
+   0\le L_j-\tau b^j\le H_a,\qquad H_a=\frac b{b-1}\log a .
+\end{equation}
+Thus $\tau>0$ if and only if some $L_j>H_a$, equivalently $z_j\to0$. In the other regime $z_j\ge e^{-H_a}$ for all $j$. This regime may include a critical point at which a pooled observer still has nonzero limiting advantage.
+
+\subsection{From affinity to decision error}
+Write $V=\frac12\log(p_+/p_-)$, allowing infinite values, so $M=\tanh V$. For a symmetric binary experiment let $Q$ denote its \emph{tilted law}, with density $\sqrt{p_+p_-}/z$. It is supported on the overlap of the conditional laws. Equivalently it has density $\sech V/z$ relative to the mean of those laws. The variable $V$ is symmetric under $Q$ by sign reversal. On products the tilted laws factor and the half log likelihoods add. Direct integration gives
+\begin{equation}\label{eq:overlap}
+       1-u=e^{-L}\E_Q e^{-|V|},\qquad
+       \E_Q V^2\le 2(1-z)/z .
+\end{equation}
+The bound follows from $v^2\sech v\le2(1-\sech v)$, with the left side extended by zero at infinity.
+
+\begin{lemma}[Control of the likelihood on an overlap]\label{lem:tilt}
+For independent symmetric experiments about one fair sign, each with exponent at most $H$, let $C$ be the sum of the exponents and $u'$ the resulting total variation. Then
+\begin{equation}\label{eq:cost}
+              1-u'\ge\exp\bigl(-C-\sqrt{2e^H C}\bigr).
+\end{equation}
+For the full height-$m$ cell, $\E_{Q_m}V_m^2\le b^m \E_{Q_0} V_0^2$. In particular if $\tau>0$,
+\begin{equation}\label{eq:oner}
+               L_m\le-\log(1-u_m)\le L_m+O(\sqrt{L_m}) .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The tilted sum has second moment at most $2e^H C$, by \eqref{eq:overlap}, independence and centering. Apply Jensen's inequality and Cauchy--Schwarz to the expectation in \eqref{eq:overlap}.
+
+For the second assertion consider $a$ copies in series and write $X_i=\sech V_i$ under the independent mean laws. Then
+\[
+   F=\sech V_{\rm series}=\sqrt{1-\prod_i(1-X_i^2)},\qquad
+               \max_i X_i\le F\le\sum_i X_i .
+\]
+We show that $F$ under the tilt by $F$ stochastically dominates $X_1$ under the tilt by $X_1$. Put $p=\Prob(X_1\le x)$. By the upper estimate and independence,
+\[
+   \E[F\one_{\{F\le x\}}]\le a p^{a-1}\E[X_1\one_{\{X_1\le x\}}].
+\]
+On $\{\max_i X_i>x\}$ retain the first term exceeding $x$. This gives
+\[
+   \E[F\one_{\{F>x\}}]\ge(1+p+\cdots+p^{a-1})\E[X_1\one_{\{X_1>x\}}].
+\]
+Since $a p^{a-1}\le1+\cdots+p^{a-1}$, cross multiplication gives the assertion, including the endpoint cases. Thus series composition can only decrease the tilted magnitude $|V|$ in stochastic order. The parallel step adds $b$ centered independent terms under the tilt. Iteration proves the second-moment bound. Apply \eqref{eq:overlap} once more and use $L_m\ge\tau b^m$.
+\end{proof}
+
+\subsection{The cost of crossing a long network}
+Consider an arbitrary family of disjoint fragments indexed by $o$ in a height-$m$ cell. At resolution $j\le m$, write $n=a^{m-j}$ and $w=b^{m-j}$. There are $n$ cuts between successive levels of the coarse graph, each crossing $w$ height-$j$ cells. For each cut $l$ define $C_{ol}$ to be the sum over these cells of the exponents of the pieces assigned to $o$, evaluated as separate experiments on the respective cell products. Define $\bar C_o=n^{-1}\sum_l C_{ol}$.
+
+\begin{lemma}[Longitudinal cuts]\label{lem:long}
+For the total variations $u_o$ of the fragments as experiments on the height-$m$ product,
+\begin{equation}\label{eq:long}
+    \sum_o\bar C_o\le w L_j,\qquad
+    u_o\le\exp\left\{-n\exp\left(-\bar C_o-\sqrt{2e^{L_j}\bar C_o}\right)\right\}.
+\end{equation}
+For any fixed $\eta>0$ there is a finite $B_\eta$ independent of $m$ such that
+\begin{equation}\label{eq:coarsebound}
+              \#\{o:u_o\ge\eta\}\le B_\eta\, b^m/(m+1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first inequality is \cref{lem:disjoint} applied inside every coarse cell. Reveal all relative signs of the coarse vertices \emph{within} each level. The reference sign of each level remains fair and independent of the others. Their $n$ successive products are independent fair signs $X_l$ with product $P$. Within any one cut the terminal products of the cells are $X_l$ up to known factors. After correcting the signs at the cell endpoints, their reports are independent experiments on $X_l$. Indeed each interior is independent and the conditional law in a cell is the same for both endpoint assignments with the same product. Data from the other cuts concern independent signs.
+
+Let $u_{ol}$ be the total variation for $X_l$ obtained by combining reader $o$'s pieces in that cut. Total variation for the parity of independent signs multiplies by the posterior product formula. Extra information can only improve the decision. Thus
+\[
+ u_o\le\prod_l u_{ol}\le\exp\{-\textstyle\sum_l(1-u_{ol})\}.
+\]
+Use \eqref{eq:cost} with $H=L_j$ and Jensen's inequality for $x\mapsto\exp(-x-\sqrt{2e^{L_j}x})$, which is convex on $[0,\infty)$. For \eqref{eq:coarsebound} take $j=0$. For all sufficiently large $m$, $u_o\ge\eta$ forces $\bar C_o\ge m\log(a)/2$. At the remaining heights use \cref{lem:disjoint} and $z_o\le\sqrt{1-u_o^2}$, handling $\eta\ge1$ by the finiteness of $L_m$.
+\end{proof}
+
+\subsection{How to divide the data}
+Index the $b^i$ transverse rows of a height-$i$ cell recursively. Parallel branches occupy consecutive intervals and each copy in series uses the same row indices. Thus each row specifies one path and these paths partition the links.
+
+\begin{lemma}[Consecutive rows]\label{lem:strip}
+Retaining a contiguous interval of $l$ rows in a height-$i$ cell gives exponent at least
+\begin{equation}\label{eq:strip}
+                       \tau l-2b i\log a .
+\end{equation}
+One may replace $\tau$ here by $L_m/b^m$ for any $m\ge i$.
+\end{lemma}
+\begin{proof}
+A fully retained subcell of width $w'$ has exponent at least $w'L_m/b^m$ by \eqref{eq:series}. An empty one contributes zero. At a partly retained node each occupied branch is a chain with the same restriction in each copy. Passing from one copy to the chain loses at most $\log a$. Add these losses over at most $b$ branches. For the next step it suffices to track one representative of each such chain. At any transverse depth at most two subintervals are partial since only the endpoints can lie strictly inside a subinterval. This charges at most $2b\log a$ per depth.
+\end{proof}
+
+\begin{lemma}[Simultaneous allocation]\label{lem:allocate}
+Fix $q$, let $m=h-q$ and suppose $\tau>0$. There are finitely many types indexed by $i$, with fixed requirements $s_i\ge0$. If the requested multiplicities $r_i$ satisfy, for fixed $\xi>0$ and $0<\nu<1$,
+\begin{equation}\label{eq:alloc}
+      \sum_i r_i(\alpha+s_i+\xi)\log W\le(1-\nu)\tau b^m ,
+\end{equation}
+then for all sufficiently large $h$ one can allocate disjoint fragments in the cell with affinity at most $W^{-s_i-\xi/2}$ for each request of type $i$.
+\end{lemma}
+\begin{proof}
+Take modules of height $j$ with $w=b^j$ the first width at least $\log^2 W$. There are $b^m/w$ disjoint routes of modules, each containing $a^{m-j}$ modules in series. On a route use the same interval of rows in every module, of width
+\[
+             l_i=\left\lceil(\alpha+s_i+\xi)\log W/\tau\right\rceil .
+\]
+Assign whole routes to types. Type $i$ needs $\lceil r_i/\lfloor w/l_i\rfloor\rceil$ routes. Since $\max_i l_i/w=o(1)$, summing these requirements and using \eqref{eq:alloc} shows they fit. For each interval the module exponent is at least $(\alpha+s_i+\xi)\log W-O(\log\log W)$ by \cref{lem:strip}. The chain affinity is at most the sum of the module affinities and the number of modules is at most $W^\alpha$. This proves the claim.
+\end{proof}

@@ -1,0 +1,50 @@
+\subsection{A square-root law for sensitivity}
+Choose a most probable label $i=i(h)$. By \cref{lem:tightlabel} and nonconcentration, $\Var(f_i)$ is bounded below by a positive constant. For $0<u<1$ define
+\[
+        N_h(u)=\langle f_i,(I-T_u) f_i\rangle
+                =\sum_{j\ge1}(1-u^j)w_j(i).
+\]
+This is half the probability that membership in the label class changes under independent flips of probability $(1-u)/2$ at each vertex. The parameter $u$ here probes the function and need not equal the physical transition parameter $\omega$. The low-influence setting is familiar from noise stability theory \cite{moo}. We give a self-contained order estimate.
+
+\begin{theorem}[Sensitivity and spectral mass]\label{th:square}
+There are constants $c,C>0$ independent of $u,k$ such that for every fixed $0<u<1$ and integer $k\ge1$,
+\begin{align}
+ c\sqrt{1-u}&\le\liminf_h N_h(u)
+        \le\limsup_h N_h(u)\le C\sqrt{1-u},\label{eq:square}\\
+ c k^{-1/2}&\le\liminf_h\sum_{j>k}w_j(i)
+        \le\limsup_h\sum_{j>k}w_j(i)\le C k^{-1/2}.\label{eq:squaretail}
+\end{align}
+The constants may be changed between lines. The height limit is taken before any limit in noise or degree.
+\end{theorem}
+\begin{proof}
+The upper tail bound is \cref{lem:tightdegree}. It implies
+\begin{equation}\label{eq:partial}
+       \limsup_h\sum_{j\le k}j w_j(i)\le C_1\sqrt k
+\end{equation}
+by summing tails. Split $N_h(u)$ at $k=\lceil1/(1-u)\rceil$ and use $1-u^j\le j(1-u)$ on the initial range. This gives the upper bound in \eqref{eq:square}.
+
+For the lower bound set $G=T_u f_i$. For each fixed $u<1$ we claim that
+\begin{equation}\label{eq:maxjump}
+      \|\nabla G\|_2\le \frac{u}{\sqrt{1-u^2}}\ \text{pointwise},
+             \qquad \max_v|\partial_v G|\longrightarrow0
+                     \ \text{in probability as }h\to\infty .
+\end{equation}
+The first assertion was proved in \eqref{eq:grad}. For the projection $P$ of $G$ onto degrees at most $l$, \eqref{eq:bonami} and commutation with $\partial_v$ give
+\[
+  \sum_v \E|\partial_v P|^4
+      \le 9^l\sum_v\|\partial_v P\|_2^4
+      \le 9^l l\,\max_v\|\partial_v f_i\|_2^2=o(1)
+\]
+at fixed $l$, using \cref{lem:tightdegree}. The expected squared gradient norm of the remaining terms is at most $\sup_{j>l} j u^{2j}$. Let $l$ grow after $h$ to obtain \eqref{eq:maxjump}.
+
+Apply to $G$ the function equal to zero below $1/4$, one above $3/4$ and linear between. Denote the result by $B$. If $|G-f_i|<1/8$ and $\max_v|\partial_v G|<1/16$, then $B=f_i$ and every gradient of $B$ is zero there. The exceptional probability is at most $64 N_h(u)+o(1)$ since $\E|G-f_i|^2\le N_h(u)$. Everywhere $\|\nabla B\|_2\le 2/\sqrt{1-u}$. By \eqref{eq:grad},
+\[
+       \Var f_i\le 2\E|f_i-B|^2+2\Var B
+          \le \left(2+\frac{2\pi}{\sqrt{1-u}}\right)
+                                (64N_h(u)+o(1)).
+\]
+The lower variance bound gives the claimed order. Finally take $u=1-\eta/k$ with a sufficiently small fixed $\eta>0$. By \eqref{eq:partial} the contribution of $j\le k$ is at most $C_1\eta/\sqrt k$ in the limit superior. The lower bound in \eqref{eq:square} is $c\sqrt{\eta}/\sqrt k$. Subtracting proves the lower tail estimate.
+\end{proof}
+
+\subsection{No finite separator}
+Although the degree distribution is tight, it must retain mass at arbitrarily large degrees. The two-sided estimate also gives an explicit form for the dependence of \cref{th:memory}\textup{(ii)} on the separator size.

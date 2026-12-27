@@ -1,0 +1,35 @@
+\section{The most predictive widely shared bit}\label{sec:predict}
+
+In the regime of \cref{th:memory}\textup{(ii)} many very different functions can have the optimal order of readership. A further question is which of their histories is most predictable at a distance in time. Measuring this by covariance, we get an exact answer at all sufficiently long lags. Equality at \emph{one} such lag fixes the limiting law at \emph{all} lags.
+
+\begin{theorem}[Selection of a limiting dynamics]\label{th:predict}
+Use the hypotheses of \cref{th:memory}\textup{(ii)} and let the target be binary, with values $-1,1$. Let $\omega=1-2\gamma$. There is an absolute $\rho_0>0$ such that at every fixed lag $l\ge1$ with $\omega^l\le\rho_0$,
+\begin{equation}\label{eq:prediction}
+                \limsup_{h\to\infty}\Cov(Y_0,Y_l)
+                        \le \frac2\pi\arcsin(\omega^{2l}).
+\end{equation}
+The majority construction attains equality simultaneously at all these lags. If the covariance converges to the upper bound at even one such lag, then on every fixed window the law of the signs converges in total variation to that of
+\begin{equation}\label{eq:signOU}
+       \operatorname{sgn} Z_t,\qquad
+       Z_{t+1}=\omega^2 Z_t+\sqrt{1-\omega^4}\,G_{t+1},
+\end{equation}
+where $Z$ is stationary standard normal and the $G$'s are independent standard normal innovations. The same conclusion holds along any subsequence attaining the upper bound.
+\end{theorem}
+
+For a balanced sign the covariance determines the success probability for predicting a later sign by repeating the earlier one. Subtracting the squared mean in \eqref{eq:prediction} discounts agreement from bias. No balance hypothesis is needed. The limiting law in \eqref{eq:signOU} uses one continuous latent coordinate. It is compatible with the impossibility of approximating all these histories to arbitrary accuracy with a fixed number of discrete states.
+
+
+Prescribing the frequency of the two answers changes the result. Use $X_t^{(j)}$ for a vector of $j$ independent stationary standard normal autoregressions with coefficient $\omega$ at lag one. A round test of rank $j$ compares $\|X_t^{(j)}\|$ with a constant radius. For mean $\mu<0$, take the positive answer on the exterior of Gaussian measure $(1+\mu)/2$. For $\mu>0$ take the positive answer on the interior of that measure. Thus the less frequent answer is always on the exterior.
+
+\begin{theorem}[Prediction with a prescribed bias]\label{th:biased}
+Under the same hypotheses, prescribe $\E Y_0\to\mu$ for a sufficiently small fixed $|\mu|>0$ and set $\rho=\omega^l\le\rho_0$. The largest attainable limiting covariance is the largest covariance of a round test over positive integer ranks $j$. All of its optimizing ranks and their transition values are given in \cref{th:cyl}. In particular as $\mu\to0$ at fixed $\rho$ they obey
+\begin{equation}\label{eq:predictk}
+            j\mu^2\longrightarrow
+                 \frac1{9\pi}\left(2+3\,\frac{1-\rho^2}{1+\rho^2}\right)^2 .
+\end{equation}
+Along sequences attaining the optimal covariance, every subsequential limiting process is the corresponding round test on $X_t^{(j)}$ at one of these ranks. Each such process is attained. Except at the discrete transition values this determines the entire limiting law.
+\end{theorem}
+
+In particular a frequency constraint can select a finite number of underlying Gaussian coordinates even when the microscopic description grows without bound. In the balanced limit the centered sum of their squares becomes a single Gaussian process with coefficient $\omega^2$. We make no claim of minimality among arbitrary measurable representations by real latent variables. The rank here refers to independent Gaussian coordinates with a specified transition.
+
+\input{cubeprocess}

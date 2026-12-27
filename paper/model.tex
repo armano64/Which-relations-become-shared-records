@@ -1,0 +1,108 @@
+\section{Model and main theorem}\label{sec:model}
+\subsection{The experiment}
+Fix integers $a,b\ge2$. Start from one edge with distinct endpoints $s,t$. Replace every edge by $b$ parallel chains, each with $a$ edges and new internal vertices. Repeat $h$ times to obtain $H_h=(V_h,E_h)$. We call $H_q$ for $0\le q\le h$ the \emph{depth-$q$ skeleton}. Each of its edges stands for a height-$(h-q)$ cell with its own internal vertices. The generation of a vertex is the first depth at which it appears. In particular the two terminals have generation zero. Set
+\[
+              W=b^h,\qquad D=a^h,\qquad \alpha=\log a/\log b .
+\]
+There are $DW$ physical links. Levels can be assigned from $0$ to $D$ with each link between adjacent levels and $W$ links across every successive cut. There are $W$ edge-disjoint paths of length $D$ between the terminals. Both facts follow by induction, matching equally indexed paths in series and keeping different branches separate. In the depth-$q$ skeleton, each terminal has degree $b^q$ and a vertex of generation $k\ge1$ has degree $2b^{q-k}$.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=.92cm,y=.89cm]
+\foreach \sx/\num in {0.05/0,5.4/1,10.75/2}{
+ \begin{scope}[xshift=.92*\sx cm]
+ \coordinate (a) at (.51,2.4);
+ \coordinate (b) at (4.68,2.4);
+ \coordinate (c) at (2.595,3.45);
+ \coordinate (d) at (2.595,1.35);
+ \ifnum\num=0
+  \draw[thick,teal] (a)--(b);
+ \else
+  \foreach \i/\j/\co in {a/c/teal,c/b/teal,a/d/rust,d/b/rust}{
+   \ifnum\num=1
+    \draw[thick,\co] (\i)--(\j);
+   \else
+    \coordinate (u) at ($(\i)!.5!(\j)+(0,.39)$);
+    \coordinate (v) at ($(\i)!.5!(\j)+(0,-.39)$);
+    \draw[thick,\co] (\i)--(u)--(\j)--(v)--cycle;
+    \fill[\co] (u)circle(1.5pt) (v)circle(1.5pt);
+   \fi}
+  \fill[ink] (c)circle(2pt) (d)circle(2pt);
+ \fi
+ \fill[ink] (a)circle(3pt) (b)circle(3pt);
+ \node[left,ink] at (a) {$s$};
+ \node[right,ink] at (b) {$t$};
+ \node[ink] at (2.595,.60){$H_{\num}$};
+ \end{scope}}
+\end{tikzpicture}
+\caption{The square case $a=b=2$. All older vertices persist. Each edge of $H_1$ is replaced by a four-link cell in $H_2$. The two colors show a possible division of the data between two readers.}
+\label{fig:graph}
+\end{figure}
+
+Give the vertices independent fair signs $\sigma_v$. The product on edge $e=uv$ is $U_e=\sigma_u\sigma_v$. This edge samples a reliability $A_e\in[0,1]$ from a common law $\mu$ and reports $(A_e,Y_e)$, with
+\begin{equation}\label{eq:noise}
+      \Prob(Y_e=y\mid A_e,\sigma)=(1+y A_e U_e)/2,\qquad y=\pm1.
+\end{equation}
+Reliabilities and sign noises $Y_eU_e$ are independent across edges and jointly independent of $\sigma$. An input law charging one is permitted. We exclude the identically perfect instrument except where explicitly stated.
+
+Write $P=\sigma_s\sigma_t$. For an arbitrary subset of a cell's reports, called a \emph{fragment}, let $p_\pm$ denote the report densities conditional on the cell product, relative to their sum. Define
+\[
+ u=\tfrac12\int|p_+-p_-|,\quad z=\int\sqrt{p_+p_-},\quad L=-\log z .
+\]
+These are total variation, Bhattacharyya affinity and the negative logarithm of affinity. Density notation also applies to general outcome spaces with the indicated dominating measure understood. Use subscripts $j$ for full height-$j$ cells. The order parameter is
+\begin{equation}\label{eq:tau}
+              \tau=\lim_{j\to\infty} b^{-j} L_j,\qquad
+              L_0=-\log\int\sqrt{1-x^2}\,\mu(\dd x)<\infty .
+\end{equation}
+The limit and its error bound are proved in \cref{sec:infer}. We call $\tau>0$ the ordered regime.
+
+\subsection{What a reader must do}
+A target $f_h$ is any function of the signs with values in a finite set, which may grow with $h$. At each of $T\ge1$ times a new configuration is drawn. The default prior is independent uniform configurations. More generally we allow any stationary, uniform-preserving Markov transition of the form
+\begin{equation}\label{eq:refresh}
+        K_h(\sigma,\cdot)=p\,U_h+(1-p)\,K'_h(\sigma,\cdot),
+             \qquad 0<p\le1,
+\end{equation}
+where $U_h$ is uniform and $p$ is bounded away from zero independently of $h$. The residual kernel preserves $U_h$. All measurement noise is fresh. The assumption is a uniform probability of complete refreshment. It is stronger than mixing at an unspecified rate.
+
+For each time, give each reader a fixed set of physical reports. At that time the sets must be disjoint. The allocation can vary in advance with time. There is no data-dependent routing. Inside its own fragment a reader may use the entire record across all times. The answer is a string of $T$ target values. No reader can communicate. The converses allow any joint response kernel with each reader's marginal depending only on its own data. This includes shared randomness and entanglement independent of the system. These marginal conditions alone are weaker than full no signalling for three or more parties.
+
+Let $R_\delta(f_h)$ be the maximum number of readers meeting one of the following two criteria with tolerance $0<\epsilon\le\epsilon_0<1/2$.
+\begin{itemize}
+\item For $\delta=0$ each reader must be correct on its entire string with probability at least $1-\epsilon$.
+\item For $\delta=1$ all readers must be correct on all entries together with probability at least $1-\epsilon$.
+\end{itemize}
+The \emph{average} criterion uses the prior just specified. The \emph{uniform} criterion requires the same bound conditional on every deterministic trajectory of signs and hence does not need a prior. In the uniform case the converse may test the protocol against any randomized input. A deterministic allocation is important in the individual criterion. A lottery over allocations can sacrifice some readers at random and then average over their identities.
+
+\subsection{Maximizers and their stability}
+Assume
+\begin{equation}\label{eq:scale}
+     \beta=\lim_{h\to\infty}\frac{\log(T/\epsilon)}{\log W}<\infty,\qquad
+     \lambda=\beta+\delta,\qquad
+     \opt=\frac{\tau W}{(\alpha+\lambda)\log W}.
+\end{equation}
+Throughout, a target sequence is \emph{nonconcentrating} if for some $\zeta>0$ and all sufficiently large $h$,
+$\max_z\Prob_{U_h}(f_h=z)\le1-\zeta$. A parity is a product $\chi_S=\prod_{v\in S}\sigma_v$. For a nonconstant parity we permit an arbitrary injective relabeling of its two values.
+
+\begin{theorem}[Selection of the most widely readable variables]\label{th:main}
+For the average criterion take $\epsilon\to0$ and nonconcentrating targets. For the uniform criterion it suffices that each target be nonconstant, with $\epsilon$ bounded above by $\epsilon_0$ as above.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $\tau=0$, no nonconcentrating sequence can be recovered with vanishing average error, even with one reader receiving every report. If $\tau>0$, the following statements hold.
+\item For either criterion, $\limsup R_\delta(f_h)/\opt\le1$. The terminal product always attains the limit one.
+\item If $b\ge3$, the only maximizing parity is $P$. If $b=2$, the maximizing parities are precisely the products of nonempty even subsets of the vertices of the first cycle $H_1$. Each attains the limit one.
+\item Put
+\begin{equation}\label{eq:gap}
+     \rho=\begin{cases}
+      2/b,& b\ge3,\\[2pt]
+      \displaystyle\max\left\{\frac34,\frac{\alpha+\lambda}{2\alpha+\lambda}\right\},
+             & b=2 .
+     \end{cases}
+\end{equation}
+If $\liminf R_\delta(f_h)/\opt>\rho$, then for every sufficiently large $h$ one of the maximizing parities, after relabeling, is equal to $f_h$ in the uniform case and differs from $f_h$ on a set of $U_h$-probability at most $O(\epsilon/T)$ in the average case. The constant $\rho$ is attained by a fixed coarse target outside the maximizing family.
+\end{enumerate}
+\end{theorem}
+
+The assertion about approximation is necessary. Changing a target on one extremely rare configuration need not affect an average guarantee. We give a stronger structural result for all targets with reader counts of order $W/\log W$, as well as an exact formula for each fixed coarse target. All leading constants are achieved by classical processing with no shared resources.
+
+\begin{remark}
+For perfect microscopic reporting a terminal product supports exactly $W$ readers for one or any number of uses under the uniform criterion. Edge-disjoint paths suffice. A set without a path is unchanged by flipping the component of the first terminal, so cannot have positive advantage on that product under the uniform sign law. This also proves that any fewer than $D$ physical reports reveal exactly zero about $P$ with any reliability law. The assumption $L_0<\infty$ is essential to \eqref{eq:scale}.
+\end{remark}

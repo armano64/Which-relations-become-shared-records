@@ -1,0 +1,62 @@
+\section{Can local tests decide the phase?}\label{sec:diagnosis}
+Suppose the link instrument itself has to be characterized. The complete law $\mu$ determines the order parameter. Exact expectations of prescribed local tests can provide much less information, even without sampling error.
+
+Call a law \emph{critical} if $L_h$ tends neither to zero nor to infinity. Such laws exist. For example a square network of erasure links has a nontrivial fixed erasure probability $(3-\sqrt5)/2$ under the recursion in \cref{sec:million}.
+
+\begin{theorem}[Finite calibration]\label{th:phase}
+Fix $a,b\ge2$ and any finite list of $m$ bounded Borel functions, each applied to a fixed finite number of independent draws from $\mu$. There are two finitely supported laws strictly below reliability one which agree on all $m$ expectations. For one, $L_h\to0$ and $F_{\rm opt}\to1$ for the terminal product. For the other, $\tau>0$ and $F_{\rm opt}\to1/2$. Both laws can be taken in any prescribed weak neighborhood of any critical law and arbitrarily close to one another in total variation.
+\end{theorem}
+
+A finite subnetwork experiment fits this formulation by averaging over its signs, noises and any randomization conditional on its reliabilities. The tests are fixed before the pair is chosen. The theorem allows the pair to depend on the entire test list. The proof in Appendices~\ref{sec:calibration}--\ref{sec:independent} establishes a more detailed statement. Small changes of a law can independently move arbitrarily many transition locations under different calibrations. Agreement on all the specified statistics is then obtained by a finite-dimensional topological argument.
+
+\subsection{An explicit pair with five matching statistics}
+We give a separate finite calculation for a square network. Write $q_j=\E M_j^2$ for the full posterior mean square.
+Let $a_i=\tanh t_i$, where
+\[
+      (t_0,\ldots,t_6)=(0,1/2,3/4,3/2,15/8,25/8,\infty).
+\]
+Set $h_2(x)=-x\log x-(1-x)\log(1-x)$ by continuity and use the unique solution of
+\[
+ \sum_{i=0}^6\alpha_i
+ \begin{pmatrix}1\\a_i\\a_i^2\\a_i^4\\ \sqrt{1-a_i^2}\\ h_2((1+a_i)/2)\end{pmatrix}
+       =0,\qquad \sum_{i\ {\rm even}}\alpha_i=1.
+\]
+The determinant lies in $(-3.133,-3.132)\cdot10^{-5}$ and $(-1)^i\alpha_i>0$. Let $\nu_0,\nu_1$ be respectively the positive and negative parts of $\sum_i\alpha_i\delta_{a_i}$, each a probability. Set $\sigma_i=\frac34\nu_i+\frac{303}{1600}\delta_0+\frac{97}{1600}\delta_1$.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & $\sigma_0$ & $\sigma_1$\\ \midrule
+Single-link decision accuracy & .860320784045 & .860320784045\\
+Second moment & .660737024907 & .660737024907\\
+Fourth moment & .580855214726 & .580855214726\\
+Single-link affinity & .470898422076 & .470898422076\\
+Information in bits & .612776027178 & .612776027178\\ \midrule
+Certified decision bound & $q_{19}>.87$ & $q_{16}<.60$\\
+Limiting entanglement fidelity & $1/2$ & $1$\\
+Reader count for $P$ at fixed $T,\epsilon$ & unbounded & eventually zero\\
+\bottomrule
+\end{tabular}
+\end{center}
+The five equalities are exact by the linear system. Displayed decimals are rounded. This example allows a perfect atom, while \cref{th:phase} permits excluding it.
+
+\paragraph{Why these finite bounds decide the phase.}
+For two symmetric experiments in parallel with squared magnitudes $x,y$, the conditional second moment of the combined posterior is $1-(1-x)(1-y)/(1-xy)$, extended continuously at $(1,1)$. This follows by splitting according to agreement of the signs. Since a series pair multiplies the magnitudes, $q_{j+1}\le1-(1-q_j^2)^2$. Thus $q_j<(\sqrt5-1)/2$ forces $q_h\to0$. Also $z_{j+1}\le(2z_j-z_j^2)^2$ by $\sqrt{x^2+y^2-x^2y^2}\le x+y-xy$ applied to the conditional affinities in series. Thus $z_j<(3-\sqrt5)/2$ forces $z_h\to0$, in particular if $q_j>.87$ since $z_j\le\sqrt{1-q_j}$. In both arguments the scalar upper recursion decreases to zero below its interior fixed point.
+
+\paragraph{Reproducible integer bounds.}
+The calculation uses comparisons of experiments under data processing. Replace a distribution of reliability magnitudes in a bin by its conditional mean to obtain a less informative experiment. Just forget the magnitude within the bin and keep the sign. To obtain a more informative experiment, spread each magnitude to the two endpoints of its bin with the same mean. The original experiment can be simulated by drawing the original magnitude conditional on the new endpoint and keeping the sign, since sign probabilities are affine in the reliability. Both comparisons persist under independent composition and the expected squared posterior is monotone by conditional Jensen.
+
+The following details specify the computation in \texttt{src/bounds\_pair.py}.
+\begin{enumerate}
+\item Enclose the initial linear system with interval arithmetic, rounding every endpoint out to a multiple of $2^{-256}$. For $0\le t\le25/8$, approximate $e^t$ by the sum through degree $128$ and bound the positive tail by the last included term. Use $h_2((1+\tanh t)/2)=t+\log(1+e^{-2t})-t\tanh t$. Compute $\log(1+x)=2\atanh(x/(2+x))$ for $0\le x\le1$ with the first $100$ terms, bounding the remaining $\atanh$ series by twice the next power of its argument. Use the exact limiting column at infinity. Interval elimination gives the determinant and signs above.
+\item Use denominator $10^{14}$ for both magnitudes and masses. For $\sigma_0$ round magnitudes down and for $\sigma_1$ round them up. Round masses down in both cases, putting the remainder at zero for the first and at one for the second. Moving a reliability down is attainable by extra random flips, and moving it up gives a more informative experiment.
+\item At each height perform one series operation, then one parallel operation. For magnitudes $u,v$ the first gives $uv$. The second gives $(u+v)/(1+uv)$ and $|u-v|/(1-uv)$ with probabilities $(1+uv)/2$ and $(1-uv)/2$, omitting terms of zero weight. After \emph{each} operation use $128$ bins with endpoints $1-(1-i/128)^2$, assigning internal endpoints to the bin on their right. Accumulate the exact mass and first moment in each bin. Use the conditional mean for the lower experiment and the endpoint split for the upper one. Round as in step two.
+\end{enumerate}
+With denominator $10^{42}$ for the final second moments, the exact lower numerator at height $19$ and upper numerator at height $16$ are respectively
+\[
+ \begin{array}{r}
+ 871594915523933720109485406904270044028840\\
+ 596105680622729133475348353385925292968750 .
+ \end{array}
+\]
+The comparison proves the strict inequalities used in the table. The general result \cref{th:phase} uses no numerical computation.

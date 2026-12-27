@@ -1,0 +1,34 @@
+By \eqref{eq:squaretail} there is a fixed integer $L\ge2$ such that for each fixed $k\ge1$ and all sufficiently large $h$,
+\[
+                \sum_{k<j\le Lk} w_j(i)\ge c_2/\sqrt k .
+\]
+Indeed choose $C/\sqrt L<c/2$ there. Take $k=1,L,\ldots,L^l$ and select one degree $j_t$ in each interval with $w_{j_t}(i)\ge c_3 L^{-3l/2}$ for $0\le t\le l$. The $l+1$ nodes $z_t=\omega^{j_t}$ are distinct, at least $\omega^{L^{l+1}}$, with pairwise separation at least $(1-\omega)\omega^{L^{l+1}}$. The terms of \eqref{eq:hankel} from these nodes alone form the positive matrix
+\[
+      V\operatorname{diag}\bigl(z_t w_{j_t}(i)\bigr)V^\top,\qquad
+                        V_{pt}=z_t^p .
+\]
+All remaining terms are positive semidefinite. By the Vandermonde determinant formula and $\|V\|\le l+1$, the least singular value of $V$ is at least
+\[
+                 \frac{\bigl[(1-\omega)\omega^{L^{l+1}}\bigr]^{l(l+1)/2}}
+                            {(l+1)^l}.
+\]
+Consequently $\lambda_{\min}(K)/(l+1)\ge \exp(-A_1 A_2^l)$ with fixed $A_1>0,A_2>1$ independent of $l$, for all sufficiently large heights depending on $l$.
+
+A law with a separator of size $l$ gives a matrix of rank at most $l$ by conditioning on the separator and adding rank-one matrices. The entrywise error is at most the total variation distance of the window laws, so the operator norm error is at most $l+1$ times that distance. Apply the two matrices to a unit null vector of the latter matrix. This proves \textup{(ii)} with $\delta_l=\exp(-A_1 A_2^l)$.
+\end{proof}
+
+There is an alternative finite certificate for this step. Let $V_{pt}=z_t^p$ as above, let $b_0$ be a positive lower bound on the selected weights $z_t w_{j_t}(i)$ and put $C_V=1+\sum_{p,t}|(V^{-1})_{pt}|$. If a matrix $B$ of rank at most $l$ approximates $K$ entrywise to within $e$, take any nonzero $v$ with $Bv=0$. Then
+\[
+      b_0\|V^\top v\|_2^2\le v^\top(K-B)v\le e\|v\|_1^2
+                                \le e C_V^2\|V^\top v\|_2^2 .
+\]
+Thus $e\ge b_0/C_V^2>0$. Only finitely many choices of the selected degrees occur at fixed $l$. This version, including uniformity over finite choices, is the one formalized in \texttt{Hankel.lean}.
+
+\begin{corollary}[A quantum memory bound]\label{cor:qmemory}
+Suppose all influence of the past on the future has to pass through a quantum memory of Hilbert space dimension $D$, with no other correlated resource across the cut. For each fixed $D$ and all sufficiently large heights, such a model has error at least $\exp(-A_1 A_2^{D^2})$ in total variation on $[-D^2,D^2+1]$ in the regime of \cref{th:memory}\textup{(ii)}.
+\end{corollary}
+\begin{proof}
+For each past event there is a subnormalized density matrix $\rho_p$ at the cut obtained by summing over its past histories. Each future event defines an effect $E_q$ on that memory. The joint probabilities are $\tr(\rho_p E_q)$. The real space of Hermitian $D$ by $D$ matrices has dimension $D^2$, so the probability matrix has rank at most $D^2$. Apply the preceding singular value bound with $l=D^2$. See also \cite{qmemory} for spectral constraints on quantum generators.
+\end{proof}
+
+The distinction here is between the dimension of a memory and the number of time steps observed. The bound on the error can be very small. It rules out a dimension bound independent of the desired precision, even if the device is allowed to change with the height.

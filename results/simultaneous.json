@@ -1,0 +1,5 @@
+{
+  "two_bit_certificate": "every transformed matrix and bonus coefficient agrees symbolically",
+  "finite_sweep": "exhaustive deterministic checks on a rational grid agree",
+  "exact_example": "1325/4802"
+}

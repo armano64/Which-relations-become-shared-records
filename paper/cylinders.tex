@@ -1,0 +1,93 @@
+\subsection{Rounding the spectrum of a competitor}
+
+\begin{lemma}[A bound for arbitrary competitors]\label{lem:roundbound}
+Under the preceding smallness assumptions and for $W_g,\rho>0$ sufficiently small (also allowing $W_g=0$),
+\begin{equation}\label{eq:roundbound}
+ \frac{\mathcal S_*-\mathcal S_\rho(F)}{2c_G^2 z}
+     \ge c W_g-C(D+z)G+
+  \begin{cases}
+      2d+\frac59\big((s-A)^2-(\theta-A)^2\big) &\text{(fixed)},\\
+      \frac23 w_4 &\text{(free)} .
+  \end{cases}
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \cref{lem:quadcompare} and orthogonality, the difference of the threshold terms is
+\[
+          \mathcal S_\rho(F_0)-\mathcal S_*
+            =2c_G z(L-L_*)+O\big(z(D^2+z)G\big).
+\]
+Indeed the squared residual in \eqref{eq:quad2} is $O(D^2G)$ and both first moments differ from $c_G$ by $O(r^2)$. Use \cref{lem:momentexp} and, in the free case, $v^2\le w_4/2$.
+
+The cross term uses that $F_0$ is even. In pairing against $g$, replace $H_*(0,q')$ in \eqref{eq:quadcros} by $H_*(z,m)$. The two quantities are constant, and $\E g=0$ in the fixed-mean case. In the free case both quantities vanish. The sign of $g$ opposes that of $Q-m$ wherever $g\ne0$. The reference slope on $[-2,2]$, monotonicity and $|m|\le1$ give
+\[
+        \langle g,(T_\rho-P_0)F_0\rangle
+            \le -c z W_g+C z(D+z)\sqrt{G W_g}.
+\]
+The component of $P_2g$ in direction $Q$ has magnitude $\E[|g||Q-m|]$, at most $W_g+C W_g^{3/4}$ by H\"older on $|Q-m|>1$. Its perpendicular component is the negative of that of $P_2F_0$, by the definition of $Q$. The degrees above two contribute at most $C\rho^3\|T_{1/4}g\|_2^2$ for $\rho\le1/16$. Hence by \cref{lem:margin},
+\[
+            \mathcal S_\rho(g)\le C z(W_g^{3/2}+D^2G+\rho W_g).
+\]
+Sum the bounds, with the cross term counted twice. Use $2\sqrt{G W_g}\le G+W_g$ and decrease the cutoffs to obtain \eqref{eq:roundbound}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:gauss}]
+If $P_2F=0$, then $\mathcal S_\rho(F)\le\rho^3$, which suffices. Otherwise use the free comparison. By \cref{lem:gal},
+\begin{equation}\label{eq:secondgap}
+       \|P_2F\|_2=\E[F Q]=\E|Q|-\E[|g||Q|]\le c_G-c\kappa^2-W_g .
+\end{equation}
+If $\kappa$ or $W_g$ exceeds a fixed small positive cutoff, \eqref{eq:gdeficit} follows for sufficiently small $\rho_0$ from $\mathcal S_\rho(F)\le z\|P_2F\|_2^2+\rho^3$. Otherwise use \eqref{eq:roundbound} with $G=w_4$. The dimension bound follows from $\kappa^2\ge1/(4n)$ by Cauchy--Schwarz. For sharpness, balls of measure half give the limit $B(\rho)$. Indeed the pair of centered normalized sums of squares converges to a Gaussian pair with correlation $\rho^2$ by the central limit theorem, and the standardized median tends to zero.
+\end{proof}
+
+\begin{proposition}[Reduction to round cylinders]\label{prop:exactround}
+For $n$ sufficiently large, $|\mu|$ and $\rho>0$ sufficiently small, all uniformly, the largest value among the cylinders \eqref{eq:roundcyl} bounds $\mathcal S_\rho(F)$ for every $|F|\le1$ with mean $\mu$, with equality only for maximizing cylinders. In addition, for some absolute $c_0,c_1>0$, if $0<|\mu|$ is in this range, $n\ge|\mu|^{-2}$ and $\mathcal S_\rho(F)$ is within $c_0 z\mu^2$ below the largest cylinder value, one can choose a comparison cylinder with $|\theta|\asymp|\mu|$ such that
+\begin{equation}\label{eq:quantclose}
+             \mathcal S_*-\mathcal S_\rho(F)
+                         \ge c_1 z(W_g+G).
+\end{equation}
+\end{proposition}
+\begin{proof}
+By changing the sign of $F$ assume $\mu\le0$, so $A=-3\mu/(5c_G)\ge0$. We prove both assertions by contradiction along sequences with $n\to\infty$, $\mu\to0$ and $\rho\downarrow0$. For the first, take a competitor as good as the largest cylinder but not itself a maximizing cylinder. For the second take an error $o(z\mu^2)$ from below and assume no conclusion \eqref{eq:quantclose} with a fixed sufficiently small constant and, say, $A/2\le\theta\le2A$. Such sequences exist if no uniform cutoffs and constants suffice, by letting the cutoffs for $\rho,|\mu|,1/n$ and in the second case $c_0$ tend to zero. We will obtain an absolute positive constant in the second case.
+
+In both situations $\mathcal S_\rho(F)/z\ge c_G^2-o(1)$ by testing the full-dimensional cylinder and using its central limit theorem in degree two. Thus $\|P_2F\|_2\to c_G$, by the bound on higher degrees and \cref{lem:gal}. By \eqref{eq:secondgap}, $\kappa\to0$ and the weighted error from the zero threshold tends to zero. The prescribed threshold $m$ also tends to zero, by the central limit theorem for $Q$ since $\max_i|\lambda_i|\to0$. Hence $W_g\to0$ with the prescribed threshold. All uses below of \eqref{eq:roundbound} have $|\mu|\le4r$, as follows from the choices of $\theta$.
+
+\emph{First comparison.} Write $b=b_n$. If $A\ge b$, choose the closest $\theta=b_j$ to $A$. Then $|\theta-A|=O(A^3)$ by the spacing. In \eqref{eq:roundbound}, $G\le C(\kappa^2+A^2)$ and $\kappa^2=d+s^2/2$. Thus
+\[
+             d+(s-A)^2\le o(1)(d+s^2+A^2)+O(A^6),
+\]
+including the allowed $o(\mu^2)$ error in the second situation. Consequently $s/A\to1$ and $d=o(A^2)$.
+
+If $0\le A\le b$, take $\theta=b$ first. This case occurs only in the first situation since $n\ge|\mu|^{-2}$ implies $b\le|\mu|/\sqrt2<A$ for $\mu\ne0$. Write $x=|s|$. Cauchy--Schwarz gives $\kappa^2\ge b^2/2$, so $2d\ge b^2-x^2$. Hence
+\begin{align*}
+  2d+\tfrac59\big((s-A)^2-(b-A)^2\big)
+     &\ge 2d+\tfrac59(x-b)(x+b-2A)+\tfrac{10}9 A(x-s)\\
+     &\ge c\big(d+(x-b)^2+A(x-s)\big).
+\end{align*}
+For $x\ge b$ use $x+b-2A\ge x-b$. For $x<b$ the possibly negative term is no worse than $-\tfrac59(b^2-x^2)$, and $(x-b)^2\le2d$. Since $G\le C(\kappa^2+b^2)$, it follows that $d=o(b^2)$ and $x/b\to1$. Passing to a subsequence, let $A/b\to t\in[0,1]$. If $t>0$ then eventually $s>0$.
+
+\emph{The dimension constraint is active.} Suppose $A\le b$ and $t<1$. Choose $\theta=\operatorname{sgn}(s)b$, with every coordinate active. Then
+\begin{equation}\label{eq:fullrankgap}
+             G\le C\big(d+(x^2-b^2)_+\big).
+\end{equation}
+In fact $(y^2+\theta^2)(y-\theta)^2\le C\{y^2(y-\theta)^2+(y^2-\theta^2)^2\}$. Summing gives a bound by a constant times
+\[
+                       d+(x-b)^2/2+d+(x^2-b^2)/2.
+\]
+This proves \eqref{eq:fullrankgap}. The leading expression $2d+\tfrac59((s-A)^2-(\theta-A)^2)$ is at least $c_t(d+(x^2-b^2)_+)$ for large indices. For $x\ge b$ use $2A/(x+b)\le(1+t)/2$ eventually. For $x<b$ use $b^2-x^2\le2d$, noting that if $s<0$ then $A/b\to0$. Thus \eqref{eq:roundbound} forces $G=W_g=0$, a contradiction.
+
+\emph{A rank chosen from the spectrum.} The remaining cases have $s/A\to1$, $s>0$ and $d=o(s^2)$. Assign each $\lambda_i$ to the nearer of $0,s$, using either choice for ties. Let $I$ be those assigned to $s$. Since
+\[
+  \sum_i(\lambda_i^2+s^2)(\lambda_i-s\one_{\{i\in I\}})^2
+                              \le C\sum_i\lambda_i^2(\lambda_i-s)^2=C d ,
+\]
+we have $\|\lambda-s\one_I\|_2\le C\sqrt d/s=o(1)$. The pointwise inequality uses that the larger squared distance to $0,s$ dominates $\lambda_i^2+s^2$ up to an absolute factor. Thus $j=|I|$ is positive and $\theta=b_j\sim s$, with $|\theta-s|\le C\sqrt d$ by the norm comparison. Replacing $s$ by $\theta$ in the last sum costs at most a constant factor and an additive $O(d)$, since $\sum_{i\in I}(\lambda_i^2+\theta^2)\le1$. Hence $G\le C d$. By the cubic bound in \cref{lem:pows},
+\[
+                    |s-\theta|\le C G/r\le C' d/s .
+\]
+It follows that
+\[
+             |(s-A)^2-(\theta-A)^2|
+                 \le (C'd/s)(|s-A|+|\theta-A|)=o(1)d .
+\]
+By \eqref{eq:roundbound}, $\mathcal S_*-\mathcal S_\rho(F)\ge c_1 z(W_g+G)$ for an absolute $c_1>0$. This contradicts the second type of sequence. In the first type $G=W_g=0$, so $Q=Q_\theta$ and $F=F_*$ almost everywhere since the threshold has probability zero. This contradicts the choice of competitor and finishes the proof.
+\end{proof}

@@ -1,0 +1,44 @@
+{
+  "million": {
+    "module_erasure": 6.540562087554003e-15,
+    "joint_failure_bound": 3.3487677888276495e-06,
+    "coherence_less_than": "1e-434"
+  },
+  "masks": {
+    "mixed": {
+      "raw_dependent_given_input": true,
+      "u": [
+        "11/16",
+        "49/72"
+      ],
+      "joint_success_bound": "1691/2304"
+    },
+    "three_readers": {
+      "raw_dependent_given_input": true,
+      "u": [
+        "39/100",
+        "11/16",
+        "49/72"
+      ],
+      "joint_success_bound": "45407/76800"
+    },
+    "nonpath": {
+      "raw_dependent_given_input": true,
+      "u": [
+        "39/100",
+        "49/72",
+        "0"
+      ],
+      "joint_success_bound": "1/2"
+    },
+    "binary_game": {
+      "best_joint": "69/128",
+      "mask_bound": "39/64"
+    }
+  },
+  "qubit": {
+    "recovered_coherence": 0.6060915267313264,
+    "entanglement_fidelity": 0.8030457633656635,
+    "max_random_excess_clipped": 0.0
+  }
+}

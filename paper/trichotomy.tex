@@ -1,0 +1,39 @@
+\subsection{Why two snapshots suffice at criticality}
+
+We now relate the temporal result to the geometry of the single-snapshot transition. We use the critical response estimate \eqref{eq:open} in the appendix. Its proof is independent of the temporal analysis. A \emph{critical} law is one for which $L_j$ tends neither to zero nor to infinity. As shown in \cref{sec:sharp}, the squared posterior means of its full cells stay in a fixed interval $[\epsilon_1,1-\epsilon_1]$ with $\epsilon_1>0$ depending only on $a,b$.
+
+\begin{lemma}[Doubling a critical comparison]\label{lem:double}
+Give every link two independent reports of the same true product, with the same critical instrument. After a bounded number of replacements the terminal product can be estimated with error at most $\delta_0/2$ from \cref{lem:robust}. The bound on the number of replacements is uniform over critical instruments.
+\end{lemma}
+\begin{proof}
+For a link product of prior mean $v$, $|v|<1$, denote by $g_1(v)$ the gain in squared projection of that product from one report, and by $g_2(v)$ the gain from both. By \eqref{eq:singleprojection},
+\[
+                 g_1(v)=(1-v^2)^2\E\frac{A^2}{1-v^2A^2}.
+\]
+With probability bounded below the first reliability is at most some fixed $c<1$, since $\E A^2\le1-\epsilon_1$. On this event the updated mean $v'=(v+Y A)/(1+vY A)$ has $1-v'^2$ within fixed factors of $1-v^2$. The formula for $g_1$ gives $g_1(v')\ge c' g_1(v)$ there, since
+$1-v^2 A^2=1-A^2+A^2(1-v^2)$. In particular $g_2-g_1\ge c''g_2$ uniformly. The statement includes laws with mass at perfect reliability. When $|v|=1$, both gains vanish.
+
+At every link choose the two-report experiment with probability $t$ and the one-report experiment otherwise, revealing the choice. Let $Q_N(t)$ be the squared posterior mean averaged over the resulting height-$N$ experiment. The derivative in $t$ sums the gains from replacing a single one-report link by a double one. Conditional on the data off that link, the gains for the terminal product equal those for the link product multiplied by the squared regression coefficient of the former on the latter. Thus each derivative contribution is at least $c''$ times the loss from erasing the current mixture at that link. The experiment can be compressed to its posterior as in \cref{sec:sharp}. By \eqref{eq:open} at zero dilution,
+\[
+      Q_N'(t)\ge c''(1+\kappa)^N Q_N(t)(1-Q_N(t))
+\]
+whenever all intermediate squared posterior means are in the interval of \eqref{eq:interior}. Every intermediate mean is at least its critical value at $t=0$, by monotonicity. If at $t=1$ none up to height $N$ had exceeded the upper end of the interval, integrating this lower bound would give a change larger than one for $N$ sufficiently large. Hence at some uniformly bounded height the doubled instrument enters the upper basin. The uniform affinity iteration \eqref{eq:small} then gives the claimed error in a bounded number of further steps.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:trichotomy}]
+Extra independent flips at each vertex simulate faster turnover. Starting the extra signs at $+1$, multiply each reported sign by their product on its link. The first target is unchanged and the restriction on observations is preserved. This proves monotonicity. The assertion for $\tau>0$ and impossibility of $K_*=1$ when $\tau=0$ follow from \eqref{eq:tel}.
+
+In the critical case the effective single-snapshot instrument of a height-$j$ cell is itself critical for every $j$. In a skeleton of the bounded height from \cref{lem:double}, use such a cell for each link and observe it twice. If given all increments at the skeleton vertices, we can correct the second product in each cell to the first one. The signed posteriors oriented by their true products depend only on fresh sensor noises as in \cref{lem:disjoint}. Thus we have exactly the doubled experiment of that lemma, despite the correlated interior signs. For fixed $\omega>0$ use \eqref{eq:orient} to estimate the increments at this finite number of vertices from $b^j$ incident links per vertex. The probability of any error tends to zero with $j$. By a union bound and \cref{lem:robust}, $K_*\le2$.
+
+It remains to treat $L_j\to0$. For $a\le b$ the upper bounds as $\omega\downarrow0$ follow by independently erasing enough reports to have a small fixed $\xi>0$ and applying \cref{th:weak}. We give a comparison for the lower bounds and for $a>b$.
+
+Fix a sufficiently small $p>0$ for version (B) of \cref{lem:slabs}. Choose a fixed height $j_0$ whose effective instrument has mean squared reliability at most $p/4$, possible by \eqref{eq:basic}. Use a skeleton with these cells. In the independent-sign representation of \cref{lem:bond}, first replace only the temporal comparisons by perfect reveals with probability $\omega^2$. For a cell and a transition, mark the transition if \emph{any} temporal bond in the interior of that cell is open. The marks are independent with probabilities at most $|V_{j_0}|\omega^2$. The temporal bonds at skeleton vertices are independent of the marks.
+
+At both times incident to any mark reveal every spatial comparison of the corresponding cell perfectly. This gives, for that mark, one connection joining the four points at the two terminals and the two times. At all other cell-times the interior is independent of other data given the current endpoints, so its reports reduce to the static effective comparison. Replace it by a reveal of probability $p/4$, using \eqref{eq:singleprojection}. We may also put these independent reveals at marked cell-times. These comparisons bound the squared projection of the terminal product by the probability of a connection in the resulting graph. Indeed the fully revealed cells allow the interior signs to be eliminated, leaving only the indicated constraints on the skeleton. Each consistent choice of component signs has the same weight.
+
+To dominate the four-point connections, give each possible mark three independent bonds. Use one spatial link at each of the two times with probability $p/4$ each, and a vertical bond on one endpoint with probability $C\omega^2$. For fixed $C$ large enough the probability of all three is at least the mark probability. Couple each mark to a subset of this event, independently for each cell and transition. All three bonds together connect the four points. Their superposition with the previous independent bonds is dominated by version (B) with spatial probability $p$ and $\theta=(C+1)\omega^2$, for small enough $\omega$. Each spatial edge has at most two extra copies. At each vertex there is at most one extra vertical copy per incident link besides its original temporal bond.
+
+Apply \eqref{eq:pooledsmall} with $\Delta=1$, $q=p$ and $\nu=\theta$. In the forbidden time range the terminal squared projection tends to zero as the skeleton height grows, precluding a block by \cref{th:local}. Now $\ell$ is fixed. For $a<b$, $a^{j_*}\asymp\omega^{-2\alpha/(1-\alpha)}$, and for $a=b$, $j_*\asymp\omega^{-2}$. Equation \eqref{eq:weakwindow} gives the asserted rates. When $a>b$ the range covers all lengths for sufficiently small $\omega$.
+
+Finiteness of $K_*$ is open in $\gamma$, by continuity of each finite block experiment and strictness of the affinity test. For instance couple the finitely many hidden paths under a change in flip probability and use continuity of affinity in total variation. The last assertion follows from monotonicity, \cref{lem:slow} and the bounds for large and small $q$ in \cref{th:weak}, since $\Delta\asymp1/\gamma$ and sufficiently small $\xi$ implies $L_j\to0$ by \eqref{eq:small}.
+\end{proof}

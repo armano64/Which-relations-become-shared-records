@@ -1,0 +1,112 @@
+\subsection{Keeping the higher degrees on the scale of the deficit}
+
+Write $W_g=\E[|g|\min(|Q-m|,1)]$ for $g=F-F_0$ and retain $z=\rho^2$. For $q$ in the support interval of $Q_\theta$ let
+\[
+          H_*(z,q)=(T_{\sqrt z}F_*)(x')\quad\text{where}\quad Q_\theta(x')=q .
+\]
+This is well defined by rotational invariance on the active coordinates. In the free case use $H_*(z,q)=2\Phi(zq/\sqrt{1-z^2})-1$ on $\mathbb R$, where $\Phi$ is the standard normal distribution function. Let $q'=q'(x)$ be $Q(x)$ projected onto the closed reference support interval.
+
+\begin{lemma}[Comparison terms]\label{lem:quadcompare}
+For $r$ sufficiently small and $0\le z\le1/8$,
+\begin{align}
+       \|P_2 F_0-L Q\|_2 &\le C D\sqrt G,\label{eq:quad2}\\
+       \mathcal S_\rho(F_0)-\mathcal S_*
+          &= z(\|P_2 F_0\|_2^2-L_*^2)+O(z^2 G),\label{eq:quadstab}\\
+\left|\E g\left[(T_\rho-P_0)F_0-H_*(z,q')+H_*(0,q')\right]\right|
+          &\le C z(D+z)\sqrt{G W_g} .\label{eq:quadcros}
+\end{align}
+The function $H_*(z,q)$ is increasing in $q$, with derivative at least $c z$ on $|q|\le 2$ for sufficiently small $z$.
+\end{lemma}
+\begin{proof}
+In Fourier integrals for signs one can first use
+$\frac2\pi\int_0^\infty e^{-\epsilon t}\sin(tx)\dd t/t=\frac2\pi\arctan(x/\epsilon)$
+and let $\epsilon\downarrow0$. The decay bounds below justify removal of the damping.
+
+\emph{Second degree.} By coordinate sign symmetries only the diagonal terms occur. The coefficient of $X_i^2-1$ in $P_2F_0$ is $\lambda_i A_1(\lambda_i)$, where
+\[
+              A_1(u)=\frac2\pi\int_0^\infty
+                  \Re\frac{e^{-\mathrm i tm}\varphi(t)}{1-2\mathrm i tu}\dd t .
+\]
+This follows by inserting $X_i^2-1$ in the one-coordinate Gaussian integral and dividing by its squared norm $2$. For $|u|\le D$ we have $|A_1'(u)|\le C D$. Indeed the imaginary part of the shifted characteristic function is $O_M(r |t|(1+|t|)^{-M})$ by \eqref{eq:realexp}. In differentiating the reciprocal, its derivative at $u=0$ is purely imaginary and the change from that derivative is at most $C t^2 D$. Subtracting $A_1(\theta)Q$ costs at most
+\[
+          C D\left(\sum_i\lambda_i^2(\lambda_i-\theta)^2\right)^{1/2}
+                 \le C' D\sqrt G ,
+\]
+also on inactive coordinates. Orthogonal projection onto $Q$ gives the better or equal approximation $LQ$. Moreover $P_2 F_*=L_* Q_\theta$ by symmetry in the fixed-mean case.
+
+\emph{Two copies.} For two Gaussian vectors at correlation $\rho$ the joint characteristic function of their values of $Q-m$ is
+\begin{equation}\label{eq:jointchar}
+ \begin{aligned}
+   H_z(t,u)&= e^{-\mathrm i m(t+u)}
+             \prod_i e^{-\mathrm i\lambda_i(t+u)}D_i^{-1/2},\\
+   D_i&=(1-2\mathrm i t\lambda_i)(1-2\mathrm i u\lambda_i)
+                                                  +4 z t u\lambda_i^2 .
+ \end{aligned}
+\end{equation}
+Use the continuous logarithm from $\lambda_i=0$. The formula follows by a two-dimensional Gaussian integral. For the free reference $H_z^*=\exp(-(t^2+u^2+2ztu)/2)$. With $C_2=\sum_i\lambda_i^2/D_i$ and $C_4=\sum_i\lambda_i^4/D_i^2$ we have
+\begin{equation}\label{eq:zd}
+       \frac{\partial_z H_z}{tu}=-2 H_z C_2,\qquad
+       \frac{\partial_z^2 H_z}{tu}=4tu H_z(C_2^2+2C_4),
+\end{equation}
+with continuous extensions to the axes. Use $C_2^*=1/2$, $C_4^*=0$ for the free reference.
+
+Write $R=|t|+|u|$. The modulus of each $D_i$ is at least
+$(1-z)|1-2\mathrm i t\lambda_i||1-2\mathrm i u\lambda_i|$. In fact the ratio of the perturbation to the unperturbed modulus is $z h_i$, where
+\[
+   h_i=\frac{4|tu|\lambda_i^2}{|1-2\mathrm i t\lambda_i||1-2\mathrm i u\lambda_i|}
+       \le\min\left\{1,\frac12\left(\log(1+4t^2\lambda_i^2)
+                         +\log(1+4u^2\lambda_i^2)\right)\right\}.
+\]
+Use the arithmetic-geometric mean inequality and $x/(1+x)\le\log(1+x)$. Thus the modulus of $H_z$ increases from its value at $z=0$ by a factor at most $\exp(\sum_i h_i/6)$, using $-\log(1-h_i/4)\le h_i/3$. By \eqref{eq:decay}, all the expressions in \eqref{eq:zd} decay as $C_M(1+R)^{-M}$ for any required fixed $M$, as do their reference versions.
+
+We need the finer bound
+\begin{equation}\label{eq:uniformchar}
+ \left|\Re\frac{\partial_z^2 H_z-\partial_z^2 H_z^*}{tu}\right|
+                  \le C G(1+R)^{-4}.
+\end{equation}
+For each of $\log H_z,C_2,C_4$, its imaginary part and that of the reference are bounded by $C r P(R)$. Differences of real parts are bounded by $C G P(R)$, and differences of imaginary parts by $C(G/r)P(R)$. To check this, each summand is conjugated under $\lambda_i\mapsto-\lambda_i$. The linear term in the logarithm of each centered factor cancels. Quadratic terms are the same after summation for both spectra, also with the free conventions. Use \cref{lem:pows} through degree three, with fourth derivatives bounded by a polynomial in $R$ since $|D_i|\ge7/8$. The extra phase uses \cref{lem:momentexp}. The absolute sizes of $C_2,C_4$ are bounded. Interpolate the two logarithms and the two prefactors linearly. At every intermediate point the exponential retains the decay bound, and its imaginary part has the extra factor $O(r P(R))$ by $|\sin x|\le|x|$. Differentiate the right side of the second identity in \eqref{eq:zd} along this interpolation. A difference of imaginary parts in a real product is always accompanied by another imaginary part. Absorb all polynomial factors into the decay. This proves \eqref{eq:uniformchar}.
+
+By the sign integral the covariance is
+\[
+              -\frac1{\pi^2}\int_{\mathbb R^2}
+                       \Re\frac{H_z-H_0}{tu}\dd t\dd u .
+\]
+Indeed the subtraction centers the sign product and symmetrization on the two axes gives the sine integrals. The derivative bounds justify absolute convergence and differentiation. The constant term is zero and the coefficient of $z$ is $\|P_2F_0\|_2^2$ by evenness. The reference coefficient is $L_*^2$, also for $B(\rho)$. The second derivative bound proves \eqref{eq:quadstab}.
+
+\emph{Conditional comparison.} For a fixed input $x$, the log characteristic function of $Q(\sqrt z\,x+\sqrt{1-z}\,G_0)-m$ with $G_0$ standard Gaussian is
+\begin{equation}\label{eq:condlog}
+\begin{aligned}
+       B_x &= -\mathrm i tm + K_\lambda+
+                  \mathrm i t z\sum_i\lambda_i(x_i^2-1)/h_{\lambda_i},\\
+       h_u&=1-2\mathrm i t(1-z)u,\\
+       K_\lambda&=\sum_i\left(-\mathrm i t\lambda_i-\tfrac12\log h_{\lambda_i}
+                                   +\mathrm i t z\lambda_i/h_{\lambda_i}\right).
+\end{aligned}
+\end{equation}
+The reference at $q'$ uses $K_*$ from its spectrum and the last sum replaced by $q'/h_\theta$. For $\theta=0$ use $K_*=-t^2(1-z^2)/2$. Both exponentials decay as in \eqref{eq:decay} uniformly in $x$ since each is a genuine conditional characteristic function and the noncentral factors have modulus at most one.
+
+Here are details for differentiating the comparison twice in $z$. The difference of the $K$'s and its first two derivatives cost $C\sqrt G |t|P(t)$ by \cref{lem:pows}, since $G/r\le C\sqrt G$. In fact the linear spectrum term vanishes, the quadratic term is the same, and the next terms have derivative bounds as before using $|h_u|\ge1$. The difference of the last sums before multiplication by $\mathrm i t z$ is
+\[
+  \frac{2\mathrm i t(1-z)}{h_\theta}
+        \sum_i\frac{\lambda_i(\lambda_i-\theta)(x_i^2-1)}{h_{\lambda_i}}
+                +\frac{Q(x)-q'}{h_\theta}.
+\]
+The polynomial sum and its first two derivatives have $L^2$ norms bounded by $C\sqrt G P(t)$ by orthogonality. Projection onto the support costs nothing in the free case. Otherwise
+\begin{equation}\label{eq:clipq}
+                  |Q-q'|\le |Q-Q_\theta|\,(2|\theta||Q|)^2 .
+\end{equation}
+Indeed a change requires $|Q|\ge1/(2|\theta|)$ and $Q_\theta(x)$ is in the support. Since $\|Q-Q_\theta\|_2\le\sqrt{2G}/|\theta|$, the right side is bounded by a nonnegative polynomial of fixed degree and norm $O(D\sqrt G)$, using the polynomial moment bounds and $|y|\le(1+y^2)/2$ after normalization.
+
+Consequently $B_x-B_x^*$ and its first two derivatives are bounded in absolute value by $\sqrt G\,|t|P(t)$ times nonnegative polynomials in $x$ of bounded degree and bounded $L^2$ norm. Here and below the polynomials may depend on $t,z$, with uniform bounds. To handle complex sums one can bound the modulus of a normalized polynomial by one plus its squared modulus. The individual derivatives satisfy the same statement without the factor $\sqrt G$, using \eqref{eq:condlog} and $|q'|\le|Q|$. Interpolate the logarithms by writing
+\[
+        e^{B_x}-e^{B_x^*}
+          =\int_0^1 e^{B_x^*+\xi(B_x-B_x^*)}(B_x-B_x^*)\dd\xi .
+\]
+After two derivatives in $z$, each term retains a difference factor and the exponential decay. Products of a fixed number of the polynomial bounds still have bounded $L^2$ norm by the moment estimates. By \cref{lem:margin} the absolute expectation against $g$ of this second derivative is bounded by
+\[
+                  C\sqrt{G W_g}\, |t|(1+|t|)^{-4}.
+\]
+The same holds with fewer derivatives. Thus the sign integral and Taylor expansion justify a remainder $C z^2\sqrt{G W_g}$ in the paired conditional comparison. At zero the terms cancel after the centering shown in \eqref{eq:quadcros}. The linear coefficient before pairing is $P_2F_0-L_*q'$, by evenness and the Gaussian expansion, or directly by differentiating \eqref{eq:condlog}. The reference identity holds throughout the support by continuity. Use \eqref{eq:quad2}, $|L-L_*|\le C G$, \eqref{eq:clipq} and \cref{lem:margin} to bound the pairing of this coefficient by $C D\sqrt{G W_g}$. This proves \eqref{eq:quadcros}.
+
+Finally the radius of a shifted isotropic normal is stochastically increasing in the shift length. Rotate the shift to the first coordinate, condition on the others and use the decrease in the mass of a centered interval under translation. This gives monotonicity in $q$ in either orientation. On $|q|\le2$ one may differentiate the reference expression in \eqref{eq:condlog} in $q$, gaining the factor $\mathrm i t z/h_\theta$ on the exponential. The same decay bounds with $q$ bounded give $\partial_q H_*(z,q)=zL_*+O(z^2)$ uniformly, proving the derivative claim. The free case follows directly from $\Phi$.
+\end{proof}

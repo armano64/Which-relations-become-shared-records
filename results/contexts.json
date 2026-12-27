@@ -1,0 +1,29 @@
+{
+  "actual": [
+    {
+      "squares": 1,
+      "dimension": 4,
+      "contexts": 72,
+      "Z": 216,
+      "labels": 87,
+      "joint_success": "1/3"
+    },
+    {
+      "squares": 2,
+      "dimension": 16,
+      "contexts": 208,
+      "Z": 528,
+      "labels": 238,
+      "joint_success": "1/3"
+    },
+    {
+      "squares": 3,
+      "dimension": 64,
+      "contexts": 408,
+      "Z": 840,
+      "labels": 453,
+      "joint_success": "1/3"
+    }
+  ],
+  "scalar": "no scalar square"
+}

@@ -1,0 +1,176 @@
+\section[Gaussian stability and critical rank]{Gaussian noise stability and critical rank}
+\label{sec:stability}
+
+This section proves two inequalities in Gaussian space. They can be read independently of the inference model. The first has no constraint on the mean. The second identifies the exact optimizers at each prescribed mean in a neighborhood of zero. We retain all nonlinear Hermite degrees, including the odd ones. This allows the second result to apply to sets with barycenter zero even without central symmetry.
+
+Write $P_k$ for orthogonal projection onto the $k$th Hermite degree in standard Gaussian space $\mathbb R^n$. For standard Gaussian $G$ write $T_\rho F(x)=\E F(\rho x+\sqrt{1-\rho^2}\,G)$. Then $T_\rho=\sum_{k\ge0}\rho^k P_k$, as follows by expanding $\exp(t\cdot x-|t|^2/2)$ in $t$ and averaging. Set
+\[
+       \mathcal S_\rho(F)=\sum_{k\ge2}\rho^k\|P_kF\|_2^2,\qquad
+       B(\rho)=\frac2\pi\arcsin(\rho^2),\qquad c_G=\sqrt{2/\pi}.
+\]
+For even functions $\mathcal S_\rho$ is just the covariance at correlation $\rho$.
+
+\begin{theorem}[A dimension-free bound after removing linear response]\label{th:gauss}
+There are absolute constants $c,\rho_0>0$ such that, for every measurable $F:\mathbb R^n\to[-1,1]$ and $0<\rho\le\rho_0$,
+\[
+                     \mathcal S_\rho(F)\le B(\rho)-c\rho^2/n .
+\]
+The supremum over finite dimensions is $B(\rho)$. More precisely, if $P_2F\ne0$, diagonalize its normalization as
+\begin{equation}\label{eq:quad}
+    Q=\frac{P_2F}{\|P_2F\|_2}=\sum_i\lambda_i(X_i^2-1),\qquad
+    \sum_i\lambda_i^2=1/2,\qquad \kappa^2=\sum_i\lambda_i^4 .
+\end{equation}
+Then, possibly decreasing $c$,
+\begin{equation}\label{eq:gdeficit}
+  B(\rho)-\mathcal S_\rho(F)
+   \ge c\rho^2\left(\kappa^2+
+        \E\left[\min\{|Q|,1\}\,|F-\operatorname{sgn}Q|\right]\right).
+\end{equation}
+\end{theorem}
+
+For a fixed mean $\mu\in(-1,1)$, put $b_j=1/\sqrt{2j}$ and let $\theta=\pm b_j$, $1\le j\le n$. A \emph{round cylinder of rank $j$} will mean the sign
+\begin{equation}\label{eq:roundcyl}
+       F_{\theta,\mu}=\operatorname{sgn}(Q_\theta-m_{\theta,\mu}),\qquad
+       Q_\theta=\theta\sum_{i=1}^j(X_i^2-1),\qquad \E F_{\theta,\mu}=\mu ,
+\end{equation}
+or its image under an orthogonal transformation. For $\theta>0$ the positive region is the exterior. For $\theta<0$ it is the interior. Equality of functions below is up to Gaussian null sets.
+
+\begin{theorem}[Exact maximizers near half measure]\label{th:cyl}
+There exist $\mu_0,\rho_0>0$ and $n_0<\infty$ such that whenever $|\mu|\le\mu_0$, $0<\rho\le\rho_0$ and $n\ge n_0$, every maximizer of $\mathcal S_\rho$ over measurable $|F|\le1$ on $\mathbb R^n$ with $\E F=\mu$ is a round cylinder. More precisely the maximum is attained, with the following complete list.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For $\mu=0$ the rank is $n$ and either orientation is possible.
+\item For $\mu\ne0$ the sign of $\theta$ is opposite to that of $\mu$. There is a decreasing sequence of positive thresholds $u_j(\rho)$, defined for $j$ sufficiently large independently of $\rho$, tending to zero. In unrestricted dimension the optimal rank $j$ satisfies
+\[
+                       u_j(\rho)\le|\mu|\le u_{j-1}(\rho).
+\]
+At a tie both indicated ranks occur. In dimension $n$ replace each such $j$ by $\min\{n,j\}$. Each threshold is the unique small positive bias at which ranks $j,j+1$ have equal value in the stated orientation.
+\item Put $v_\rho=\sqrt{(1-\rho^2)/(1+\rho^2)}$. Uniformly in this range of correlations,
+\begin{equation}\label{eq:rankasympt}
+   u_j(\rho)=\frac{c_G(3v_\rho^2+2)}{3}\,\frac{b_j+b_{j+1}}{2}
+                          +O(j^{-3/2}).
+\end{equation}
+Consequently, writing $p=(1+\mu)/2$, every optimal rank in unrestricted dimension satisfies
+\begin{equation}\label{eq:ranklimit}
+           j|p-1/2|^2\ \longrightarrow\
+                \frac{(3v_\rho^2+2)^2}{36\pi}
+                      \qquad (p\to1/2,\ p\ne1/2)
+\end{equation}
+at fixed $\rho$.
+\item At a fixed allowed $\rho$ and $0<|\mu|\le\mu_0$, every sequence with that mean approaching the unrestricted supremum has $L^1$ distance tending to zero from the family of maximizing cylinders. One may adjoin unused coordinates.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Connection with the symmetric Gaussian problem.}
+Taking $F=2\one_E-1$, $\E[X\one_E]=0$ suffices for
+\[
+            \Prob(X\in E,Y\in E)=p^2+\mathcal S_\rho(F)/4 ,
+\]
+where $X,Y$ are standard Gaussian vectors with cross covariance $\rho I$ and $p=\Prob(X\in E)$. At $p=1/2$ and all sufficiently large finite dimensions this proves the ball assertion of \cite[Conj.~3]{heilman} for small correlations. At complementary measures $p,1-p$ the corresponding minimum with the first set centrally symmetric follows by applying Cauchy--Schwarz to the degrees $k\ge2$ for the first set and the complement of the second. The degree-one product vanishes. Coincident maximizing cylinders for the two measure-$p$ sets give equality. This addresses a regime of \cite[Conj.~2]{heilman}. The general ball conjectures have counterexamples \cite{heilman}. Here one sees precisely how the full-dimensional ball loses to cylinders even arbitrarily close to half measure as the dimension varies. The perimeter problem studied in \cite{chen} has a different objective. Formally letting $\rho\uparrow1$ in the coefficient in \eqref{eq:ranklimit} gives $1/(9\pi)$, the perimeter coefficient in that work. Our optimality proof is for small correlations.
+
+\paragraph{Proof strategy.}
+A first moment bound of Galatan \cite{galatan} restricts dangerous competitors to quadratic forms with small individual coefficients and functions close to their signs. A bound on the higher degrees by $\rho^3$ would lose even the order $1/n$ deficit. For the rank assertion, errors of order $1/n$ would themselves be too large. We bound the errors by a weighted squared distance from a \emph{chosen} comparison cylinder. The estimate also permits zero coefficients. We first compare with a convenient rank, then round the actual spectrum and compare again at the rank that rounding produces.
+
+\subsection{Quadratic forms and their boundary}
+We use $C,c$ for positive absolute constants that can change from line to line. Fix $Q$ as in \eqref{eq:quad}. In this proof $\mathrm i$ denotes the imaginary unit.
+
+\begin{lemma}[Quantitative first moment]\label{lem:gal}
+For all the quadratic forms in \eqref{eq:quad},
+\[
+                         \E|Q|\le c_G-c\kappa^2 .
+\]
+\end{lemma}
+\begin{proof}
+We give a direct degree-two derivation of the identity in \cite[Eq.~(3.6)]{galatan}, using Galatan's complex interpolation with a single regularized test function. Let $w_0=2$, $w_i=1$ for $1\le i\le n$. For $0\le r\le1$ set
+\[
+ Z_i=\sqrt{(1+r^{w_i})/2}\,X_i+
+             \mathrm i\sqrt{(1-r^{w_i})/2}\,X'_i
+\]
+with independent standard normals. Write
+\[
+ Q_r=\sum_{i=1}^n\lambda_i(Z_i^2-r),\qquad
+ S=Q_r+\mathrm i Z_0,\qquad D=4\sum_{i=1}^n\lambda_i^2(Z_i^2-r).
+\]
+For $\eta>0$ put $U(s)=\bar s^2/(s\bar s+\eta)$ and $\Phi(r)=r\E[D U(S)]$.
+We claim that
+\begin{equation}\label{eq:regular}
+              \Phi'(r)=r\E\left[|D|^2
+                       \frac{2\eta^2}{(|S|^2+\eta)^3}\right] .
+\end{equation}
+
+Indeed, treating $Z_i,\bar Z_i$ as independent variables for differentiation, denote their Wirtinger derivatives by $\partial_i,\bar\partial_i$ and put
+\[
+ \mathcal D=r\partial_r+\tfrac12\sum_{i=0}^n
+                   w_i(Z_i\partial_i+\bar Z_i\bar\partial_i),
+\]
+where $\partial_r$ holds spatial variables fixed. For smooth tests $B$ of polynomial growth with their derivatives on compact subintervals of $0<r<1$, Gaussian integration by parts gives
+\begin{align*}
+ r\,\frac{\dd}{\dd r}\E B
+     &=\E\!\left[\mathcal D B-\sum_i w_i\partial_i\bar\partial_i B\right],\\
+ \E[\partial_i\bar\partial_i B]
+     &=\E[\bar Z_i\bar\partial_i B-r^{w_i}\bar\partial_i^2 B].
+\end{align*}
+For the first identity the spatial contribution from differentiating the two variances is $\frac12\sum_i w_i r^{w_i}\E[(\partial_i^2+\bar\partial_i^2)B]$. Applying $\E[\bar Z_i V]=\E[\partial_i V+r^{w_i}\bar\partial_i V]$ and its conjugate form gives both displays.
+
+Now $\mathcal DS=S$, $\mathcal DD=D$, and
+\[
+ \sum_i w_i(\bar Z_i\bar\partial_i-r^{w_i}\bar\partial_i^2)(D U(S))
+    =D\big(2\bar S\,U_{\bar s}(S)-r\bar D\,U_{\bar s\bar s}(S)\big).
+\]
+Here the zeroth coordinate contributes $-2r^2$ to the coefficient $r\bar D$ since $\sum\lambda_i^2=1/2$. The first derivatives cancel in $r\Phi'(r)$ by $2U+sU_s-\bar s U_{\bar s}=0$. The second derivative $U_{\bar s\bar s}=2\eta^2/(|s|^2+\eta)^3$ proves \eqref{eq:regular}.
+
+Integrate from zero to one, using continuity at both endpoints. Given $Z_1,\ldots,Z_n$, $S$ has a planar Gaussian density centered at $Q_r$ with coordinate variances $(1-r^2)/2,(1+r^2)/2$. The kernel in \eqref{eq:regular} has planar integral $\pi$ and concentrates at zero as $\eta\downarrow0$. The density is bounded by $1/(\pi\sqrt{1-r^4})$, and $\E|D|^2=32\kappa^2$ since $\E|Z_i^2-r|^2=2$ for $i\ge1$. Thus dominated convergence gives
+\begin{equation}\label{eq:galidentity}
+ \lim_{\eta\downarrow0}\Phi(1)=\int_0^1\frac{r}{\sqrt{1-r^4}}\,
+    \E\!\left[ |D|^2
+       \exp\!\left(-\frac{(\Re Q_r)^2}{1-r^2}
+                   -\frac{(\Im Q_r)^2}{1+r^2}\right)\right]\dd r .
+\end{equation}
+
+We compute the left side separately. Averaging over $X_0$ at $r=1$ replaces $U$ in the limit by $a(x)=\E[(x^2-X_0^2)/(x^2+X_0^2)]$ at $x=Q$. For $x>0$ define
+\[
+      J(x)=\E\frac{x}{x^2+X_0^2}=\int_0^\infty e^{-xt-t^2/2}\dd t
+\]
+by integrating $e^{-xt}\cos(tX_0)$. Then $J'=xJ-1$, $J(0+)=1/c_G$ and $a(x)=1+2J'(x)$. Thus, by evenness,
+\[
+      x\int_0^x a(t)\dd t-a(x)=x^2+1-2|x|/c_G .
+\]
+At $r=1$, $D=\|\nabla Q\|^2-2$, and integration by parts in each $X_i$ gives $\E[\|\nabla Q\|^2 a(Q)]=2\E[Q\int_0^Q a(t)\dd t]$. Hence the left side of \eqref{eq:galidentity} is $4(1-\E|Q|/c_G)$.
+
+Finally, $\E|Q_r|^2=1$ and $\E|D|^4\le C\kappa^4$ by expanding the fourth moment of a sum of independent centered variables. Restrict the integral to $1/4\le r\le1/2$ and $|Q_r|\le M$ for a large absolute $M$. Cauchy--Schwarz and Markov's inequality bound the lost second moment at each such $r$ by $C\kappa^2/M$. The exponential on the retained region is bounded below by a positive constant. This proves the claimed deficit.
+\end{proof}
+
+For the rest of the Gaussian proof suppose $\kappa$ is below a sufficiently small absolute constant. Then $\max_i|\lambda_i|\le\sqrt\kappa$. The characteristic function of $Q$ is
+\begin{equation}\label{eq:qchar}
+        \varphi(t)=\prod_i e^{-\mathrm i t\lambda_i}(1-2\mathrm i t\lambda_i)^{-1/2}.
+\end{equation}
+For any \emph{fixed} $M$ used below, on decreasing the upper bound on $\kappa$,
+\begin{equation}\label{eq:decay}
+     \prod_i(1+4\lambda_i^2 t^2)^{-1/8}\le C_M(1+|t|)^{-M}.
+\end{equation}
+Indeed use the chord of $\log(1+4u t^2)$ on $[0,\kappa_0]$ for $\lambda_i^2\le\kappa_0$, and sum using $\sum_i\lambda_i^2=1/2$. The same argument works for subcollections with sum of squares bounded below. Thus the corresponding variables have uniformly bounded densities. This also holds for $Q(sx+\sqrt{1-s^2}\,G)$, uniformly in $x$ and $|s|\le1/2$, since a shift of a normal in a squared term adds a characteristic-function factor of modulus at most one.
+
+We will use $\|P\|_4\le 3^{k/2}\|P\|_2$ for a Gaussian polynomial of degree at most $k$. One can obtain this directly from \eqref{eq:bonami} by replacing each normal by a normalized sum of independent signs and taking limits of moments. The limit follows by expansion, as only pairings survive at top order. In particular $\|T_{1/2}H\|_4\le C\|H\|_2$ by summing $(\sqrt3/2)^k\|P_k H\|_2$. Iteration on squares also bounds any fixed higher moment of a fixed-degree polynomial by its second moment with constants depending on the degrees and exponents.
+
+\begin{lemma}[A weighted boundary estimate]\label{lem:margin}
+For any real $m$ let $|g|\le2$ and $w=\E[|g|\min(|Q-m|,1)]$. Then
+\[
+             \|T_{1/4}g\|_2\le C\sqrt w,\qquad
+             \E|g P|\le C_k\sqrt w\,\|P\|_2
+\]
+for each polynomial $P$ of degree at most a fixed $k$ used below.
+\end{lemma}
+\begin{proof}
+Translate the variable $Q$ by $-m$ throughout this proof, which does not change any interval length. It suffices for a test function $H$ to have $\|H\|_2\le C$ and
+\begin{equation}\label{eq:htest}
+                   \E[|H|^4\one_{\{Q\in I\}}]\le C |I|
+\end{equation}
+for every interval $I$. Indeed, $|Q|>1$ contributes $O(\sqrt w)$ to $\E|gH|$ by Cauchy--Schwarz. For $|Q|\le1$ and $t\ge1$, the region $|H|\le t|Q|$ costs at most $t w$. On $|Q|\le1/t$ use H\"older with \eqref{eq:htest} and the bounded density to get $O(1/t)$. On the rest where $|H|>t|Q|$ use $|H|\le |H|^4/(t|Q|)^3$ and integrate using \eqref{eq:htest} to get $O(1/t)$ as well. Optimize in $t$, with the zero case by a limit.
+
+For $H=T_{1/4}H_0$, $\|H_0\|_2=1$, Jensen gives $|H|^4\le T_{1/2}|T_{1/2}H_0|^4$. Self-adjointness, the shifted density bound and the preceding fourth-moment estimate give \eqref{eq:htest}. This proves the first claim by duality. For a normalized degree-$k$ polynomial, split the coordinates into $k+1$ groups each carrying at least $1/(4(k+1))$ of the sum of squared coefficients in $Q$. This is possible for small $\kappa$ by filling the groups consecutively. Assign each Hermite monomial of $P$ to one group which it does not use. Each of the $k+1$ resulting sums has bounded fourth moment and omits a group independent of that sum. Conditioning off this group and applying its density bound proves \eqref{eq:htest} for each sum and hence for $P$.
+\end{proof}
+
+
+\input{compare}
+\input{quadratic}
+\input{cylinders}
+\input{rankswitch}

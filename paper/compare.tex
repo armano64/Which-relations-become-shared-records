@@ -1,0 +1,90 @@
+\subsection{Comparison with a chosen spectrum}
+We use two comparisons. In the \emph{fixed-mean} case choose $j$ coordinates $I$ and $\theta=\pm b_j$. Write $\lambda_i^*=\theta\one_{\{i\in I\}}$, use $Q_\theta$ on $I$, and abbreviate $F_*=F_{\theta,\mu}$. Put $F_0=\operatorname{sgn}(Q-m)$, with $m$ chosen for $\E F_0=\mu=\E F$. The reference threshold is $m_*=m_{\theta,\mu}$. In the \emph{free} case set $\theta=0$, $m=m_*=0$. The reference variable in the latter case is a single standard normal, with two copies at correlation $z=\rho^2$. Its sign has covariance $B(\rho)$ by \eqref{eq:arcsine}. We write $\mathcal S_* = \mathcal S_\rho(F_*)$ in the fixed-mean case and $\mathcal S_* = B(\rho)$ in the free case.
+
+Define
+\begin{equation}\label{eq:gg}
+\begin{aligned}
+   v&=\sum_i\lambda_i^3,\quad w_4=\sum_i\lambda_i^4=\kappa^2,\quad
+                  s=2v,\quad d=\sum_i\lambda_i^2(\lambda_i-s)^2=w_4-s^2/2,\\
+   r&=\max(\kappa,|\theta|),\qquad D=\max(\max_i|\lambda_i|,|\theta|),\\
+   G&=\sum_i(\lambda_i^2+\theta^2)(\lambda_i-\lambda_i^*)^2 .
+\end{aligned}
+\end{equation}
+In the free case simply use $G=w_4$. The reference values are $v_*=\theta/2$, $w_{4*}=\theta^2/2$ in both cases. Let $\Delta$ denote actual minus reference. We have $r\le D\le\sqrt r$ for small $r$, and $G\le C r^2$ by expansion. In the following comparisons take $r$ below a sufficiently small absolute constant and, when prescribing the mean, take $|\mu|\le4r$.
+
+\begin{lemma}[Power sums]\label{lem:pows}
+We have $|\Delta v|\le C G/r$. If $f$ has $k\ge4$ continuous derivatives on $[-D,D]$ and vanishes to order $k$ at zero, then
+\[
+             \left|\sum_i f(\lambda_i)-\sum_i f(\lambda_i^*)\right|
+                  \le C_k D^{k-4}G\,\sup_{[-D,D]} |f^{(k)}|.
+\]
+For the free reference the second sum means zero.
+\end{lemma}
+\begin{proof}
+For $\theta\ne0$ expand at each $\lambda_i^*$ and use
+\[
+        \sum_{i\in I}(\lambda_i-\theta)
+               =-\sum_i(\lambda_i-\lambda_i^*)^2/(2\theta).
+\]
+This follows by equality of the squared norms. The linear terms therefore obey the desired bound. The second derivative on each segment is bounded by $C_k D^{k-4}(\lambda_i^2+\theta^2)\sup|f^{(k)}|$. For the cubic the same argument gives $C G/|\theta|$, enough when $|\theta|\ge\kappa/4$. Otherwise $G\ge c\kappa^2$ by the reverse triangle inequality in $\ell^4$ and $(x-y)^4\le 2(x^2+y^2)(x-y)^2$. Use $|v|\le\kappa/\sqrt2$. The free case follows directly.
+\end{proof}
+
+\begin{lemma}[First moment at the threshold]\label{lem:momentexp}
+Write $L=\E[F_0 Q]$ and $L_*=\E[F_* Q_\theta]$, taking $L_*=c_G$ for the free reference. Then $|m|+|m_*|\le C r$, $|\Delta m|\le C G/r$, $L_*=c_G+O(r^2)$ and
+\begin{equation}\label{eq:momentexp}
+ \frac{L-L_*}{c_G}=
+ \begin{cases}
+   -2d-\frac59\big((s-A)^2-(\theta-A)^2\big)+O(D G),
+                                       & A=-3\mu/(5c_G)\quad\text{(fixed)},\\
+   -2w_4+\frac83 v^2+O(D G),            & \text{(free)}.
+ \end{cases}
+\end{equation}
+\end{lemma}
+\begin{proof}
+We give details of the remainder since $G$ may be arbitrarily small even at fixed dimension. Use the continuous logarithm $\ell(t)=\log\varphi(t)$ from \eqref{eq:qchar}, zero at zero. Use $\ell_*$ for the reference, equal to $-t^2/2$ in the free case. For $0\le\xi\le1$ interpolate $\ell_\xi=\ell_*+\xi\Delta\ell$, and similarly $v_\xi,w_{4\xi}$. Direct expansion gives
+\begin{align*}
+ \Re\ell_\xi&=-t^2/2+2t^4 w_{4\xi}+O(t^6 D^2 r^2),&
+ \Im\ell_\xi&=-\tfrac43 t^3 v_\xi+O(|t|^5 D r^2),\\
+ \Re\Delta\ell&=2t^4\Delta w_4+O(t^6 D^2 G),&
+ \Im\Delta\ell&=-\tfrac43 t^3\Delta v+O(|t|^5 D G).
+\end{align*}
+Indeed the $k$th derivative in $\lambda$ of $\log(1-2\mathrm i t\lambda)$ is bounded by $C_k|t|^k$ on the whole real axis. Use \cref{lem:pows} on the remainders of orders six and five. The quadratic term agrees also for the free comparison.
+
+Throughout this proof $P(t)$ denotes a polynomial in $|t|$ with absolute nonnegative coefficients that can change between expressions. Factors of this kind multiplying a decaying function can be absorbed by using \eqref{eq:decay} with a larger fixed exponent. All the exponentials $e^{\ell_\xi}$ have this decay by the geometric mean bound on their moduli. Interpolating also with $-t^2/2$ and Taylor expanding the exponential to first order gives, for $|y|\le C r$,
+\begin{equation}\label{eq:realexp}
+ e^{\ell_\xi-\mathrm i ty}
+ =e^{-t^2/2}\left[1-\mathrm i\left(\tfrac43t^3v_\xi+ty\right)\right]
+        +O_M\big(r^2 t^2(1+|t|)^{-M}\big)
+\end{equation}
+for any required fixed $M$. In detail the difference of exponents is bounded by $C r |t|P(t)$, its part beyond the indicated imaginary linear correction by $C r^2 t^2P(t)$, and the second-order integral remainder has the decay just described.
+
+In the fixed-mean case put
+\[
+          U_\xi(y)=\frac2\pi\int_0^\infty
+            \frac{1-\Re e^{\ell_\xi(t)-\mathrm i t y}}{t^2}\dd t+\mu y .
+\]
+At the endpoints the integral is the first absolute moment about $y$, by the integral formula for $|x|$. At the corresponding thresholds $U_1(m)=L$ and $U_0(m_*)=L_*$. For intermediate $\xi$ we need only the integral. By \eqref{eq:realexp},
+\[
+   U_\xi'(y)=\mu+c_G(y+\tfrac43v_\xi)+O(r^2),\qquad
+   U_\xi''(y)=c_G+O(r^2).
+\]
+There is a unique stationary point in a sufficiently large fixed multiple of $[-r,r]$,
+\[
+                  m_\xi=-\mu/c_G-\tfrac43 v_\xi+O(r^2).
+\]
+The endpoint stationary points are the required quantiles by the positive second derivatives and convexity of the endpoint functions. Differentiation under the integral is justified by the expansions and decay, including near zero. In particular $|\partial_\xi U_\xi'(y)|\le C G/r$ by the bounds on $\Delta\ell$, which proves the threshold difference estimate. In the free case use $U_\xi$ without the term $\mu y$ and keep $m_\xi=0$. In both cases \eqref{eq:realexp} gives $L_*=c_G+O(r^2)$.
+
+Differentiate $U_\xi(m_\xi)$ in $\xi$. The derivative of $m_\xi$ drops out. We obtain
+\begin{align*}
+   -\frac2\pi\int_0^\infty
+        \frac{\Re[e^{\ell_\xi-\mathrm i t m_\xi}\Delta\ell]}{t^2}\dd t
+      &=c_G\left[-2\Delta w_4+
+             \tfrac43(4v_\xi+m_\xi)\Delta v\right]+O(D G).
+\end{align*}
+Here the even Gaussian moments of orders two and four give $1$ and $3$. The error in \eqref{eq:realexp} multiplies a term of order at most $G/r$ times a polynomial, which costs $O(rG)$. The two higher Taylor remainders in $\Delta\ell$ cost $O(D G)$. Integrating, the fixed-mean answer divided by $c_G$ is
+\[
+            -2\Delta w_4+\tfrac{16}{9}\Delta(v^2)
+                              -\tfrac{4\mu}{3c_G}\Delta v +O(D G).
+\]
+Completing the square gives \eqref{eq:momentexp}. The free case follows from the same derivative at $m_\xi=0$.
+\end{proof}

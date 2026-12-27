@@ -1,0 +1,78 @@
+\thispagestyle{plain}
+\begin{center}
+{\fontsize{19}{23}\selectfont\bfseries\color{ink}Which relations become shared records?\par}
+\vspace{6pt}
+{\large\color{teal}Selection, competition and memory in noisy networks\par}
+\vspace{7pt}
+{\large\RecordByline\par}
+\vspace{4pt}
+{\small\color{grayink}\RecordEdition\enspace\textperiodcentered\enspace 27 December 2026\par}
+\end{center}
+\begin{abstract}
+Which function of a microscopic state can the most observers recover from disjoint noisy data without communication? Each link in our network compares two hidden signs. Replacing each link by $b$ parallel chains of length $a$ and iterating, we optimize over functions, allocations and decoders. For fresh independent configurations we find the sharp reader count and a strict gap away from a finite family of parities.
+
+With independent flips at each vertex, two thresholds appear. Arbitrarily weak sensors suffice given enough time exactly when $a\le b$. For $a\le b^3$, variables with a constant fraction of optimal simultaneous readership in the observable regime are approximable by finitely many early signs. For $a>b^3$, there are time scales on which a majority beats every parity by an unbounded factor. Every variable attaining the optimal order there is predictive, yet no fixed finite memory, classical or quantum, approximates its histories to arbitrary precision. Maximizing the covariance of a shared bit at one sufficiently long lag selects a unique limiting process, the sign of a Gaussian autoregression. At a small prescribed nonzero bias the optimal laws test a Gaussian radius. We prove sharp Gaussian noise stability inequalities and determine the optimizing dimension.
+
+We also give exact tradeoffs for competing targets, distinguish pooled inference from separate access, compute optimal quantum recovery after monitoring, and prove Conjecture~4.4 of Escol\`a-Farr\`as et al. on two noisy bits.
+\end{abstract}
+
+\begingroup\small
+\setlength{\parskip}{0pt}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0pt}{1.8em}}
+\makeatother
+\tableofcontents
+\endgroup
+\clearpage
+
+\input{plain}
+\section{Introduction}\label{sec:intro}
+A relationship can be the input of a later process. For that to happen in several places at once, the participants must first be able to obtain the same value from the parts of the system available to them. There is a difference between recovering a variable after pooling all the data and recovering it at many separate locations. We study that difference, including the choice of the variable itself.
+
+Consider independent fair signs on vertices. Each link records a noisy comparison of the two signs it joins. Even with every record available, each absolute sign is completely hidden. A relation between distant vertices can behave quite differently. In the example in \cref{sec:million}, any set of 1,023 links contains exactly zero information about a certain bit. Yet 32 separate readers, each receiving a larger disjoint set of links, can all use that bit a million times with total failure probability below $3.35\cdot10^{-6}$.
+
+Our main problem starts one step earlier. Give every function of the hidden configuration the opportunity to be the shared variable. Require its law to stay away from a constant and require accurate recovery of its actual value. Allow the designer to partition the data arbitrarily among the readers. Which function can serve the largest number?
+
+\paragraph{A selection result.}
+Replace each edge of a graph by $b$ parallel chains of $a$ edges and iterate. The natural parameters at height $h$ are the width $W=b^h$ and the length $D=a^h=W^\alpha$. The observations on the final graph have a scalar order parameter $\tau$ defined by the exponential rate of a statistical affinity. If $\tau=0$, even one reader with all the observations cannot attain vanishing error on any nonconcentrating sequence of targets. When $\tau>0$, the sharp scale for the maximum number of readers is
+\begin{equation}\label{eq:front}
+     \frac{\tau W}{(\alpha+\beta+\delta)\log W}.
+\end{equation}
+Here $\beta$ is the limiting ratio of $\log(T/\epsilon)$ to $\log W$, where $T$ is the number of uses and $\epsilon$ the allowed error. The value $\delta=0$ requires each reader to be accurate on its entire sequence. The value $\delta=1$ requires everyone to be accurate together.
+
+With $b\ge3$ only the product of the two terminal signs achieves this scale with the indicated leading constant. With $b=2$ a finite family ties, consisting of products of even numbers of signs around the first cycle. These assertions include a stability statement for arbitrary functions depending on the entire system. In the square case at $\beta=0$, requiring any different variable costs at least a quarter of the readers in the limit. For a prior-average guarantee, differences on sufficiently rare configurations must be ignored. We give the error of this identification explicitly.
+
+\paragraph{Where the logarithms enter.}
+A long chain makes one weak section enough to damage a reader's estimate. Making all sections useful costs order $\log D$ per reader. Requiring simultaneous success introduces a further term of order $\log W$. The second statement is delicate. Observers sharing hidden signs can make correlated mistakes even when their records are disjoint. We prove a comparison using erasures on the actual joint probability space. It works for every strategy with local output marginals. We then exhibit partitions that meet the converse and obtain the exact answer for each fixed coarse target from a finite linear program. The same optimization describes competition between different desired relations. On a cycle, two extremal parities share a single reader budget, yet separate groups requesting all the individual edge signs can in total serve $a$ times as many readers.
+
+\paragraph{Dynamics.}
+The same classification holds for stationary dynamics with a uniform chance of a complete refresh, even if readers process whole trajectories jointly. Under independent multiplicative increments in time, every maximizing parity has autonomous two-state dynamics. A coupling controls the error when these variables are used repeatedly, including in later decisions with feedback.
+
+\paragraph{A change in the nature of the answer.}
+Now let each vertex flip independently with fixed probability per step. No single component has long memory. With this local renewal the aspect ratio changes which functions are most widely readable. We give sharp orders of growth under a finite block condition. If $a\le b^3$, all targets with a constant fraction of the optimal joint readership are described to vanishing error by finitely many early vertices. If $a>b^3$, at suitable durations a majority of many disjoint comparisons supports asymptotically more readers than any parity. Its advantage can grow without bound. In this regime \emph{every} target attaining the optimal order becomes independent in the limit of each fixed set of early vertices.
+
+A temporal consequence is particularly striking. The answers in the latter regime carry predictive information, yet conditioning on any fixed number of them leaves measurable dependence between earlier and later answers. Even a hidden state of any fixed finite size cannot give arbitrarily accurate predictions of all finite histories. We prove quantitative lower bounds for classical and quantum memory. They follow from constraints on the Fourier degrees of any sufficiently widely read variable. For the majority of $n$ disjoint pair products the classical minimum is exactly $n+1$ hidden states, although the entropy of a suitable memory can stay bounded.
+\paragraph{Selection of a temporal law.}
+Among binary variables attaining the optimal order when majority outperforms parity, we ask which have the most persistent covariance. For a fixed sufficiently long time lag $l$ we obtain the sharp limiting bound $(2/\pi)\arcsin(\omega^{2l})$, where $\omega$ is the one-step correlation of each individual sign. Equality at just one such lag forces the limiting joint law on \emph{every} finite time window. The bit evolves as the sign of a stationary Gaussian autoregression of coefficient $\omega^2$. We derive this by proving a sharp Gaussian inequality for small positive correlations, uniform in dimension, with quantitative control of near equality.
+
+There is an exact connection to a geometric extremal problem. On fixed windows, the closure of the possible binary histories is precisely that obtained by testing independent stationary Gaussian autoregressions of coefficient $\omega$ against centrally symmetric sets. Both directions matter. To realize a test in the network we synchronize the reference times of measurements across the graph and track changes at individual vertices. We then determine the maximizers of Gaussian noise stability near half measure for small fixed correlations. At exactly half measure a centered ball or its complement is optimal in every sufficiently large dimension. At nonzero bias and with the dimension free, a finite rank is optimal. As the bias decreases to zero, every sufficiently large rank wins on its own interval. \Cref{th:biased} gives the scaling constant for this succession of changes in the observable history.
+
+A simple instance of the power of temporal data already occurs on a square. In \cref{prop:three} even a pooled observer with one snapshot has advantage below $5\cdot10^{-18}$, while $32$ separate readers with two snapshots can all identify both answers with total failure below $10^{-7}$. With three snapshots the total failure probability for all $96$ answers is below $6\cdot10^{-15}$.
+
+\paragraph{When more time helps.}
+Suppose the readings are extremely noisy. How many snapshots are needed to reach the regime where the number of reliable readers can grow? When $a>b$, sufficiently weak readings fail for every observation length. For $a\le b$ any positive signal suffices eventually. Write $\xi$ for the mean squared reliability of a link. On a square, the least useful block length $K_*$ satisfies $\log\log K_*\asymp \xi^{-2}\log(1/\xi)$ as $\xi\downarrow0$. At the single-snapshot transition itself the exact answer is two snapshots for every positive amount of persistence. The slow accumulation of information at many successive scales is essential for weak sensors. We prove both an upper bound by tracking changes at highly connected vertices and a lower bound by controlling return paths in a percolation process in space and time.
+
+\paragraph{Measurement.}
+In a coherent realization, the affinity that fixes $\tau$ also fixes the optimal recovery of an encoded qubit. Nevertheless, even the entire binary experiment seen by a pooled observer can be identical for two targets with different redundancy. The difference is in how the information is distributed among the parts.
+
+\paragraph{Related work.}
+Redundant environmental records are central to quantum Darwinism \cite{opz,bkz,zrz}. Work on spatial records, uniqueness of imprints and generic channels studies which observables can be shared \cite{riedel,fu,bph}. Recent results connect this question to algebraic quantum error correction \cite{gct}, logical fidelity \cite{mok}, and transitions between recording and encoding on trees \cite{fc,ffc}. The existence of such transitions and the competition between quantum recovery and environmental records are established themes. Here the optimization is over all functions of a hidden sign configuration, with a quantitative loss for those outside the extremal family. Our measurement has classical outputs and supplies a specified coherence cost for those outputs.
+
+The hidden-sign problem is related to spin synchronization and information percolation \cite{ab,pw}, to hierarchical spin systems \cite{hb}, and to learning transitions in Ising models and measured quantum codes \cite{pgn,eh}. Our use of symmetric channels is close to density evolution \cite{ky}. Noninteractive correlation distillation \cite{morss} studies agreement on correlated observations. We require agreement with an underlying target, whose choice is also optimized. In distributed storage, fractional scheduling over recovery sets gives service regions \cite{service}. The cost here includes both the use of a coarse link and the reliability required across every cut.
+
+The dynamical question connects to work on lumpability and causal emergence \cite{ks,geiger,rosas}. Here we ask whether the functions selected by a separate shared-inference criterion admit a small dynamical model. That a function of a Markov chain can have memory is elementary. The result of \cref{th:memory} is a necessity across the full family of near-optimal targets. We use inequalities for the discrete cube \cite{bonami,blp,moo} and finite-rank constraints from realization theory \cite{vidya,qmemory}.
+
+The joint decision problem is a form of local simultaneous state discrimination \cite{lssd,parallel}. In \cref{sec:sim} we answer the arbitrary-reader binary question in \cite[Sec.~1.2]{parallel} and prove its Conjecture~4.4 for two repetitions. In \cref{sec:context} we give a projection criterion for saturating individual accuracy with two readers. It yields an unbounded entanglement requirement of the kind asked about in \cite{lssd}. The proof relates the shared-answer task to compatible projection assignments and to the magic square \cite{syn,magic}. The final statistical result concerns calibration. It shows that fixing any finite number of exact expectations of bounded-sample tests cannot decide the phase, even near a specified critical law.
+
+\paragraph{Reading guide.}
+Sections~\ref{sec:model}--\ref{sec:dynamics} give the selection theorem and its dynamical meaning. Sections~\ref{sec:local} and \ref{sec:memory} establish the geometric threshold and forced memory under local turnover. Sections~\ref{sec:predict} and \ref{sec:stability} identify the most predictive histories and solve the associated Gaussian problem in the stated regime. Section~\ref{sec:temporal} characterizes the role of observation length. Sections~\ref{sec:quantum} and \ref{sec:examples} compare joint records with collective inference and quantum recovery. Sections~\ref{sec:sim} and \ref{sec:context} can be read independently for the role of entanglement among readers. The longer proof about calibration is in the appendix. All logarithms are natural unless a base is displayed.
