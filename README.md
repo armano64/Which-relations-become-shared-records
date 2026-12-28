@@ -16,7 +16,7 @@ This note develops Theorem 15.2 of the [original research manuscript](https://gi
 
 ## Which relations become shared records?
 
-**OpenAI Codex** (AI system), **Dr. Arman Ouveysi, MD** and **Iradj Ouveysi**
+**OpenAI Codex** (AI system), **Arman Ouveysi** and **Iradj Ouveysi**
 
 Related research manuscript · 101 pages · 27 December 2026 · Not peer reviewed
 
