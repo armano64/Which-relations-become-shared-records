@@ -2,7 +2,7 @@
 
 [Read the six-page preprint](Two-copies.pdf) · [LaTeX](Two-copies-source.zip) · [Lean project](Two-copies-Lean.zip)
 
-**Arman Ouveysi** · Preprint · 27 December 2026 · Not peer reviewed
+**Arman Ouveysi** and **Iradj Ouveysi** · Preprint · 27 December 2026 · Not peer reviewed
 
 This note develops Theorem 15.2 in the [original research manuscript](https://github.com/armano64/Which-relations-become-shared-records/tree/84579670b64d968618927de4a7478f80b924f174). The first page explains the relation to [Conjecture 4.4](https://arxiv.org/pdf/2211.06456#page=12). The last page discloses the participation of Codex and Claude. The [proof archive](https://github.com/armano64/Which-relations-become-shared-records/tree/3977734e58e8f8013447c23666580b459bea69b2/Two-copies) is pinned to the revision cited on page 6.
 
@@ -33,7 +33,7 @@ python3 checks/grid.py
 
 The first two outputs together appear in [checks/expected.txt](checks/expected.txt). The [last output](checks/grid-expected.txt) checks every deterministic pair at each grid point with exact integer weights. The grid cannot prove the quantum upper bound.
 
-To rebuild the PDF with the reference timestamp, use TeX Live 2025 with latexmk in the extracted LaTeX archive or this folder.
+To rebuild the PDF with the reference timestamp, use TeX Live 2023 with latexmk in the extracted LaTeX archive or this folder.
 
 ~~~sh
 export SOURCE_DATE_EPOCH=1798372800 FORCE_SOURCE_DATE=1 TZ=UTC

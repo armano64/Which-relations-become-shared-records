@@ -1,6 +1,6 @@
 # No quantum advantage for two copies of the binary symmetric channel game
 
-**Arman Ouveysi** · Six-page preprint · 27 December 2026 · Not peer reviewed
+**Arman Ouveysi** and **Iradj Ouveysi** · Six-page preprint · 27 December 2026 · Not peer reviewed
 
 [Read the paper](Two-copies/Two-copies.pdf) · [Download the LaTeX source](Two-copies/Two-copies-source.zip) · [Download the Lean proof](Two-copies/Two-copies-Lean.zip) · [Check the result](Two-copies/README.md)
 
@@ -16,7 +16,7 @@ This note develops Theorem 15.2 of the [original research manuscript](https://gi
 
 ## Which relations become shared records?
 
-**OpenAI Codex** (AI system) and **Dr. Arman Ouveysi, MD**
+**OpenAI Codex** (AI system), **Dr. Arman Ouveysi, MD** and **Iradj Ouveysi**
 
 Related research manuscript · 101 pages · 27 December 2026 · Not peer reviewed
 

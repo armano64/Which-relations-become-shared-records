@@ -86,4 +86,4 @@ export SOURCE_DATE_EPOCH=1798372800 FORCE_SOURCE_DATE=1 TZ=UTC
 latexmk -pdf -pdflatex='pdflatex -no-shell-escape %O %S' -halt-on-error -interaction=nonstopmode records.tex
 ```
 
-The archive has one entry point, `records.tex`, and produces `records.pdf` with the human byline. The two build routes produced byte-identical preprints using the same TeX Live 2025 installation on Linux. Other TeX versions may typeset or encode the same material differently.
+The archive has one entry point, `records.tex`, and produces `records.pdf` with the human byline. The PDFs were rebuilt with TeX Live 2023 on 28 December 2026, when the author line was changed. The two build routes produced byte-identical preprints with that installation on Linux. Other TeX versions may typeset or encode the same material differently.
