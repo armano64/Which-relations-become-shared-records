@@ -10,7 +10,7 @@ Two players in separate rooms each see a noisy copy of a two-bit word. Both must
 
 The proof includes an explicit sum of squares. Its [Lean formalization](https://github.com/armano64/Which-relations-become-shared-records/tree/3977734e58e8f8013447c23666580b459bea69b2/Two-copies) covers finite-dimensional states and commuting measurements. Both versions use the same inequality. The paper makes no claim for three or more copies.
 
-This note develops Theorem 15.2 of the [original research manuscript](https://github.com/armano64/Which-relations-become-shared-records/tree/84579670b64d968618927de4a7478f80b924f174). Arman Ouveysi initiated and directed the project. OpenAI Codex identified the conjecture and developed the proof, text and original code. Anthropic Claude reviewed the longer manuscript and supplied the commuting-measurement formulation. See page 6 for the contribution statement.
+This note develops Theorem 15.2 of the [original research manuscript](https://github.com/armano64/Which-relations-become-shared-records/tree/84579670b64d968618927de4a7478f80b924f174). Arman Ouveysi initiated and directed the project. Iradj Ouveysi, a mathematician, is reviewing the mathematics. OpenAI Codex identified the conjecture and developed the proof, text and original code. Anthropic Claude reviewed the longer manuscript and supplied the commuting-measurement formulation. See page 6 for the contribution statement.
 
 ---
 
